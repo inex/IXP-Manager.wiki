@@ -30,3 +30,5 @@ Authors:
 
 Contact us via: operations (at) inex.ie
 
+[[inex-logo.jpg|frame]]
+
