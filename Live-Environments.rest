@@ -33,4 +33,16 @@ This assumes that you have your ``inex-live`` branch following the github ``inex
  
  git checkout -b inex-live origin/inex-live
 
+If you haven't, you can always be more explicit:
+
+::
+ 
+ git push origin inex-live
+
+
+If your remote and local branches are not named the same, you can also use:
+
+::
+ 
+ git push origin localname:remotename
 
