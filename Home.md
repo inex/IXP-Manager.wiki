@@ -22,13 +22,17 @@ organisations that can benefit from peering their IP traffic.
 
 See: [[https://www.inex.ie/]]
 
-Authors:
+### Authors and Contact Information
 
  * Nick Hilliard, Chief Technical Officer, [INEX](https://www.inex.ie/)
  * Barry O'Donovan, Network Consultant, [Open Solutions](http://www.opensolutions.ie/)
 
 
 Contact us via: operations (at) inex.ie
+
+### Mailing List and Discussion
+
+INEX have set up a dedicated mailing list for IXP Manager. You can join and view the archives at: [[https://www.inex.ie/mailman/listinfo/ixpmanager]]
 
 [[inex-logo.jpg|frame]]
 
