@@ -62,4 +62,13 @@ There are three steps to performing the syncronisation **for each list** which a
 
 You can implement mailing list management by configuring IXP Manager as above. Then execute the following command:
 
+    bin/ixptool.php -a cli.mailing-list-sync-script >bin/mailing-list-sync.sh
+
+This generates a script called ``mailing-list-sync.sh`` which performs each of the above 3 steps for each configured mailing list. If your mailing list configuration does not change, you will not need to rerun this.
+
+You should now put this script into crontab and run as often as you feel is necessary. The current *success* message for a user updating their subscriptions says *within 12 hours* so we'd recommend at least running twice a day.
+
+
+
+
     
