@@ -58,4 +58,8 @@ There are three steps to performing the syncronisation **for each list** which a
 
 3. The execution of the `cli.mailing-list-unsubscribed` action which lists all users who are unsubscribed to the given mailing list based on their user preferences. This is piped to the `remove_members` Mailman script.
 
+## How to Implement
 
+You can implement mailing list management by configuring IXP Manager as above. Then execute the following command:
+
+    
