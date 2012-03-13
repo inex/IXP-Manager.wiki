@@ -69,6 +69,12 @@ This generates a script called ``mailing-list-sync.sh`` which performs each of t
 You should now put this script into crontab and run as often as you feel is necessary. The current *success* message for a user updating their subscriptions says *within 12 hours* so we'd recommend at least running twice a day.
 
 
+## Todo
 
+* sync passwords;
+* multiple users with the same email address
+* IXP Manager needs to strtolower() all email addresses
+* user changes email address
+ 
 
     
