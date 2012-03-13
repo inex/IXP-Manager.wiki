@@ -32,3 +32,12 @@ In `application.ini`, add an appropriate configuration such as:
     mailinglist.cmd.remove_members = "/usr/local/mailman/bin/remove_members -f -"
 
 
+There are three main sections to the above:
+
+1. The statement to enable mailing list management. If this is not set, the user will not be offered subscription options and the CLI commands will not execute.
+
+2. The list definitions. The `listname1` and `listname2` keys in the configuration variable name are important and must match the Mailman list key also as it is this name that is used by the commands. The parameters are used to provide the user with list information and links.
+
+3. The location of the specified mailman commands which is used by the syncronisation script generator (see below).
+
+
