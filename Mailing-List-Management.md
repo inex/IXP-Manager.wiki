@@ -28,8 +28,8 @@ In `application.ini`, add an appropriate configuration such as:
     
     ; The follow three commands are used to syncronise the mailing list with IXP Manager
     mailinglist.cmd.list_members   = "/usr/local/mailman/bin/list_members"
-    mailinglist.cmd.add_members    = "/usr/local/mailman/bin/add_members -r - -w y -a y"
-    mailinglist.cmd.remove_members = "/usr/local/mailman/bin/remove_members -f -"
+    mailinglist.cmd.add_members    = "/usr/local/mailman/bin/add_members -r -"
+    mailinglist.cmd.remove_members = "/usr/local/mailman/bin/remove_members -f - -n -N"
 
 
 There are three main sections to the above:
