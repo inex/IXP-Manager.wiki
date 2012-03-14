@@ -91,7 +91,7 @@ This is done via the Mailman `withlist` script and it requires a `changepw.py` s
 
 ## Todo
 
-* multiple users with the same email address
+* better handling of multiple users with the same email address and documentation of same
 * user changes email address
  
 
