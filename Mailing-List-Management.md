@@ -92,7 +92,6 @@ This is done via the Mailman `withlist` script and it requires a `changepw.py` s
 ## Todo
 
 * multiple users with the same email address
-* IXP Manager needs to strtolower() all email addresses
 * user changes email address
  
 
