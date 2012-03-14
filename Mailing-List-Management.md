@@ -25,18 +25,19 @@ In `application.ini`, add an appropriate configuration such as:
     mailinglists.listname2.desc    = "Description for the second list."
     mailinglists.listname2.email   = "listname2@example.com"
     mailinglists.listname2.archive = "https://www.example.com/mailman/private/listname2/"
-    
+    mailinglists.listname2.syncpws = false
+
     ; The follow three commands are used to syncronise the mailing list with IXP Manager
     mailinglist.cmd.list_members   = "/usr/local/mailman/bin/list_members"
     mailinglist.cmd.add_members    = "/usr/local/mailman/bin/add_members -r -"
     mailinglist.cmd.remove_members = "/usr/local/mailman/bin/remove_members -f - -n -N"
-
+    mailinglist.cmd.changepw       = "/usr/local/mailman/bin/withlist -q -l -r changepw"
 
 There are three main sections to the above:
 
 1. The statement to enable mailing list management. If this is not set, the user will not be offered subscription options and the CLI commands will not execute.
 
-2. The list definitions. The `listname1` and `listname2` keys in the configuration variable name are important and must match the Mailman list key also as it is this name that is used by the commands. The parameters are used to provide the user with list information and links.
+2. The list definitions. The `listname1` and `listname2` keys in the configuration variable name are important and must match the Mailman list key also as it is this name that is used by the commands. The parameters are used to provide the user with list information and links. Mailing list passwords are also sync'd from the IXP Manager user database *unless* `syncpws` is both defined and false for the given list.
 
 3. The location of the specified mailman commands which is used by the syncronisation script generator (see below).
 
@@ -49,7 +50,7 @@ Users in IXP Manager will either be marked as being subscribed to a list, not su
     mailinglist.listname1.subscribed = 0/1
 
 
-There are three steps to performing the syncronisation **for each list** which are done using the IXP Manager CLI script `bin/ixptool.php`:
+There are four steps to performing the syncronisation **for each list** which are done using the IXP Manager CLI script `bin/ixptool.php`:
 
 
 1. The execution of the `cli.mailing-list-init` script which is really for new IXP Manager users (or initial set up of the mailing list feature). This script is piped the full subscribers list from Mailman (via `list_members`). This function will iterate through all users and, if they have no preference set for subscription to this list, adds either adds a not subscribed preference if their email address is not in the provided list of subscribers or a subscribed preference if it is.
@@ -57,6 +58,9 @@ There are three steps to performing the syncronisation **for each list** which a
 2. The execution of the `cli.mailing-list-subscribed` action which lists all users who are subscribed to the given mailing list based on their user preferences. This is piped to the `add_members` Mailman script.
 
 3. The execution of the `cli.mailing-list-unsubscribed` action which lists all users who are unsubscribed to the given mailing list based on their user preferences. This is piped to the `remove_members` Mailman script.
+
+4. The execution of the `cli.mailing-list-password-sync` action which sets the mailing list password for  all users who are unsubscribed to the given mailing list based on their IXP Manager user password. This action `exec()` the change password command directly. **See Password Syncronisation below.**
+
 
 ## How to Implement
 
@@ -69,9 +73,24 @@ This generates a script called ``mailing-list-sync.sh`` which performs each of t
 You should now put this script into crontab and run as often as you feel is necessary. The current *success* message for a user updating their subscriptions says *within 12 hours* so we'd recommend at least running twice a day.
 
 
+## Password Syncronisation
+
+By default, passwords from IXP Manager users with mailing list subscriptions will be sync'd to Mailman. 
+
+This is done via the Mailman `withlist` script and it requires a `changepw.py` script to be in the same directory as `withlist` and this script is not supplied by default (although it is documented). Create the following `changepw.py` in the same directory as `withlist`:
+
+    from Mailman.Errors import NotAMemberError
+    
+    def changepw(mlist, addr, newpasswd):
+        try:
+            mlist.setMemberPassword(addr, newpasswd)
+            mlist.Save()
+        except NotAMemberError:
+            print 'No address matched:', addr
+
+
 ## Todo
 
-* sync passwords;
 * multiple users with the same email address
 * IXP Manager needs to strtolower() all email addresses
 * user changes email address
