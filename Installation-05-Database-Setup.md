@@ -11,5 +11,24 @@ Even if you plan to set these details in an Apache virtual host configuration, c
 and then edit as appropriate.
 
 
-## Testing your Doctrine configuration
+## Creating the Schema
+
+If everything is set up correctly, the following (assuming you are in the `bin/` directory) should created your database:
+
+    ./doctrine2-cli.php orm:schema-tool:create
+    ATTENTION: This operation should not be executed in a production environment.
+    
+    Creating database schema...
+    Database schema created successfully!
+
+
+If it fails, please contribute to the *Possible Errors* section below.
+
+
+## Next Steps
+
+
+## Possible Errors
+
+
 
