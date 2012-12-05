@@ -15,3 +15,6 @@ Some of the more important areas are:
 
 
 ## Next Step
+
+Continue you installation with [Setting up the Database](Installation-05-Database-Setup).
+
