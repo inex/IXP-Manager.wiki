@@ -32,3 +32,7 @@ Then, we additionally use the following which are included in our Git source:
   * [Throbber.js](http://aino.github.com/throbber.js/)
   * and a few smaller libraries (which can be found under `public/js/`
 
+## Next Step
+
+Continue you installation with [Downloading and Installing IXP Manager and Required Libraries](Installation-02-Downloading).
+
