@@ -3,7 +3,8 @@ The frontend of IXP Manager is a PHP application which requires:
 * a Linux / BSD host (Windows may be possible but we have not developed or ran IXP Manager on this platform);
 * MySQL (any modern version >5 should suffice, we have developed and run on versions from 5.3);
 * Apache (this is the only web server we have developed and run on, sorry Nginx users);
-* PHP 5.4 (NB: this code will not run on older versions. 5.4 is standard on current FreeBSD and Ubuntu).
+* PHP 5.4 (NB: this code will not run on older versions. 5.4 is standard on current FreeBSD and Ubuntu);
+* Memcached
 
 In addition to this, there are a number of third party libraries required. Do not install them in advance - you'll be instructed to do this during the installation process and there are some scripts to make it easier.
 
