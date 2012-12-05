@@ -49,4 +49,4 @@ Doctrine ORM 2.3 is installed using PHP PEAR:
 
 ## Next Step
 
-Continue you installation with [Creating a Database](Installation-Database-Creation).
+Continue you installation with [Creating a Database](Installation-03-Database-Creation).
