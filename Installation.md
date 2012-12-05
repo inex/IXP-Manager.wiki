@@ -5,3 +5,4 @@ This document should work for any Linux / UNIX based system with Apache / MySQL 
 This instruction is broken into subsections which should be followed in order:
 
 1. [Requirements](Installation-Requirements)
+2. [Downloading and Installing IXP Manager and Required Libraries](Installation-Download)
