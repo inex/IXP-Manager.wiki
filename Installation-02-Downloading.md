@@ -47,6 +47,17 @@ Doctrine ORM 2.3 is installed using PHP PEAR:
     pear channel-discover pear.doctrine-project.org
     pear install doctrine/DoctrineORM-2.3.0
 
+I've found a quirk here which requires a symbolic link to be added. Find the Doctrine directory where the above was installed:
+
+* for Ubuntu: `/usr/share/php/Doctrine`
+* for FreeBSD: 1/usr/local/share/pear/Doctrine`
+
+and then (using Ubuntu as an example):
+
+    cd /usr/share/php/Doctrine
+    ln -s ../Symfony
+
+
 ## Next Step
 
 Continue you installation with [Creating a Database](Installation-03-Database-Creation).
