@@ -39,3 +39,14 @@ All of the libraries bar one can be installed by executing the following command
 
 This will download and install all the required libraries under `library/`.
 
+These libraries can be updated later using `bin/library-update.sh`.
+
+Doctrine ORM 2.3 is installed using PHP PEAR:
+    
+    pear channel-discover pear.symfony.com
+    pear channel-discover pear.doctrine-project.org
+    pear install doctrine/DoctrineORM-2.3.0
+
+## Next Step
+
+Continue you installation with [Creating a Database](Installation-Database-Creation).
