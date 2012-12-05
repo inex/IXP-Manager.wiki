@@ -1,0 +1,8 @@
+
+This document is a step by step installation howto of the IXP Manager frontend using a Git clone.
+
+This document should work for any Linux / UNIX based system with Apache / MySQL / PHP5.4.
+
+This instruction is broken into subsections which should be followed in order:
+
+1. [Requirements](Installation/Requirements)
