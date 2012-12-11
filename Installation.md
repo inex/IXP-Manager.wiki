@@ -9,3 +9,4 @@ This instruction is broken into subsections which should be followed in order:
 3. [Creating a Database](Installation-03-Database-Creation)
 4. [Configuring IXP Manager](Installation-04-Configuration)
 5. [Setting up the Database](Installation-05-Database-Setup)
+6. [Setting up Apache](Installation-06-Apache-Setup)
