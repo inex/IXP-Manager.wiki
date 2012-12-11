@@ -27,8 +27,8 @@ If it fails, please contribute to the *Possible Errors* section below.
 
 ## Next Steps
 
+Continue you installation with [Setting up Apache](Installation 06 Apache Setup)
 
 ## Possible Errors
-
 
 
