@@ -28,3 +28,19 @@ When adding switches, you'll have to enter an *infrastructure*. At INEX, [we hav
 * [Ports](Ports)
 
 
+## Backend Provisioning and Tasks
+
+These are just some of the backend automatic provisioning / configuration tasks that the IXP Manager database provides:
+
+* MRTG Integration
+* Route Collector configuration
+* Route Server configuration
+* AS112 configuration
+* RADIUS authentication provisioning
+* TACACS authentication provisioning
+* Console server provisioning
+* Smokeping configuration
+* Nagios configuration
+* IXP Staff email
+
+**All of these need to be documented.**
