@@ -6,6 +6,10 @@ You now need to start adding the nuts and bolts of your IXP into **IXP Manager**
 
 **The documentation from here in may get a little sketchy but we'll build it up as we assist IXPs implementing IXP Manager. Please do this with us via the mailing list.**
 
+## Schema Diagrams
+
+Schema diagrams are available [here](https://github.com/inex/IXP-Manager/tree/master/data/schemas). These may help with understanding the below.
+
 ## Setting Up Your Physical Infrastructure
 
 You can start by adding the following objects under the **IXP ADMIN ACTIONS** menu on the left.
