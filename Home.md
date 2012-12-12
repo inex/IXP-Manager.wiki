@@ -34,9 +34,9 @@ Contact us via: operations (at) inex.ie
 ## Documentation
 
  * [Changelog](https://github.com/inex/IXP-Manager/blob/master/CHANGELOG.md)
- * [Installation Instructions](Installation)
- * [Requirements](Installation-01-Requirements)
- * [Skinning](Skinning)
+ * [Installation Instructions](https://github.com/inex/IXP-Manager/wiki/Installation)
+ * [Requirements](https://github.com/inex/IXP-Manager/wiki/Installation-01-Requirements)
+ * [Skinning](https://github.com/inex/IXP-Manager/wiki/Skinning)
 
 ## Mailing List and Discussion
 
