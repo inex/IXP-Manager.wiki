@@ -24,19 +24,31 @@ organisations that can benefit from peering their IP traffic.
 
 See: [[https://www.inex.ie/]]
 
-### Authors and Contact Information
+## Authors and Contact Information
 
  * Nick Hilliard, Junior Coding Dweeb & Chief Technical Officer, [INEX](https://www.inex.ie/)
- * Barry O'Donovan, Senior Coding Dude & Network Consultant, [Open Solutions](http://www.opensolutions.ie/)
+ * Barry O'Donovan, Senior Coding Dude & INEX Network Consultant, [Open Solutions](http://www.opensolutions.ie/)
 
 Contact us via: operations (at) inex.ie
 
-### Mailing List and Discussion
+## Documentation
+
+ * [Changelog](https://github.com/inex/IXP-Manager/blob/master/CHANGELOG.md)
+ * [Installation Instructions](Installation)
+ * [Requirements](Installation-01-Requirements)
+ * [Skinning](Skinning)
+
+## Mailing List and Discussion
 
 INEX have set up a dedicated mailing list for IXP Manager. You can join and view the archives at: [[https://www.inex.ie/mailman/listinfo/ixpmanager]]
 
 
-### Commercial Support
+## Demonstrations
+
+INEX are happy to provide a login to the [AS112](http://public.as112.net/) account on our live **IXP Manager** to staff of bona fida IXPs. Please contact `operations (at) inex (dot) ie` from your IXP email address to arrange this.
+
+
+## Commercial Support
 
 INEX itself has limited resources but are eager for **IXP Manager** to become the de facto management system for similar IXPs and are willing to help with installations so as to build better documentation. We will consider feature requests, especially where they benefit INEX also and would certainly love feature patches!
 
@@ -46,4 +58,3 @@ If you want commercial support, please contact the authors directly for a quote:
  * info (at) netability.ie
 
 Any code developed commercially or otherwise will be released under the same license as **IXP Manager**.
-
