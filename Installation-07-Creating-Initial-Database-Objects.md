@@ -13,3 +13,8 @@ When you edit `fixtures.php`, skip to **MODIFY YOUR FIXTURES HERE**. What you ar
 * the initial administrative user.
 
 You need to edit these objects in `fixtures.php` to match your own scenario.
+
+
+## Next Steps
+
+Continue your installation with [Setting Up Your IXP](Installation-08-Setting-Up-Your-IXP).
