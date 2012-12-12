@@ -24,6 +24,9 @@ If everything is set up correctly, the following (assuming you are in the `bin/`
 
 If it fails, please contribute to the *Possible Errors* section below.
 
+## Schema Diagrams
+
+Schema diagrams are available [here](https://github.com/inex/IXP-Manager/tree/master/data/schemas).
 
 ## Next Steps
 
