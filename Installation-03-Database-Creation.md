@@ -13,6 +13,10 @@ Use whatever means you like to create a database and user for IXP Manager. For e
     mysql> FLUSH PRIVILEGES;
 
 
+## Schema Diagrams
+
+Schema diagrams are available [here](https://github.com/inex/IXP-Manager/tree/master/data/schemas).
+
 ## Next Step
 
 Continue you installation with [Configuring IXP Manager](Installation-04-Configuration).
