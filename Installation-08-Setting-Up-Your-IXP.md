@@ -20,3 +20,11 @@ When adding switches, you'll have to enter an *infrastructure*. At INEX, [we hav
 * VLANs - on our infrastructures, we have multiple peering LANs. For example, we have the *primary peering LANs* and then some specialised ones such as *jumbo frame peering LAN* and *VoIP peering LAN*. You will need to create at least on peering LAN here.
 * IP Addresses - add your ranges of IPv4 and v6 addresses to your peering LANs here.
 
+
+## Adding Customers, Users and Ports
+
+* [Customers / Members](Customers)
+* [Users](Users)
+* [Ports](Ports)
+
+
