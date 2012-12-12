@@ -37,6 +37,7 @@ Contact us via: operations (at) inex.ie
  * [Installation Instructions](https://github.com/inex/IXP-Manager/wiki/Installation)
  * [Requirements](https://github.com/inex/IXP-Manager/wiki/Installation-01-Requirements)
  * [Skinning](https://github.com/inex/IXP-Manager/wiki/Skinning)
+ * [Full list of Wiki Pages](https://github.com/inex/IXP-Manager/wiki/_pages)
 
 ## Mailing List and Discussion
 
