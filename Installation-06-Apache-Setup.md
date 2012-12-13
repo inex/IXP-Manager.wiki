@@ -19,14 +19,18 @@ Create a new virtual host or directory and alias for **IXP Manager** in Apache. 
 
     </Directory>
 
+Restart apache.
+
+NB: This requires the **rewrite** module to be enabled in apache.
+
+Example (debian): ``ln -s /etc/apache2/mods-available/rewrite.load /etc/apache2/mods-enabled/``
+
 
 Browsing to `http://hostname/ixp/` should now reveal the IXP Manager login page.
 
 **Congratulations!**
 
 
-
 ## Next Steps
 
 Continue you installation with [Creating Initial Database Objects](Installation-07-Creating-Initial-Database-Objects).
-
