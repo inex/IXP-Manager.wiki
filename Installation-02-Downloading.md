@@ -11,6 +11,11 @@ Move to the directory where you wish to store the source. Note that it **should 
     cd /usr/local
     git clone git@github.com:inex/IXP-Manager.git ixp
 
+or using https:
+
+    cd /usr/local
+    git clone https://github.com/inex/IXP-Manager.git ixp
+
 As it stands, there are two branches of interest:
 
 * **master** - this reflects tagged stable releases as found in the `.tar.gz` downloads. Use this if you want a stable system.
