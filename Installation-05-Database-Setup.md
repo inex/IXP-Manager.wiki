@@ -34,4 +34,23 @@ Continue you installation with [Setting up Apache](Installation-06-Apache-Setup)
 
 ## Possible Errors
 
+### Script fails with "PHP Fatal error:  Class 'Memcache' not found in ..."
+
+    # ./doctrine2-cli.php orm:schema-tool:create
+    PHP Fatal error:  Class 'Memcache' not found in /usr/local/ixp/library/OSS-Framework.git/OSS/Resource/Doctrine2cache.php on line 101
+
+    Fatal error: Class 'Memcache' not found in /usr/local/ixp/library/OSS-Framework.git/OSS/Resource/Doctrine2cache.php on line 101
+
+
+**Answer: Install the memcache extension module for PHP5 and try again.**
+
+Example (for debian):
+
+``apt-get install php5-memcache``
+
+and possibly also
+
+``apt-get install php5-memcached``
+
+***
 
