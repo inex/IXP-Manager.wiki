@@ -6,6 +6,13 @@ The frontend of IXP Manager is a PHP application which requires:
 * PHP 5.4 (NB: this code will not run on older versions. 5.4 is standard on current FreeBSD and Ubuntu);
 * Memcached (optionally but very very recommended)
 
+To complete the installation using the included config/scripts, you will also need to have installed:
+
+* A text editor such as vi or nano
+* **git** - distributed revision control system (debian: apt-get install git)
+* **subversion** - Advanced version control system (debian: apt-get install subversion)
+* **memcache extension module for PHP5** (debian: apt-get install php5-memcache)
+
 In addition to this, there are a number of third party libraries required. Do not install them in advance - you'll be instructed to do this during the installation process and there are some scripts to make it easier.
 
 The libraries required for the MVC architecture are:
@@ -36,4 +43,3 @@ Then, we additionally use the following which are included in our Git source:
 ## Next Step
 
 Continue you installation with [Downloading and Installing IXP Manager and Required Libraries](Installation-02-Downloading).
-
