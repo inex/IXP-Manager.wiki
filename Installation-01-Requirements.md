@@ -12,6 +12,7 @@ To complete the installation using the included config/scripts, you will also ne
 * **git** - distributed revision control system (debian: apt-get install git)
 * **subversion** - Advanced version control system (debian: apt-get install subversion)
 * **memcache extension module for PHP5** (debian: apt-get install php5-memcache)
+* **php-apc** - APC (Alternative PHP Cache) module for PHP 5 (debian: apt-get install php-apc)
 
 In addition to this, there are a number of third party libraries required. Do not install them in advance - you'll be instructed to do this during the installation process and there are some scripts to make it easier.
 
