@@ -25,6 +25,18 @@ NB: This requires the **rewrite** module to be enabled in apache.
 
 Example (debian): ``ln -s /etc/apache2/mods-available/rewrite.load /etc/apache2/mods-enabled/``
 
+***
+
+## Permissions
+
+You may need to tweak the **permissions** on the files in the installed directory, so apache can read/execute the files.
+
+    chgrp -R www-data application
+    chgrp -R www-data var ; chmod -R g+w var
+    chgrp -R www-data library
+    chgrp -R www-data public
+
+***
 
 Browsing to `http://hostname/ixp/` should now reveal the IXP Manager login page.
 
