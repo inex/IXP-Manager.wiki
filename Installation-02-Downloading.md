@@ -28,7 +28,7 @@ If you plan to use *master* then nothing further is required. To use *develop*, 
     cd /usr/local/vimbadmin
     git checkout develop
 
-It is stringly advised that you use the master branch. Any code under active development will be merged into master when it is considered ready.
+It is strongly advised that you use the master branch. Any code under active development will be merged into master when it is considered ready.
 
 
 ## Install Third Party Libraries
