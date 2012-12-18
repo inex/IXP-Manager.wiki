@@ -44,13 +44,9 @@ Continue you installation with [Setting up Apache](Installation-06-Apache-Setup)
 
 **Answer: Install the memcache extension module for PHP5 and try again.**
 
-Example (for debian):
+Example (for Ubuntu/Debian):
 
 ``apt-get install php5-memcache``
-
-and possibly also
-
-``apt-get install php5-memcached``
 
 ***
 
