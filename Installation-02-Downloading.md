@@ -1,35 +1,46 @@
-When downloading and installing IXP Manager, you can download a tarball from the [download manager](https://github.com/inex/IXP-Manager/downloads) or you can clone directly from Github.
+When downloading and installing IXP Manager, you should fork and clone directly from Github.
 
-In this documentation, we will assume you choose to clone from Github.
+In this documentation, we will assume you choose to fork and clone from Github.
 
-## Cloning from Github
+## Forking and Cloning from Github
+
+If you have not already done so, create an account for yourself / your organisation on [GitHub](https://github.com/).
+
+Then browse to [IXP Manager](https://github.com/inex/IXP-Manager) and click **Fork** on the top right ([direct link](https://github.com/inex/IXP-Manager/fork_select)).
+
+Once forked, your clone URL will be something like one of the following (Git protocol and HTTPS):
+
+    git@github.com:{$HANDLE}/IXP-Manager.git
+    https://github.com/{$HANDLE}/IXP-Manager.git
+
+where ``{$HANDLE}`` is your username / organisation username.
 
 Log into the server where you wish to install IXP Manager.
 
 Move to the directory where you wish to store the source. Note that it **should not** be checked out into any web exposed directory (e.g. do not checkout to `/var/www`). In my case, I'm going to use `/usr/local/ixp` so I:
 
     cd /usr/local
-    git clone git@github.com:inex/IXP-Manager.git ixp
+    git clone git@github.com:{$HANDLE}/IXP-Manager.git ixp
 
-or using https:
 
-    cd /usr/local
-    git clone https://github.com/inex/IXP-Manager.git ixp
+As it stands, there is only one branch of interest: **master** - this reflects tagged stable releases with features added on a continuous basis via the [GitHub Flow model](http://www.barryodonovan.com/index.php/2012/07/03/two-git-branching-models).
 
-As it stands, there are two branches of interest:
+You should try to avoid using your own **master** branch and keep that for pulling conflict free updates from INEX's canonical repository. Instead, create a new branch now for your own IXP:
 
-* **master** - this reflects tagged stable releases as found in the `.tar.gz` downloads. Use this if you want a stable system.
-* **develop** - the branch under active development. Use this if you want the latest but possibly unstable updates.
+    cd /usr/local/ixp
+    git checkout -b production
+    git push origin production
 
-Regularly *pulling* from either will keep you up to date. Any other branches are typically feature branches representing work in progress.
+You can now develop / edit your production branch and push changes back to your own fork on GitHub.
 
-If you plan to use *master* then nothing further is required. To use *develop*, switch your clone to that branch:
+Regularly *pulling* from our master will keep you up to date. Any other branches on our repository are typically feature branches representing work in progress.
 
-    cd /usr/local/vimbadmin
-    git checkout develop
 
-It is strongly advised that you use the master branch. Any code under active development will be merged into master when it is considered ready.
+## Committing Code Back to INEX
 
+We are open sourcing **IXP Manager** in the hopes that the wider community will help the project grow. If you have bug fixes, new features, etc, please merge those changes into your **master** branch and then open a pull request with INEX's repository.
+
+If you want to discuss new features in advance, please contact us on the mailing list.
 
 ## Install Third Party Libraries
 
@@ -55,7 +66,7 @@ Doctrine ORM 2.3 is installed using PHP PEAR:
 I've found a quirk here which requires a symbolic link to be added. Find the Doctrine directory where the above was installed:
 
 * for Ubuntu: `/usr/share/php/Doctrine`
-* for FreeBSD: 1/usr/local/share/pear/Doctrine`
+* for FreeBSD: `/usr/local/share/pear/Doctrine`
 
 and then (using Ubuntu as an example):
 
