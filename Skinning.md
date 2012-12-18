@@ -3,7 +3,7 @@ To use skins, proceed as follows:
 
 1. set a skin name in `application/configs/application.ini`:
 
-    resources.view.skin      = "myskin"
+    resources.smarty.skin      = "myskin"
 
 2. create a directory with a matching name: `application/views/_skins/myskin`.
 
