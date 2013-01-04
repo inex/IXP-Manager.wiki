@@ -24,6 +24,41 @@ When adding switches, you'll have to enter an *infrastructure*. At INEX, [we hav
 * VLANs - on our infrastructures, we have multiple peering LANs. For example, we have the *primary peering LANs* and then some specialised ones such as *jumbo frame peering LAN* and *VoIP peering LAN*. You will need to create at least on peering LAN here.
 * IP Addresses - add your ranges of IPv4 and v6 addresses to your peering LANs here.
 
+You now need to describe your peering LANs - for now this this a manual step:
+
+## Network Info
+
+There is a table in the database called ''networkinfo'' which describes the peering LAN. It is best to explain this by showing the true IPv4 and IPv6 entries for INEX's primary VoIP peering LAN:
+
+    mysql> select * from networkinfo where vlanid = 6\G
+    *************************** 1. row ***************************
+            id: 5
+        vlanid: 6
+      protocol: 4
+       network: 194.88.241.0
+       masklen: 26
+    rs1address: 194.88.241.8
+    rs2address: 194.88.241.9
+       dnsfile: /opt/bind/zones/reverse-vlan-70-ipv4.include
+    *************************** 2. row ***************************
+            id: 6
+        vlanid: 6
+      protocol: 6
+       network: 2001:07F8:0018:70::
+       masklen: 64
+    rs1address: 2001:7f8:18:70::8
+    rs2address: 2001:7f8:18:70::9
+       dnsfile: /opt/bind/zones/reverse-vlan-70-ipv6.include
+    2 rows in set (0.00 sec)
+
+You'll need to add these manually for now as we have no frontend on this table. Most of the above should be self-explanatory:
+
+* ''vlanid'' is the primary key from the ''vlan'' table;
+* protocol is either IPv**4** or IPv**6**;
+* ''network'' is the network address;
+* ''masklen'' is the CIDR mask length;
+* ''rs[12]address'' is the address of the primary and secondary route servers;
+* ''dnsfile'' is used by a script to populate the inverse / rDNS entries for peering addresses.
 
 ## Adding Customers, Users and Ports
 
@@ -46,5 +81,6 @@ These are just some of the backend automatic provisioning / configuration tasks 
 * Smokeping configuration
 * Nagios configuration
 * IXP Staff email
+* DNS zone population
 
 **All of these need to be documented.**
