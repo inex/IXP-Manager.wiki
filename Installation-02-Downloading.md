@@ -61,7 +61,7 @@ Doctrine ORM 2.3 is installed using PHP PEAR:
     
     pear channel-discover pear.symfony.com
     pear channel-discover pear.doctrine-project.org
-    pear install doctrine/DoctrineORM-2.3.0
+    pear install doctrine/DoctrineORM
 
 I've found a quirk here which requires a symbolic link to be added. Find the Doctrine directory where the above was installed:
 
