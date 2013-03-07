@@ -24,6 +24,12 @@ If everything is set up correctly, the following (assuming you are in the `bin/`
 
 If it fails, please contribute to the *Possible Errors* section below.
 
+## Creating Views
+
+Once the database has been set up, you will need to create the SQL views used by various back-end systems.  This can be done as follows:
+
+    $ mysql -u root -p password [dbname] < tools/sql/views.sql
+
 ## Schema Diagrams
 
 Schema diagrams are available [here](https://github.com/inex/IXP-Manager/tree/master/data/schemas).
