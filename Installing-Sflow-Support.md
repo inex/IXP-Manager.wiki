@@ -28,3 +28,24 @@ By default a TIX24X will export 100 sflow records per second.  This can be chang
     SSH@Switch# tor modreg CPUPKTMAXBUCKETCONFIG(3) PKT_MAX_REFRESH=0xHHHH
 
 ... where HHHH is the hex representation of the number of sflow records per second.  INEX has done some very primitive usage profiling which suggests that going above ~3000 sflow records per second will trash the management CPU too hard, so we use PKT_MAX_REFRESH=0x0BB8.  Note that this command is not reboot persistent, and any time a TIX24X is rebooted, the command needs to be re-entered manually.
+
+# RRD Requirements
+
+Each IXP edge port will have 4 separate RRD files for recording traffic to each other participant on the same VLAN on the IXP fabric: ipv4 bytes, ipv6 bytes, ipv4 packets and ipv6 packets.  This means that the number of RRD files grows very quickly as the number of IXP participants increases.  Roughly speaking, for every N participants at the IXP, there will be about 4*N^2 RRD files.  As this number creates extremely high I/O requirements on even medium sized exchanges, IXP Manager requires that rrdcached is used.
+
+# Server Configuration
+
+As sflow can put a reasonably high load on a server - via sflow data bandwidth, collector CPU requirements, disk I/O and disk space for RRD files - it may be a good idea to have a separate server to handle the IXP's sflow system.
+
+The sflow server will need:
+
+* a web server with php5 support
+* a copy of sflowtool
+* git
+* subversion
+* rrdtool + rrdcached
+* php5-mysql
+* perl 5.10.2 or later
+* the following perl modules: DBI, Net::IP, Config::General, RRDs
+* a filesystem partition with enough disk space
+    
