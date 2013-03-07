@@ -1,0 +1,30 @@
+# Overview
+
+IXP Manager can use [sflow](http://www.sflow.org/) data to build peer-to-peer traffic graphs and traffic aggregate analysis of bytes/packets, split by VLAN and protocol (IPv4 / IPv6), for both individual IXP peering ports, and for entire VLANs.
+
+# Methodology
+
+Similar to netflow, sflow needs to be configured using an accounting perimeter.  This means that ingress sflow accounting should be enabled on all edge ports, but on none of the core ports.  If it's enabled on any of the core ports, traffic will be double-counted which leads to inaccuracy.
+
+Each switch on the network sends sampled sflow packets to an sflow collector.  These packets are processed by the "sflowtool" command, which converts into an easily-parseable ascii format.  IXP Manager provides a perl script to take the output of the sflowtool command, correlate this against the IXP database and to use this to build up a matrix of traffic flows which are then exported to RRD format.
+
+The RRD files are stored on disk and can be accessed either by home-grown code or else by using the sample sflow grapher included in IXP Manager.
+
+# Switch Configuration
+
+Many vendors support sflow, but some do not.  There is a [partial list](http://www.sflow.org/products/network.php) on the sflow web site.  Unfortunately, IXP Manager does not support netflow data export for traffic analysis.
+
+Sflow uses data sampling.  This means that the results it produces are not 100% correct, but on a large data sets, it tends to be quite accurate.  Each switch needs to be configured to have a particular sampling rate. The exact rate chosen will depend on the traffic levels on the switch, how powerful the switch management plane CPU is, and how much bandwidth is available for the switch management.
+
+On a small setup with relatively low levels of traffic (e.g. 100kpps), it would be useful to leave the sampling rate very low (e.g. 1:256).  If the switch or the entire network is handling very large quantities of traffic, this figure should be high enough that IXP ports with low quantities of traffic will still get goot quality graphs, but low enough that the switch management CPU isn't trashed, and that packets are not dropped on the management ethernet port.
+
+Some switches have automatic rate-limiting built in for sflow data export.
+
+## Brocade TurboIron 24X
+
+By default a TIX24X will export 100 sflow records per second.  This can be changed using the following command:
+
+    SSH@Switch# dm device-command 2762233
+    SSH@Switch# tor modreg CPUPKTMAXBUCKETCONFIG(3) PKT_MAX_REFRESH=0xHHHH
+
+... where HHHH is the hex representation of the number of sflow records per second.  INEX has done some very primitive usage profiling which suggests that going above ~3000 sflow records per second will trash the management CPU too hard, so we use PKT_MAX_REFRESH=0x0BB8.  Note that this command is not reboot persistent, and any time a TIX24X is rebooted, the command needs to be re-entered manually.
