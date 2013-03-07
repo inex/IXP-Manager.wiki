@@ -47,5 +47,6 @@ The sflow server will need:
 * php5-mysql
 * perl 5.10.2 or later
 * the following perl modules: DBI, Net::IP, Config::General, RRDs
-* a filesystem partition with enough disk space
+* mrtg (for Net_SNMP_util)
+* a filesystem partition with enough disk space, mounted noatime, nodiratime.  You may also want to consider disabling filesystem journaling.
     
