@@ -20,7 +20,7 @@ On a small setup with relatively low levels of traffic (e.g. 100kpps), it would 
 
 Some switches have automatic rate-limiting built in for sflow data export.
 
-## Brocade TurboIron 24X
+### Brocade TurboIron 24X
 
 By default a TIX24X will export 100 sflow records per second.  This can be changed using the following command:
 
