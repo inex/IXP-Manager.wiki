@@ -44,11 +44,6 @@ Contact us via: operations (at) inex.ie
 INEX have set up a dedicated mailing list for IXP Manager. You can join and view the archives at: [[https://www.inex.ie/mailman/listinfo/ixpmanager]]
 
 
-## Demonstrations
-
-INEX are happy to provide a login to the [AS112](http://public.as112.net/) account on our live **IXP Manager** to staff of bona fida IXPs. Please contact `operations (at) inex (dot) ie` from your IXP email address to arrange this.
-
-
 ## Commercial Support
 
 INEX itself has limited resources but are eager for **IXP Manager** to become the de facto management system for similar IXPs and are willing to help with installations so as to build better documentation. We will consider feature requests, especially where they benefit INEX also and would certainly love feature patches!
