@@ -50,3 +50,4 @@ The sflow server will need:
 * mrtg (for Net_SNMP_util)
 * a filesystem partition with enough disk space, mounted noatime, nodiratime.  You may also want to consider disabling filesystem journaling.
     
+freebsd: portinstall apache22 sflowtool git devel/subversion databases/rrdtool php5-pdo_mysql mrtg p5-Daemon-Control
