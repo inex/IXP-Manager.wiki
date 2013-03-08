@@ -33,7 +33,7 @@ By default a TIX24X will export 100 sflow records per second.  This can be chang
 
 Each IXP edge port will have 4 separate RRD files for recording traffic to each other participant on the same VLAN on the IXP fabric: ipv4 bytes, ipv6 bytes, ipv4 packets and ipv6 packets.  This means that the number of RRD files grows very quickly as the number of IXP participants increases.  Roughly speaking, for every N participants at the IXP, there will be about 4*N^2 RRD files.  As this number creates extremely high I/O requirements on even medium sized exchanges, IXP Manager requires that rrdcached is used.
 
-# Server Configuration
+# Server Overview
 
 As sflow can put a reasonably high load on a server - via sflow data bandwidth, collector CPU requirements, disk I/O and disk space for RRD files - it may be a good idea to have a separate server to handle the IXP's sflow system.
 
@@ -49,5 +49,12 @@ The sflow server will need:
 * the following perl modules: DBI, Net::IP, Config::General, RRDs
 * mrtg (for Net_SNMP_util)
 * a filesystem partition with enough disk space, mounted noatime, nodiratime.  You may also want to consider disabling filesystem journaling.
-    
-freebsd: portinstall apache22 sflowtool git devel/subversion databases/rrdtool php5-pdo_mysql mrtg p5-Daemon-Control
+
+# Configuration
+
+* Install the following open source packages:
+
+On FreeBSD, these can be bulk installed using the following command.
+> portinstall apache22 sflowtool git devel/subversion databases/rrdtool php5-pdo_mysql mrtg p5-Daemon-Control p5-Config-General p5-NetAddr-IP p5-DBD-mysql
+* Install IXP Manager via git using the instructions provided in [the IXP Manager wiki](Installation-02-Downloading), including the third party libraries
+* Install the IXPManager perl library in the `tools/perl-lib/IXPManager` directory (`perl Makefile.PL; make install`)
