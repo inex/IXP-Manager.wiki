@@ -52,9 +52,13 @@ The sflow server will need:
 
 # Configuration
 
-* Install the following open source packages:
+* Install the open source packages mentioned above.  On FreeBSD, these can be bulk installed using the following command.
 
-On FreeBSD, these can be bulk installed using the following command.
 > portinstall apache22 sflowtool git devel/subversion databases/rrdtool php5-pdo_mysql mrtg p5-Daemon-Control p5-Config-General p5-NetAddr-IP p5-DBD-mysql
-* Install IXP Manager via git using the instructions provided in [the IXP Manager wiki](Installation-02-Downloading), including the third party libraries
+
+* Install IXP Manager using the instructions provided in [the IXP Manager wiki](Installation-02-Downloading), including the third party libraries.  You can ignore Doctrine, as it's not required by the sflow module.
 * Install the IXPManager perl library in the `tools/perl-lib/IXPManager` directory (`perl Makefile.PL; make install`)
+* customize the `application/configs/application.ini` configuration file as required, particularly the sflow.* section.
+* configure and start `rrdcached`.  We recommend using journaled mode with the `-P FLUSH,UPDATE -m 0666 -l unix:/var/run/rrdcached.sock` options enabled.  Note that these options allow uncontrolled write access to the RRD files from anyone on the sflow machine.
+* on FreeBSD it is a good idea to set `net.inet.udp.blackhole=1` in /etc/sysctl.conf, to stop the kernel from replying to unknown sflow packets with an ICMP unreachable reply.
+
