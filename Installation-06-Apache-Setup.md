@@ -29,13 +29,14 @@ Example (debian): ``ln -s /etc/apache2/mods-available/rewrite.load /etc/apache2/
 
 Apache requires read access to everything under ``/usr/local/ixp``.
 
-However, write access is also required for ``/usr/local/ixp/var``. The easiest thing is to make your web user the owner (or group) of the ``var/`` directory:
+However, write access is also required for ``/usr/local/ixp/var``. The easiest thing is to make your web user the owner (or group) of the base directory - with read access, and also with write access for ``var/`` directory:
 
-    chown -R www-data /usr/local/ixp/var
-    chmod -R u+rwX /usr/local/ixp/var
+    chown -R www-data /usr/local/ixp
+    chmod -R u+rX /usr/local/ixp
+    chmod -R u+w /usr/local/ixp/var
 
 
-Browsing to `http://hostname/ixp/` should now reveal the IXP Manager login page.
+Browsing to `http://hostname/ixp/` should now reveal the IXP Manager login page. Don't try to login yet though - there are more steps to complete first.
 
 **Congratulations!**
 
