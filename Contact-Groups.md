@@ -1,0 +1,1 @@
+Placeholder for documentation about contact groups :D
