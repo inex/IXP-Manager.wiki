@@ -40,3 +40,10 @@ where the possible comma separated parameters are:
 * `sn`: Customer shortname to limit results to; or
 * `cid`: Customer id to limit results to.
 
+
+## Special Group: Roles
+
+The default `application.ini` and the `fixtures.php` script creates a `ROLE` group type populated with groups _Admin, Billing, Technical_ and _Marketing_. There is a dedicated form element when editing contacts for any groups defined in the Role type. 
+
+If the role type is removed from `application.ini`, the form element for the contact's roles will not be shown.
+
