@@ -63,7 +63,7 @@ You'll need to add these manually for now as we have no frontend on this table. 
 ## Adding Customers, Contacts, Users and Ports
 
 * [Customers / Members](Customers)
-* [Contacts-and-Users](Contacts and Users)
+* [Contacts and Users](Contacts-and-Users)
 * [Ports](Ports)
 
 
