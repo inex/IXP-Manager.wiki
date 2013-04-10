@@ -1,6 +1,8 @@
-*Documentation Required*
+IXP Manager of pre-April 2013 had separate contacts and users. [LONAP](http://www.lonap.net/) sponsored a much needed rework of this and now all users are contacts with login privileges. The interface still allows listed of these separately but all links for adding / editing / deleting will _do the right thing_.
 
-Users are created and assigned to customers. 
+
+
+
 
 ## Types of Users
 
