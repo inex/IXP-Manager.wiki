@@ -1,4 +1,3 @@
-
 Switch and switchport details can be updated automatically via SNMP using a cronjob such as:
 
     10 * * * * /path/to/ixp-manager/bin/ixptool.sh -a switch-cli.snmp-poll
@@ -19,4 +18,12 @@ Details such as operating system and version are gathered.
 The information gathered by this is visible on the _Switch_ page (select _Switches_ on the left menu) and then click the _OS View_ button on the top right.
 
 # SwitchPort Details
+
+This same script will also poll all switch ports and:
+
+* update details such as ifAlias, operational and admin states, speeed, etc;
+* alert on new ports found;
+* alert of ports that have disappeared.
+
+These details can be seen on the _Operation View_ of the SwitchPort controller (select _Switches_ and then _Switch Ports_ on the left).
 
