@@ -55,4 +55,11 @@ Example (for Ubuntu/Debian):
 ``apt-get install php5-memcache``
 
 ***
+### Script fails with "PHP Parse error: syntax error, unexpected '[' ..."
 
+   ./doctrine2-cli.php orm:schema-tool:create
+   PHP Parse error:  syntax error, unexpected '[' in /home/reid/files/MBIX/ixp/library/OSS-Framework.git/OSS/Resource/Doctrine2.php on line 88 
+
+**Answer:  PHP is not at version 5.4 or higher.**
+
+***
