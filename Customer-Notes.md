@@ -7,11 +7,10 @@ Customer Notes allow administrators to add / update / view / delete notes on a p
 * if a note is marked as public, there is a clear and obvious user interface hint to remind the admin of this;
 * there is a *Unread Notes* action via the *My Account* menu to show a given admin a list of customers with unread notes for that admin;
 * notes have a title (required) and a plain text area for additional information.
+* admins can choose to be alerted by email to new / edited / deleted notes in one of three ways:
+  * all notes for all customers
+  * watched customers only
+  * watched notes only
 
-
-### Potential Future Enhancements
-
-* allow admins to *watch* specific notes, all notes for a customer, or all notes and get updates via email;
-* HTML notes?
 
 
