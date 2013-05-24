@@ -19,5 +19,27 @@ See [this page](Updating-Switches-and-Ports-via-SNMP) for details of how to set 
 
 This can be useful for monitoring your infrastructure.
 
+## Port Types
+
+Switch ports are assigned types [as defined here](https://github.com/inex/IXP-Manager/blob/master/application/Entities/SwitchPort.php#L13). This is important as, for example, only peering ports are offered as an option when assigning a port to a physical interface.
+
+In the future, we'd like to generate Nagios and other configurations based on core (inter-switch) ports.
+
 ## Browsing / Viewing Your Switches in IXP Manager
+
+### Switch Information
+
+When you select _Switches_ from the left menu, you will be presented with a searchable list of all your switches. Note that on the top right there is an _OS View_ button which will show switch information as gathered by SNMP using [the cron job](Updating-Switches-and-Ports-via-SNMP) (also updated via the SNMP port view discussed below).
+
+On the right of each switch entry is a dropdown menu offering a number of views of the switch ports:
+
+### Switch Port Information
+
+* **View / Edit Ports (with SNMP poll)** - this is possibly the most useful view. It performs an immediate switch and switch port update via SNMP (including identifying new ports and ports that exist only in the database). On this page you can update ports in bulk to set their type, whether they are active or not and delete database only ports. Note that if you delete a port that does exist on the switch, it'll just be added in again when polled next.
+
+* **View / Edit Ports (database only)** - similar to the above, it displays switch ports but uses the existing database entries as its source only. This is primarily legacy but useful if, for example, the switch is offline.
+
+* **View Live Ports States (with SNMP poll)** - also extremely useful in that it performs an immediate SNMP poll and displays port information such as speed, MTU, operational and admin state, name, description and alias.
+
+* **View Port Report** - displays a basic port report with a customer list. Needs more work but useful as a printable report for performing on site maintenance for example.
 
