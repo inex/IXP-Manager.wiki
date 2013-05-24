@@ -1,3 +1,5 @@
+**INTRODUCED:** 20130410 - V3.0.13 (largely sponsored by [LONAP](http://www.lonap.net/))
+
 Customer ports are known as _Virtual Interfaces_ in IXP Manager and a virtual interface is made up of a _VLAN Interface_ and a _Physical Interface_. When a physical interface is added, it must be linked with a physical _SwitchPort_ belonging to a _Switch_.
 
 ## Adding Switches and Switch Ports
@@ -42,4 +44,3 @@ On the right of each switch entry is a dropdown menu offering a number of views 
 * **View Live Ports States (with SNMP poll)** - also extremely useful in that it performs an immediate SNMP poll and displays port information such as speed, MTU, operational and admin state, name, description and alias.
 
 * **View Port Report** - displays a basic port report with a customer list. Needs more work but useful as a printable report for performing on site maintenance for example.
-
