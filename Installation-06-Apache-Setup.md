@@ -21,9 +21,10 @@ Create a new virtual host or directory and alias for **IXP Manager** in Apache. 
 
 Restart apache.
 
-NB: This requires the **rewrite** module to be enabled in apache.
+NB: This requires the **rewrite** module to be enabled in apache. Example (Debian/Ubuntu): 
 
-Example (debian): ``ln -s /etc/apache2/mods-available/rewrite.load /etc/apache2/mods-enabled/``
+    a2enmod rewrite
+    /etc/init.d/apache2 restart
 
 ## Permissions
 
