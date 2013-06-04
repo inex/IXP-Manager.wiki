@@ -28,7 +28,7 @@ If it fails, please contribute to the *Possible Errors* section below.
 
 Once the database has been set up, you will need to create the SQL views used by various back-end systems.  This can be done as follows:
 
-    $ mysql -u root -p password [dbname] < tools/sql/views.sql
+    $ mysql -u username -ppassword [dbname] < tools/sql/views.sql
 
 ## Schema Diagrams
 
