@@ -46,16 +46,15 @@ If you want to discuss new features in advance, please contact us on the mailing
 
 IXP Manager requires a number of third party libraries as outlined in the [requirements page](https://github.com/inex/IXP-Manager/wiki/Installation---Requirements).
 
-Some of the required libraries (especially Zend, Smarty and Doctrine) are often available as packages with Linux / BSD distributions. You are free to use these packaged versions and link to them from the `library/` directory. However, these may (and often are) updated out of step with IXP Manager - so, for maximum stability you are strongly advised to use out methods below.
+Some of the required libraries (especially Zend, Smarty and Doctrine) are often available as packages with Linux / BSD distributions. While you are free to use these packaged versions and link to them from the `library/` directory, this is not recommended as these may (and often are) updated out of step with IXP Manager - so, for maximum stability you are strongly advised to use out methods below.
 
-All of the libraries bar one can be installed by executing the following commands:
+All of the libraries bar one are included as git submodules and can be installed by executing the following commands:
 
     cd /usr/local/ixp
-    ./bin/library-init.sh
+    git submodules init
+    git submodules update
 
 This will download and install all the required libraries under `library/`.
-
-These libraries can be updated later using `bin/library-update.sh`.
 
 Doctrine ORM 2.3 is installed using PHP PEAR:
     
