@@ -35,7 +35,7 @@ The allowed key value pairs are also not hard coded but defined in the `applicat
     
     ; Note that singleton is the default. We use the below to write out
     ; reverse DNS / ARPA entries
-    netinfo.property.dnsfile.name = "/opt/bind/zones/reverse-vlan-70-ipv6.include" 
+    netinfo.property.dnsfile.name = "Reverse DNS File" 
     
     ; We have an AS112 service - this defines its IP address(es)
     netinfo.property.as112server.name = "AS112 Server"
