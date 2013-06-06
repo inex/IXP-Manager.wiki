@@ -49,7 +49,7 @@ The allowed key value pairs are also not hard coded but defined in the `applicat
     netinfo.property.pingbeacon.name = "Ping Beacon"
     netinfo.property.pingbeacon.singleton = false
     netinfo.property.pingbeacon.properties.ipaddress = "IP Address"
-    netinfo.property.pingbeacon.properties.ratelimited = "No"
+    netinfo.property.pingbeacon.properties.ratelimited = "Rate Limited"
     ; Help messages are displayed on the UI data entry dialog:
     netinfo.property.pingbeacon.help = "If this ping beacon is not rate  \
         limited, just enter 'No'. If it is, provide details of the rate  \
