@@ -60,7 +60,7 @@ We're transitioning away from the above but for now you'll need to add these man
 * ''rs[12]address'' is the address of the primary and secondary route servers;
 * ''dnsfile'' is used by a script to populate the inverse / rDNS entries for peering addresses.
 
-See [this page](Network Information) for details on the new more flexable version of this table that we are transitioning to. Some backend scripts still rely on the old table and we'll make it clear what script uses what table as we document this. If not stated, assume (this new method is used](Network Information).
+See [this page](Network Information) for details on the new more flexable version of this table that we are transitioning to. Some backend scripts still rely on the old table and we'll make it clear what script uses what table as we document this. If not stated, assume [this new method is used](Network Information).
 
 ## Adding Customers, Contacts, Users and Ports
 
