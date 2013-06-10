@@ -80,6 +80,8 @@ To start and stop it via standard initd scripts on Ubuntu, use [an initd script 
     update-rc.d mrtg defaults
     /etc/init.d/mrtg start
 
+Remember to disable the default cron job for MRTG on Ubuntu!
+
 ### Periodic Updating of MRTG Config
 
 You will need to update your MRTG configuration regularly so any additions / changes made to member ports will be reflected. To do this, create or update your periodic update script (e.g. `/usr/local/bin/ixp-periodic-update.sh`):
