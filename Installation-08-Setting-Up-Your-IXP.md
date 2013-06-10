@@ -75,6 +75,7 @@ These are just some of the backend automatic provisioning / configuration tasks 
 
 * [MRTG Integration](MRTG - Traffic Graphs)
 * [L2 / MAC Address Database](MAC Address Database) 
+* [Update Switches and Ports via SNMP](Updating-Switches-and-Ports-via-SNMP)
 * Route Collector configuration
 * Route Server configuration
 * AS112 configuration
