@@ -98,6 +98,12 @@ You will need to update your MRTG configuration regularly so any additions / cha
 Add the above script to cron to execute a few times a day (or as appropriate for your IXP).
 
 
+## Inter-Switch Link Graphs
+
+The above will generate graphs for all your customer ports and aggregate graphs for all items mentioned at the start of this page except inter-switch graphs (assuming your port types are set correctly).
+
+At the bottom of the [mrtg.cfg.template](https://github.com/inex/IXP-Manager/blob/master/tools/runtime/mrtg/mrtg.cfg.template) file are examples of how to set up inter-switch link graphs. Copy and edit these for your own infrastructure.
+
 
 
     
