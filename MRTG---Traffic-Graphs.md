@@ -133,8 +133,15 @@ These graphs are available from the *Statistics* menu under *Overall Peering Sta
 
 ### Switch Aggregate Graphs
 
-These are defined and built automatically from the switches you have defined. These graphs are the aggregate of all switch ports (not just peering ports) - which, if you think about it, makes sense as core ports do need to be included here.
+These are defined and built automatically from the switches you have defined. These graphs are the aggregate of all switch ports (not just peering ports) - which, if you think about it, makes sense as core ports do need to be included here. These graphs are available from the *Statistics* menu under *Switch Aggregate Graphs*.
 
+### Inter-Switch / Trunk Graphs
 
+If you have defined these in the `mrtg.cfg.template` file as described above, then add a configuration line such as the following for each to `application/config/application.ini`:
 
-    
+    mrtg.trunk_graphs[] = "core-sw1-sw2-lan1::PoP 1 to PoP 2 (LAN1)"
+    mrtg.trunk_graphs[] = "core-sw1-sw3-lan1::PoP 1 to PoP 3 (LAN1)"
+
+where `core-sw1-sw2-lan1` is the name as defined in `mrtg.cfg.template`.
+
+These graphs will be available in the *Statistics" menu under *Inter-Switch / PoP Graphs*.
