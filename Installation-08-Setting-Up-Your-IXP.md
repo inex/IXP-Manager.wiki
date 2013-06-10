@@ -74,6 +74,7 @@ See [this page](Network Information) for details on the new more flexable versio
 These are just some of the backend automatic provisioning / configuration tasks that the IXP Manager database provides:
 
 * [MRTG Integration](MRTG - Traffic Graphs)
+* [L2 / MAC Address Database](MAC Address Database) 
 * Route Collector configuration
 * Route Server configuration
 * AS112 configuration
