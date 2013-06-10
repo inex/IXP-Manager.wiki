@@ -129,7 +129,7 @@ Add configuration options as follows to `application/config/application.ini` for
 
 Use incrementing values from `1` after `network` above for each infrastructure you have defined. `aggregate` is the aggregate peering traffic (over all ports defined as peering ports) for the entire exchange.
 
-These graphs are available from the *Statistics* menu under *Overall Peering Statistics*. Also, the graphs on the admin dashboard are the monthly versions of these and will appear on the dashboard when configured as above.
+These graphs are available from the *Statistics* menu under *Overall Peering Graphs*. Also, the graphs on the admin dashboard are the monthly versions of these and will appear on the dashboard when configured as above.
 
 ### Switch Aggregate Graphs
 
@@ -144,4 +144,4 @@ If you have defined these in the `mrtg.cfg.template` file as described above, th
 
 where `core-sw1-sw2-lan1` is the name as defined in `mrtg.cfg.template`.
 
-These graphs will be available in the *Statistics" menu under *Inter-Switch / PoP Graphs*.
+These graphs will be available in the *Statistics* menu under *Inter-Switch / PoP Graphs*.
