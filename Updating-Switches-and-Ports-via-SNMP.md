@@ -1,6 +1,6 @@
 Switch and switchport details can be updated automatically via SNMP using a cronjob such as:
 
-    10 * * * * /path/to/ixp-manager/bin/ixptool.sh -a switch-cli.snmp-poll
+    10 * * * * /path/to/ixp-manager/bin/ixptool.php -a switch-cli.snmp-poll
 
 This will echo any changes to stdout. If there are no changes and no errors then no information is printed. Possible options include:
 
