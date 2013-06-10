@@ -71,12 +71,32 @@ On FreeBSD, MRTG comes with an initd script by default and you can kick it off o
 
 However, on Ubuntu it does not but it comes with a `/etc/cron.d/mrtg` file which kicks it off every five minutes (it will demonise the first time and further cron jobs will have no effect). If you use this method, you will need to have your periodic update script restart / stop the daemon when the configuration changes.
 
-To start and stop it via standard initd scripts on Ubuntu, use [an initd script such as this](https://github.com/inex/IXP-Manager/blob/master/tools/runtime/mrtg/ubuntu-mrtg-initd) [source](http://www.iceflatline.com/2009/08/how-to-install-and-configure-mrtg-on-ubuntu-server/):
+To start and stop it via standard initd scripts on Ubuntu, use [an initd script such as this](https://github.com/inex/IXP-Manager/blob/master/tools/runtime/mrtg/ubuntu-mrtg-initd) ([source](http://www.iceflatline.com/2009/08/how-to-install-and-configure-mrtg-on-ubuntu-server/)):
 
     cp $APPLICATION_PATH/tools/runtime/mrtg/ubuntu-mrtg-initd /etc/init.d/mrtg
     chmod +x /etc/init.d/mrtg
     update-rc.d mrtg defaults
     /etc/init.d/mrtg start
+
+### Periodic Updating of MRTG Config
+
+You will need to update your MRTG configuration regularly so any additions / changes made to member ports will be reflected. To do this, create or update your periodic update script (e.g. `/usr/local/bin/ixp-periodic-update.sh`):
+
+    #! /bin/sh
+    
+    PATH=/usr/local/bin:${PATH}
+    dir=/usr/local/bin
+    
+    # Synchronise configuration files
+    ${dir}/update-mrtg-config-from-db.pl --configdir /etc/mrtg      \
+        --templatename /usr/local/etc/mrtg.cfg.template             \
+        --datadir /srv/mrtg --owner root --ixpname INEX
+                                
+    # Kick daemons
+    /etc/init.d/mrtg restart > /dev/null
+
+
+
 
 
     
