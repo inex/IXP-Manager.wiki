@@ -54,7 +54,7 @@ Now, copy the MRTG configuration update script:
 You can now generate your full MRTG configuration by executing a command such as:
 
     /usr/local/bin/update-mrtg-config-from-db.pl                                              
-        --configdir /etc/                                # location of MRTG's mrtg.conf file  
+        --configdir /etc/mrtg                            # location of MRTG's mrtg.conf file  
         --templatename /usr/local/etc/mrtg.cfg.template  # our template from above            
         --datadir /srv/mrtg                              # our data dir from above            
         --owner root                                     # file owners                        
@@ -71,6 +71,12 @@ On FreeBSD, MRTG comes with an initd script by default and you can kick it off o
 
 However, on Ubuntu it does not but it comes with a `/etc/cron.d/mrtg` file which kicks it off every five minutes (it will demonise the first time and further cron jobs will have no effect). If you use this method, you will need to have your periodic update script restart / stop the daemon when the configuration changes.
 
+To start and stop it via standard initd scripts on Ubuntu, use [an initd script such as this](https://github.com/inex/IXP-Manager/blob/master/tools/runtime/mrtg/ubuntu-mrtg-initd) [source](http://www.iceflatline.com/2009/08/how-to-install-and-configure-mrtg-on-ubuntu-server/):
+
+    cp $APPLICATION_PATH/tools/runtime/mrtg/ubuntu-mrtg-initd /etc/init.d/mrtg
+    chmod +x /etc/init.d/mrtg
+    update-rc.d mrtg defaults
+    /etc/init.d/mrtg start
 
 
     
