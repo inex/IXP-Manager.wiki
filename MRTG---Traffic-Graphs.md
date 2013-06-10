@@ -8,6 +8,8 @@
 
 Please ensure you have configured your port types correct as discussed in the *Port Types* section [of this page](Switch-and-Switch-Port-Management).
 
+Graphs are generated for bits per/second, packets p/s, errors p/s and discards p/s.
+
 ## Setting Up Your Server for Mrtg Collection
 
 In all cases below, `$APPLICATION_PATH` is the base directory of your IXP Manager installation. 
@@ -98,12 +100,26 @@ You will need to update your MRTG configuration regularly so any additions / cha
 Add the above script to cron to execute a few times a day (or as appropriate for your IXP).
 
 
-## Inter-Switch Link Graphs
+### Inter-Switch Link Graphs
 
 The above will generate graphs for all your customer ports and aggregate graphs for all items mentioned at the start of this page except inter-switch graphs (assuming your port types are set correctly).
 
 At the bottom of the [mrtg.cfg.template](https://github.com/inex/IXP-Manager/blob/master/tools/runtime/mrtg/mrtg.cfg.template) file are examples of how to set up inter-switch link graphs. Copy and edit these for your own infrastructure.
 
 
+## Integrating with IXP Manager
+
+Member / customer graphing will work immediately with one configuration option in `application/config/application.ini`. In the example above, our `WorkDir` was `/srv/mrtg` and so the configuration option you need is:
+
+    mrtg.path = /srv/mrtg
+
+That's it! If you want to use a separate server for collecting and generating the graphs, you can make this WorkDir available over HTTp/HTTPS (secured access by only the web server's IP of course!) and use a configuration option such as:
+
+    mrtg.path = http://mrtg.example.com/mrtg
+
+This is possible as graphs are read using [file_get_contents()](http://php.net/manual/en/function.file-get-contents.php).
+
+
+    
 
     
