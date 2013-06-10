@@ -113,13 +113,28 @@ Member / customer graphing will work immediately with one configuration option i
 
     mrtg.path = /srv/mrtg
 
-That's it! If you want to use a separate server for collecting and generating the graphs, you can make this WorkDir available over HTTp/HTTPS (secured access by only the web server's IP of course!) and use a configuration option such as:
+That's it! If you want to use a separate server for collecting and generating the graphs, you can make this WorkDir available over HTTP/HTTPS (secured access by only the web server's IP of course!) and use a configuration option such as:
 
     mrtg.path = http://mrtg.example.com/mrtg
 
 This is possible as graphs are read using [file_get_contents()](http://php.net/manual/en/function.file-get-contents.php).
 
 
-    
+### Aggregate IXP and Infrastructure Graphs
+
+Add configuration options as follows to `application/config/application.ini` for overall IXP and infrastructure aggregate graphs:
+
+    mrtg.traffic_graphs[] = "aggregate::Aggregate Graphs" 
+    mrtg.traffic_graphs[] = "network1::Infrastructure #1" 
+
+Use incrementing values from `1` after `network` above for each infrastructure you have defined. `aggregate` is the aggregate peering traffic (over all ports defined as peering ports) for the entire exchange.
+
+These graphs are available from the *Statistics* menu under *Overall Peering Statistics*. Also, the graphs on the admin dashboard are the monthly versions of these and will appear on the dashboard when configured as above.
+
+### Switch Aggregate Graphs
+
+These are defined and built automatically from the switches you have defined. These graphs are the aggregate of all switch ports (not just peering ports) - which, if you think about it, makes sense as core ports do need to be included here.
+
+
 
     
