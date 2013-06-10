@@ -10,19 +10,21 @@ Please ensure you have configured your port types correct as discussed in the *P
 
 ## Setting Up Your Server for Mrtg Collection
 
+In all cases below, `$APPLICATION_PATH` is the base directory of your IXP Manager installation. 
+
 You need to install some basic packages for MRTG to work - on Ubuntu for example, install:
 
     apt-get install libconfig-general-perl libnetaddr-ip-perl mrtg
 
 If you haven't already, install the Perl library for IXP Manager:
 
-    cd tools/perl-lib/IXPManager
+    cd $APPLICATION_PATH/tools/perl-lib/IXPManager
     perl Makefile.PL
     make install
 
 Then copy and edit the configuration file to set the database connection settings:
 
-    cp tools/perl-lib/IXPManager/ixpmanager.conf /usr/local/etc/
+    cp $APPLICATION_PATH/tools/perl-lib/IXPManager/ixpmanager.conf /usr/local/etc/
     joe /usr/local/etc/ixpmanager.conf #and set database settings
 
 You also need a folder to store all MRTG files. For example:
@@ -30,5 +32,34 @@ You also need a folder to store all MRTG files. For example:
     mkdir -p /srv/mrtg
     mkdir -p /srv/mrtg/members
 
+We bundle two files with IXP Manager for MRTG collection in [this directory](https://github.com/inex/IXP-Manager/tree/master/tools/runtime/mrtg) and they are:
+
+* `mrtg.cfg.template` - the basic MRTG configuration template which needs to be copied and edited for your specific set-up;
+* `update-mrtg-config-from-db.pl` - the Perl script to update your MRTG configuration based on the customers and ports defined in your IXP Manager database. 
+
+So, first we need to set up an appropriate template for your IXP:
+
+    cp $APPLICATION_PATH/tools/runtime/mrtg/mrtg.cfg.template /usr/local/etc/
+
+and edit it and set:
+
+* set the `WorkDir` to the directory you created above (e.g. `/srv/mrtg`);
+* change any references to `INEX` to your own IXP name;
+* set up any inter-switch trunks as required (see below).
+
+Now, copy the MRTG configuration update script:
+
+    cp $APPLICATION_PATH/tools/runtime/mrtg/update-mrtg-config-from-db.pl /usr/local/bin
+
+You can now generate your full MRTG configuration by executing a command such as:
+
+    /usr/local/bin/update-mrtg-config-from-db.pl                                              \
+        --configdir /etc/                                # location of MRTG's mrtg.conf file  \
+        --templatename /usr/local/etc/mrtg.cfg.template  # our template from above            \
+        --datadir /srv/mrtg                              # our data dir from above            \
+        --owner root                                     # file owners                        \
+        --ixpname INEX                                   # Your IXP name
+
+You need to set up a cron job to do this periodically (see below). Note that our template starts MRTG as a daemon (see below also).
 
 
