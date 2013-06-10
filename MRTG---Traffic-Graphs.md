@@ -95,6 +95,7 @@ You will need to update your MRTG configuration regularly so any additions / cha
     # Kick daemons
     /etc/init.d/mrtg restart > /dev/null
 
+Add the above script to cron to execute a few times a day (or as appropriate for your IXP).
 
 
 
