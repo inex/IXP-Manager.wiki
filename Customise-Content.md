@@ -12,10 +12,22 @@ If at all possible, try to not change the header and menus. There are already op
 The footer can be edited by:
 
     cp footer-content.phtml _skins/myskin
-    vi _skins/myskin
+    vi _skins/myskin/footer-content.phtml
 
 [INEX](https://www.inex.ie/) has invested a lot of time, money and effort over the years to build IXP Manager into the tool it is. Please leave a reference crediting us in the footer.
 
-If you wish to include a documentation menu in your IXP Manager, then:
+If you wish to include a [static documentation](Static-Documentation) menu in your IXP Manager, then:
 
     cp header-documentation.phtml _skins/myskin/header-documentation.phtml
+    vi _skins/myskin/header-documentation.phtml
+
+If you don't want any documentation menu, copy the above file and **empty it**. But please consider placing a link to the **About** page in the footer or elsewhere.
+
+If you want a **Staff Links** menu (visible to admins only) then:
+
+    cp staff-links.phtml _skins/myskin/staff-links.phtml
+    vi _skins/myskin/staff-links.phtml
+
+Again, if you don't want any staff links menu, copy the above file and **empty it**. 
+
+
