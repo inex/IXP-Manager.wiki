@@ -1,5 +1,7 @@
 **NB:** Ensure you read the page on [skinning IXP Manager](Skinning) before proceeding with this page.
 
+**NB:** Ensure you have fully completed / edited / read the `application/configs/application.ini` file and set your identity information.
+
 In the below, we assume you are in the `application/views` directory and that you have created a skin folder called `_skins/myskin`.
 
 Once you have IXP Manager set up and running, you need to customise various pieces of content to make it suitable for your IXP / to de-INEX-ify it.
@@ -30,4 +32,27 @@ If you want a **Staff Links** menu (visible to admins only) then:
 
 Again, if you don't want any staff links menu, copy the above file and **empty it**. 
 
+## New Customer / Member Welcome Email
+
+When you add a new customer, you can send them a *welcome email* (via a dropdown in the top right of the customer over page). To set the content of this:
+
+    mkdir -p _skins/myskin/customer/email
+    cp customer/email/welcome-email.phtml _skins/myskin/customer/email
+    vi _skins/myskin/customer/email/welcome-email.phtml
+
+If you want a more featured template to work off, use INEX's:
+
+    cp _skins/inex/customer/email/welcome-email.phtml _skins/myskin/customer/email
+
+## New User Welcome Email
+
+When a new user is added by an ADMIN or a CUSTADMIN, they are sent a welcome email with details on IXP Manager any any additional information your wish to provide. Set this up by:
+
+    mkdir -p _skins/myskin/user/email/html
+    cp user/email/html/welcome.phtml _skins/myskin/user/email/html
+    vi _skins/myskin/user/email/html/welcome.phtml
+
+Again, if you want a more featured template to work off, use INEX's:
+
+    cp _skins/inex/user/email/html/welcome.phtml _skins/myskin/user/email/html/
 
