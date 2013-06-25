@@ -75,4 +75,4 @@ and then (using Ubuntu as an example):
 
 ## Next Step
 
-Continue you installation with [Creating a Database](Installation-03-Database-Creation).
+Continue your installation with [Creating a Database](Installation-03-Database-Creation).
