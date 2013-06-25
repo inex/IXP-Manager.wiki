@@ -13,7 +13,7 @@ and then edit as appropriate.
 
 ## Creating the Schema
 
-If everything is set up correctly, the following (assuming you are in the `bin/` directory) should created your database:
+If everything is set up correctly, the following (assuming you are in the `bin/` directory) should create your database:
 
     ./doctrine2-cli.php orm:schema-tool:create
     ATTENTION: This operation should not be executed in a production environment.
