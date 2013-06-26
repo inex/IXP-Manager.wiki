@@ -44,4 +44,4 @@ Browsing to `http://hostname/ixp/` should now reveal the IXP Manager login page.
 
 ## Next Steps
 
-Continue you installation with [Creating Initial Database Objects](Installation-07-Creating-Initial-Database-Objects).
+Continue your installation with [Creating Initial Database Objects](Installation-07-Creating-Initial-Database-Objects).
