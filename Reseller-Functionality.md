@@ -12,6 +12,16 @@ Reseller mode must be explicitly enabled with an `application.ini` option:
 - A reseller cannot be *demoted* from reseller status while there are resold customers assigned to it.
 
 
+## Options
+
+    reseller.enabled = true
+
+To enable reseller functionality.
+
+    reseller.no_billing_for_resold_customers = false
+
+If your resold customers are billed directly by the reseller and not the IXP, set this to true to remove billing details from their admin and member areas.
+
 ## Coding Hints
 
 Reseller mode must be explicitly enabled with an `application.ini` option:
