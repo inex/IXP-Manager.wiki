@@ -10,7 +10,29 @@ Reseller mode must be explicitly enabled with an `application.ini` option:
 - Any customer can be marked as a *resold customer of a named reseller*. This is set in the add / edit customer page.
 - If a customer is a reseller or a resold customer, this is clearly visible in the customer overview page.
 - A reseller cannot be *demoted* from reseller status while there are resold customers assigned to it.
-- In the reseller overview page, there is a new tab listing all the customers they have resold to the IXP.
+- In the reseller customer overview page, there is a new tab listing all the customers they have resold to the IXP.
+- In the reseller customer overview page, the ports are separated into reseller uplink ports, the reseller's own peering ports and the fanout ports used to deliver the reseller's customers' traffic.
+
+### Reseller and Fanout Ports.
+
+For resellers, we need to enforce the **one port - one mac - one address** rule on the peering LAN. 
+
+Depending on switch technology, this can be done using
+
+* a virtual ethernet port; or
+* a dedcaited fanout switch / port.
+
+> Currently at INEX, we do not have a switch capable of virtual Ethernet in production so this is yet to be implemented.
+
+Typically, we'd assign a dedicated switch as a *fanout* switch with a *reseller uplink port* (or LAG). The reseller delivers their customer traffic in dedicated VLANs over this uplink port. We then break each individual customer's traffic into dedicated *fabout ports*. These physical fanout ports have a one to one relationship with peering ports for that customer (these can be single physical ports or LAGs). 
+
+The reseller functionality includes:
+
+* new switch port types for *reseller* (resller uplink ports) and *fanout*;
+* a clear relationship between peering ports that come via fanout ports;
+* a reseller has all their peering, reseller uplink and associated fanout ports listed in their overview page;
+* the add physical interface form and the add interface wizard support linking a peering port to a new fanout port as part of the process.
+
 
 
 ## Options
