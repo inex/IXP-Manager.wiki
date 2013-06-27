@@ -10,6 +10,7 @@ Reseller mode must be explicitly enabled with an `application.ini` option:
 - Any customer can be marked as a *resold customer of a named reseller*. This is set in the add / edit customer page.
 - If a customer is a reseller or a resold customer, this is clearly visible in the customer overview page.
 - A reseller cannot be *demoted* from reseller status while there are resold customers assigned to it.
+- In the reseller overview page, there is a new tab listing all the customers they have resold to the IXP.
 
 
 ## Options
