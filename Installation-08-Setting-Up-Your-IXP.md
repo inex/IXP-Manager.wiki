@@ -51,7 +51,7 @@ There is a table in the database called ''networkinfo'' which describes the peer
        dnsfile: /opt/bind/zones/reverse-vlan-70-ipv6.include
     2 rows in set (0.00 sec)
 
-We're transitioning away from the above but for now you'll need to add these manually for now as we have no frontend on this table. Most of the above should be self-explanatory:
+We're transitioning away from the above but for now you'll need to add these manually as we have no frontend on this table. Most of the above should be self-explanatory:
 
 * ''vlanid'' is the primary key from the ''vlan'' table;
 * protocol is either IPv**4** or IPv**6**;
@@ -60,7 +60,7 @@ We're transitioning away from the above but for now you'll need to add these man
 * ''rs[12]address'' is the address of the primary and secondary route servers;
 * ''dnsfile'' is used by a script to populate the inverse / rDNS entries for peering addresses.
 
-See [this page](Network Information) for details on the new more flexable version of this table that we are transitioning to. Some backend scripts still rely on the old table and we'll make it clear what script uses what table as we document this. If not stated, assume [this new method is used](Network Information).
+See [this page](Network Information) for details on the new more flexible version of this table that we are transitioning to. Some backend scripts still rely on the old table and we'll make it clear what script uses what table as we document this. If not stated, assume [this new method is used](Network Information).
 
 ## Adding Customers, Contacts, Users and Ports
 
