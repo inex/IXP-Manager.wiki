@@ -63,3 +63,15 @@ And in Smarty templates, you can add reseller only content via:
     {if $resellerMode}
         <!-- Your reseller content -->
     {/if}
+
+If you have a `$customer` entity, you can see if it is a reseller via:
+
+    if( $customer->isReseller() ) {}
+
+To see if a customer is a resold customer or get the reseller customer entity:
+
+    if( $customer->getReseller() ) {} // returns false if not a resold customer
+
+Finally, to get all resold customer entities of a reseller:
+
+    $customer->getResoldCustomers()
