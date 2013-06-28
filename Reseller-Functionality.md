@@ -28,9 +28,9 @@ Typically, we'd assign a dedicated switch as a *fanout* switch with a *reseller 
 
 The reseller functionality includes:
 
-* new switch port types for *reseller* (resller uplink ports) and *fanout*;
+* new switch port types for *reseller* (reseller uplink ports) and *fanout*;
 * a clear relationship between peering ports that come via fanout ports;
-* a reseller has all their peering, reseller uplink and associated fanout ports listed in their overview page;
+* a reseller has all their peering, reseller uplink and associated fanout ports listed in their overview and portal page;
 * the add physical interface form and the add interface wizard support linking a peering port to a new fanout port as part of the process.
 
 
