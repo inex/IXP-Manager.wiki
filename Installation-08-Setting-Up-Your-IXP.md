@@ -21,7 +21,7 @@ You can start by adding the following objects under the **IXP ADMIN ACTIONS** me
 When adding switches, you'll have to enter an *infrastructure*. At INEX, [we have two physically diverse](https://www.inex.ie/technical/netdiagram) infrastructures. If you only have one, enter `1`. For more, just use increasing integers. You can also use these of your IXP has separate peering LANs in multiple cities for example.
 
 * Switch ports - the ports on your switches; ensure you set your switch port types correctly as data entered here is used by various backend systems such as MRTG.
-* VLANs - on our infrastructures, we have multiple peering LANs. For example, we have the *primary peering LANs* and then some specialised ones such as *jumbo frame peering LAN* and *VoIP peering LAN*. You will need to create at least on peering LAN here.
+* VLANs - on our infrastructures, we have multiple peering LANs. For example, we have the *primary peering LANs* and then some specialised ones such as *jumbo frame peering LAN* and *VoIP peering LAN*. You will need to create at least one peering LAN here.
 * IP Addresses - add your ranges of IPv4 and v6 addresses to your peering LANs here.
 
 You now need to describe your peering LANs - for now this this a manual step:
