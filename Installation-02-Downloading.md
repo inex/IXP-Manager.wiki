@@ -51,8 +51,8 @@ Some of the required libraries (especially Zend, Smarty and Doctrine) are often 
 All of the libraries bar one are included as git submodules and can be installed by executing the following commands:
 
     cd /usr/local/ixp
-    git submodules init
-    git submodules update
+    git submodule init
+    git submodule update
 
 This will download and install all the required libraries under `library/`.
 
