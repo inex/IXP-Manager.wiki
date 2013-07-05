@@ -1,5 +1,24 @@
 IXP Manager sends / can send emails triggered by various events or cron jobs.
 
+## Port Utilisation Reports
+
+IXP Manager can send a daily email to given email address(es) warning when ports exceed a configured percentage utilisation. 
+
+**NB:** this feature requires that you have set up [MRTG graphing](MRTG---Traffic-Graphs) as the MRTG log files are used to calculate port usage.
+
+To enable these emails, set the following in your `application.ini`:
+
+    cli.port_utilisation.threshold = 0.8
+    cli.port_utilisation.from_email = "ops@example.com"
+    cli.port_utilisation.from_name  = "XXX Operations"
+    cli.port_utilisation.subject = "XXX Port Utilisation Report"
+    cli.port_utilisation.recipients[] = "someone@example.com"
+    cli.port_utilisation.recipients[] = "someone-else@example.com"
+
+In the above example, the utilisation threshold is 80%. Then, add a daily cron such as:
+
+    $APPLICATION_PATH/bin/ixptool.php -a cli.examine-port-utilisation >/dev/null
+
 ## Changes to Billing Details
 
 If you wish to notify an _accounts department / person_ when either an administrator or a customer updates (their) billing details, then set the following `application.ini`:
