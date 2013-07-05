@@ -147,3 +147,14 @@ If you have defined these in the `mrtg.cfg.template` file as described above, th
 where `core-sw1-sw2-lan1` is the name as defined in `mrtg.cfg.template`.
 
 These graphs will be available in the *Statistics* menu under *Inter-Switch / PoP Graphs*.
+
+## Inserting Traffic Data Into the Database
+
+There is a database table called `traffic_daily` which stores the daily / weekly / monthly / yearly average / max / total traffic in / out for bits / packets / errors and discards.
+
+This table is very useful and is used, for example, for generating alert emails based on port utilisation, unusual traffic deltas, etc.
+
+To have this information stored (which is gathered from the MRTG log files), put something like the following in your cron:
+
+    0 2     * * *   root    $APPLICATION_PATH/bin/ixptool.php -a cli.upload-traffic-stats-to-db
+
