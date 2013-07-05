@@ -17,7 +17,7 @@ To enable these emails, set the following in your `application.ini`:
 
 In the above example, the utilisation threshold is 80%. Then, add a daily cron such as:
 
-    $APPLICATION_PATH/bin/ixptool.php -a cli.examine-port-utilisation >/dev/null
+    $APPLICATION_PATH/bin/ixptool.php -a cli.examine-port-utilisation
 
 ## Changes to Billing Details
 
