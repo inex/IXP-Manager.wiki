@@ -19,6 +19,27 @@ In the above example, the utilisation threshold is 80%. Then, add a daily cron s
 
     30 10   * * tue  root  $APPLICATION_PATH/bin/ixptool.php -a cli.examine-port-utilisation
 
+## Traffic Delta Reports
+
+IXP Manager can send a daily email to given email address(es) highlighting any member traffic with deltas of average traffic greater that 1.5 the standard deviation over a given period.
+
+**Warning:** This feature needs some work as, for example, after a weekend you may find most members have fallen into this threshold! So, while it does need work, it's also a useful way of staying informed of what's happening with various member ports. 
+
+**NB:** this feature requires that you have set up [storing of MRTG traffic data to the database](MRTG---Traffic-Graphs).
+
+To enable these emails, set the following in your `application.ini`:
+
+    cli.traffic_differentials.stddev_calc_length = 60
+    cli.traffic_differentials.from_email = "ops@example.com"
+    cli.traffic_differentials.from_name  = "XXX Operations"
+    cli.traffic_differentials.subject = "XXX Traffic Differentials"
+    cli.traffic_differentials.recipients[] = "someone@example.com"
+    cli.traffic_differentials.recipients[] = "someone-else@example.com"
+
+In the above example, the standard deviation and mean is calculated over the last 60 days (or up to if less than that is available). Then, add a daily cron such as:
+
+    0 4 * * *  root  $APPLICATION_PATH/bin/ixptool.php -a cli.examine-traffic-deltas
+
 ## Changes to Billing Details
 
 If you wish to notify an _accounts department / person_ when either an administrator or a customer updates (their) billing details, then set the following `application.ini`:
