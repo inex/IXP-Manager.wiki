@@ -59,7 +59,7 @@ There are four steps to performing the syncronisation **for each list** which ar
 
 3. The execution of the `cli.mailing-list-unsubscribed` action which lists all users who are unsubscribed to the given mailing list based on their user preferences. This is piped to the `remove_members` Mailman script.
 
-4. The execution of the `cli.mailing-list-password-sync` action which sets the mailing list password for  all users who are unsubscribed to the given mailing list based on their IXP Manager user password. This action `exec()` the change password command directly. **See Password Syncronisation below.**
+4. The execution of the `cli.mailing-list-password-sync` action which sets the mailing list password for  all users who are unsubscribed to the given mailing list based on their IXP Manager user password. This action `exec()` the change password command directly. **See Password Syncronisation below.** Unlike the above three operations, the password sync executes a command directly (via PHP 'exec()'). If you just want to print the commands to stdout, add the parameters '-v -p noexec=1'.
 
 
 ## How to Implement
