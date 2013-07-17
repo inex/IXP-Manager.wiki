@@ -43,23 +43,23 @@ There are three main sections to the above:
 
 ## Explanation of Usage
 
-This mailing list syncronisation / integration code was written for existing Mailman lists we have at INEX where some lists are public with subscribers that will never have an account on INEX's IXP Manager. As such, these scripts are written so that email addresses in common between IXP Manager and Mailman can manage their subscriptions in IXP Manager but those other subscribers will be unaffected.
+This mailing list synchronisation / integration code was written for existing Mailman lists we have at INEX where some lists are public with subscribers that will never have an account on INEX's IXP Manager. As such, these scripts are written so that email addresses in common between IXP Manager and Mailman can manage their subscriptions in IXP Manager but those other subscribers will be unaffected.
 
 Users in IXP Manager will either be marked as being subscribed to a list, not subscribed to a list or neither (i.e. a new user). Subscriptions are managed by user preferences of the format:
 
     mailinglist.listname1.subscribed = 0/1
 
 
-There are four steps to performing the syncronisation **for each list** which are done using the IXP Manager CLI script `bin/ixptool.php`:
+There are four steps to performing the synchronisation **for each list** which are done using the IXP Manager CLI script `bin/ixptool.php`:
 
 
-1. The execution of the `cli.mailing-list-init` script which is really for new IXP Manager users (or initial set up of the mailing list feature). This script is piped the full subscribers list from Mailman (via `list_members`). This function will iterate through all users and, if they have no preference set for subscription to this list, adds either adds a not subscribed preference if their email address is not in the provided list of subscribers or a subscribed preference if it is.
+1. The execution of the `cli.mailing-list-init` script which is really for new IXP Manager users (or initial set up of the mailing list feature). This script is piped the full subscribers list from Mailman (via `list_members`). This function will iterate through all users and, if they have no preference set for subscription to this list, will either add a "not subscribed" preference if their email address is not in the provided list of subscribers or a "subscribed" preference if it is.
 
 2. The execution of the `cli.mailing-list-subscribed` action which lists all users who are subscribed to the given mailing list based on their user preferences. This is piped to the `add_members` Mailman script.
 
 3. The execution of the `cli.mailing-list-unsubscribed` action which lists all users who are unsubscribed to the given mailing list based on their user preferences. This is piped to the `remove_members` Mailman script.
 
-4. The execution of the `cli.mailing-list-password-sync` action which sets the mailing list password for  all users who are unsubscribed to the given mailing list based on their IXP Manager user password. This action `exec()` the change password command directly. **See Password Syncronisation below.** Unlike the above three operations, the password sync executes a command directly (via PHP `exec()`). If you just want to print the commands to stdout, add the parameters `-v -p noexec=1`.
+4. The execution of the `cli.mailing-list-password-sync` action which sets the mailing list password for  all users who are unsubscribed to the given mailing list based on their IXP Manager user password. This action `exec()` the change password command directly. **See Password Synchronisation below.** Unlike the above three operations, the password sync executes a command directly (via PHP `exec()`). If you just want to print the commands to stdout, add the parameters `-v -p noexec=1`.
 
 
 ## How to Implement
@@ -73,7 +73,7 @@ This generates a script called ``mailing-list-sync.sh`` which performs each of t
 You should now put this script into crontab and run as often as you feel is necessary. The current *success* message for a user updating their subscriptions says *within 12 hours* so we'd recommend at least running twice a day.
 
 
-## Password Syncronisation
+## Password Synchronisation
 
 By default, passwords from IXP Manager users with mailing list subscriptions will be sync'd to Mailman. 
 
