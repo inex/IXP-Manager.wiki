@@ -31,7 +31,7 @@ And these are augmented with:
 * [Bootbox](http://bootboxjs.com/) - extends Bootstrap's model dialog;
 * [Bootstrap-Zend-Framework](https://github.com/inex/Bootstrap-Zend-Framework) - styles Zend forms using Bootstrap;
 * [OSS-Framework](https://github.com/opensolutions/OSS-Framework) - a library of useful extensions to ZF by [Open Solutions](http://www.opensolutions.ie/); 
-* [Minify[(https://github.com/opensolutions/Minify) - a tool to make minimising and packing JS and CSS files into bundles easier (optional).
+* [Minify](https://github.com/opensolutions/Minify) - a tool to make minimising and packing JS and CSS files into bundles easier (optional).
 
 
 Then, we additionally use the following which are included in our Git source:
