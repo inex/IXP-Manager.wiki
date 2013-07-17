@@ -43,7 +43,7 @@ Then, we additionally use the following which are included in our Git source:
   * [ColorBox](http://www.jacklmoore.com/colorbox)
   * [Chosen](http://harvesthq.github.com/chosen/)
   * [Throbber.js](http://aino.github.com/throbber.js/)
-  * and a few smaller libraries (which can be found under `public/js/`
+  * and a few smaller libraries (which can be found under `public/js/`)
 
 ## Next Step
 
