@@ -1,4 +1,4 @@
-**Development sponsored by: FIXME**
+**Development sponsored by: IXX Corp**
 
 This page explains the new replacement for the _Network Information_ table discussed in the [Setting Up Your IXP](Installation-08-Setting-Up-Your-IXP) part of the installation. This old table is quite inflexible - the new table is a collection of key / value pairs making it much more useful. 
 
@@ -64,4 +64,4 @@ In the VLANs section of IXP Manager, click the _information_ button next to the 
 
 ## Access VLAN Network Information
 
-See the `getXXX()` functions in the [VLAN entity]() file. There are many custom ones defined for the above or use the generic ones for any properties you define yourself.
+See the `getXXX()` functions in the [VLAN entity](https://github.com/inex/IXP-Manager/blob/master/application/Entities/Vlan.php) file. There are many custom ones defined for the above or use the generic ones for any properties you define yourself.
