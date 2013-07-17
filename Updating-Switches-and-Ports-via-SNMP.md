@@ -21,7 +21,7 @@ The information gathered by this is visible on the _Switch_ page (select _Switch
 
 This same script will also poll all switch ports and:
 
-* update details such as ifAlias, operational and admin states, speeed, etc;
+* update details such as ifAlias, operational and admin states, speed, etc;
 * alert on new ports found;
 * alert of ports that have disappeared.
 
