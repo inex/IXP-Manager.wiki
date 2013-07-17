@@ -8,7 +8,7 @@ This will echo any changes to stdout. If there are no changes and no errors then
 * `-p switch=$name` where `$name` is the switch name as defined in the switch table. Without this parameter, all active switches are polled.
 * `-p noflush=1` performs a dry run with no details saved to the database.
 
-**NB:* If using multiple `-p` options, separate them with a comma such as: `-p switch=$name,noflush=1`.
+*NB:* If using multiple `-p` options, separate them with a comma such as: `-p switch=$name,noflush=1`.
 
 
 # Switch Details
