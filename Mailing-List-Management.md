@@ -2,7 +2,7 @@ IXP Manager has the ability to allow its users to subscribe / unsubscribe from M
 
 The following sections explain the steps in how this is set up.
 
-**NB:** This facility does not perform a 100% syncronisation. Any mailing list members that are added separately without a matching user in IXP Manager are not interfered with.
+**NB:** This facility does not perform a 100% synchronisation. Any mailing list members that are added separately without a matching user in IXP Manager are not interfered with.
 
 ## Configuring Available Mailman Lists
 
