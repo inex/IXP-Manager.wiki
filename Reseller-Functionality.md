@@ -20,7 +20,7 @@ For resellers, we need to enforce the **one port - one mac - one address** rule 
 Depending on switch technology, this can be done using
 
 * a virtual ethernet port; or
-* a dedcaited fanout switch / port.
+* a dedicated fanout switch / port.
 
 > Currently at INEX, we do not have a switch capable of virtual Ethernet in production so this is yet to be implemented.
 
