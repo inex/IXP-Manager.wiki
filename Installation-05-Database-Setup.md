@@ -36,7 +36,7 @@ Schema diagrams are available [here](https://github.com/inex/IXP-Manager/tree/ma
 
 ## Next Steps
 
-Continue you installation with [Setting up Apache](Installation-06-Apache-Setup)
+Continue your installation with [Setting up Apache](Installation-06-Apache-Setup)
 
 ## Possible Errors
 
