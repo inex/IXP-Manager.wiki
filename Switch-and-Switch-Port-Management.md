@@ -12,7 +12,7 @@ If you have issues with adding switches by SNMP, you are advised to post to the 
 
 ## Keeping Switch and Switch Ports Updated
 
-See [this page](Updating-Switches-and-Ports-via-SNMP) for details of how to set up a cron job to regularly poll your switches to keep switch details up to date. If nothing changes, there us no output but it will output information such as:
+See [this page](Updating-Switches-and-Ports-via-SNMP) for details of how to set up a cron job to regularly poll your switches to keep switch details up to date. If nothing changes, there is no output but it will output information such as:
 
 * new switch OS version found
 * new ports found
