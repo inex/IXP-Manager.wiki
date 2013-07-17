@@ -24,7 +24,7 @@ Depending on switch technology, this can be done using
 
 > Currently at INEX, we do not have a switch capable of virtual Ethernet in production so this is yet to be implemented.
 
-Typically, we'd assign a dedicated switch as a *fanout* switch with a *reseller uplink port* (or LAG). The reseller delivers their customer traffic in dedicated VLANs over this uplink port. We then break each individual customer's traffic into dedicated *fabout ports*. These physical fanout ports have a one to one relationship with peering ports for that customer (these can be single physical ports or LAGs). 
+Typically, we'd assign a dedicated switch as a *fanout* switch with a *reseller uplink port* (or LAG). The reseller delivers their customer traffic in dedicated VLANs over this uplink port. We then break each individual customer's traffic into dedicated *fanout ports*. These physical fanout ports have a one to one relationship with peering ports for that customer (these can be single physical ports or LAGs). 
 
 The reseller functionality includes:
 
