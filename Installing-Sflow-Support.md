@@ -14,7 +14,7 @@ The RRD files are stored on disk and can be accessed either by home-grown code o
 
 Many vendors support sflow, but some do not.  There is a [partial list](http://www.sflow.org/products/network.php) on the sflow web site.  Unfortunately, IXP Manager does not support netflow data export for traffic analysis.
 
-Sflow uses data sampling.  This means that the results it produces are not 100% correct, but on a large data sets, it tends to be quite accurate.  Each switch needs to be configured to have a particular sampling rate. The exact rate chosen will depend on the traffic levels on the switch, how powerful the switch management plane CPU is, and how much bandwidth is available for the switch management.
+Sflow uses data sampling.  This means that the results it produces are not 100% correct, but on large data sets, it tends to be quite accurate.  Each switch needs to be configured to have a particular sampling rate. The exact rate chosen will depend on the traffic levels on the switch, how powerful the switch management plane CPU is, and how much bandwidth is available for the switch management.
 
 On a small setup with relatively low levels of traffic (e.g. 100kpps), it would be useful to leave the sampling rate very low (e.g. 1:256).  If the switch or the entire network is handling very large quantities of traffic, this figure should be high enough that IXP ports with low quantities of traffic will still get goot quality graphs, but low enough that the switch management CPU isn't trashed, and that packets are not dropped on the management ethernet port.
 
