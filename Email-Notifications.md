@@ -17,7 +17,7 @@ To enable these emails, set the following in your `application.ini`:
 
 In the above example, the utilisation threshold is 80%. Then, add a daily cron such as:
 
-    30 10   * * tue  root  $APPLICATION_PATH/bin/ixptool.php -a cli.examine-port-utilisation
+    30 10   * * tue  root  $APPLICATION_PATH/bin/ixptool.php -a statistics-cli.email-port-utilisation
 
 ## Traffic Delta Reports
 
@@ -38,7 +38,7 @@ To enable these emails, set the following in your `application.ini`:
 
 In the above example, the standard deviation and mean is calculated over the last 60 days (or up to if less than that is available). Then, add a daily cron such as:
 
-    0 4 * * *  root  $APPLICATION_PATH/bin/ixptool.php -a cli.examine-traffic-deltas
+    0 4 * * *  root  $APPLICATION_PATH/bin/ixptool.php -a statistics-cli.email-traffic-deltas
 
 ## Changes to Billing Details
 
