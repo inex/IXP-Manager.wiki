@@ -156,5 +156,5 @@ This table is very useful and is used, for example, for generating alert emails 
 
 To have this information stored (which is gathered from the MRTG log files), put something like the following in your cron:
 
-    0 2     * * *   root    $APPLICATION_PATH/bin/ixptool.php -a cli.upload-traffic-stats-to-db
+    0 2     * * *   root    $APPLICATION_PATH/bin/ixptool.php -a statistics-cli.upload-traffic-stats-to-db
 
