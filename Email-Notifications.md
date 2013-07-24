@@ -15,9 +15,31 @@ To enable these emails, set the following in your `application.ini`:
     cli.port_utilisation.recipients[] = "someone@example.com"
     cli.port_utilisation.recipients[] = "someone-else@example.com"
 
-In the above example, the utilisation threshold is 80%. Then, add a daily cron such as:
+In the above example, the utilisation threshold is 80%. Then, add a cron such as:
 
     30 10   * * tue  root  $APPLICATION_PATH/bin/ixptool.php -a statistics-cli.email-port-utilisation
+
+## Ports with Errors/Discards Report
+
+IXP Manager can send a daily email to given email address(es) warning when ports have non-zero counters for errors or discards from _yesterday_. Emails are only sent if at least one port has counters.
+
+**NB:** this feature requires that you have set up [MRTG graphing](MRTG---Traffic-Graphs) as the MRTG log files are used as the counters.
+
+To enable these emails, set the following in your `application.ini`:
+
+    ; note that the %s in the subject below is replaced 
+    ; with Errors / Discards as appropriate by the script
+    ;
+    cli.ports_with_counts.from_email = "ops@example.com" 
+    cli.ports_with_counts.from_name  = "IXP Operations"  
+    cli.ports_with_counts.subject = "IXP - Ports with %s"
+    cli.ports_with_counts.recipients[] = "someone@example.com"
+    cli.ports_with_counts.recipients[] = "someone-else@example.com"
+
+Then, add a daily cron such as:
+
+    35 10  * * *  root  $APPLICATION_PATH/bin/ixptool.php -a statistics-cli.email-ports-with-errors
+    40 10  * * *  root  $APPLICATION_PATH/bin/ixptool.php -a statistics-cli.email-ports-with-discards
 
 ## Traffic Delta Reports
 
