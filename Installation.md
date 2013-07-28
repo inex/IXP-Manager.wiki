@@ -12,3 +12,4 @@ This instruction is broken into subsections which should be followed in order:
 6. [Setting up Apache](Installation-06-Apache-Setup)
 7. [Creating Initial Database Objects](Installation-07-Creating-Initial-Database-Objects)
 8. [Setting Up Your IXP](Installation-08-Setting-Up-Your-IXP)
+9. [Upgrading IXP Manager](Installation-09-Upgrading-IXP-Manager)
