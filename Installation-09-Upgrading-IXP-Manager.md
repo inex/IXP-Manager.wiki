@@ -8,7 +8,8 @@ The [CHANGELOG](https://github.com/inex/IXP-Manager/blob/master/CHANGELOG.md) co
    * `application.ini` changes;
    * database schema updates;
    * running additional scripts or tasks specified.
-4. Repeat steps (2) and (3) until you've reached the latest version.
+4. Restart Memcached. **Do not forget / skip this step!**
+5. Repeat steps (2), (3) and (4) until you've reached the latest version.
 
 
 ## Correcting Database Issues / Verifying Your Schema
@@ -31,8 +32,14 @@ And you can let Doctrine make the changes for you via:
 
     $ ./doctrine2-cli.php orm:schema-tool:update --force
 
-### Update Entities, Proxies and Repositories
+### Updating Entities, Proxies and Repositories
 
 Doctrine2 maintains the entities, proxies and repository classes. Ideally you should never need to do the following on a production installation - as we maintain these files with Git - but if you're developing / testing IXP Manager, you may need to.
 
-The general process 
+The process for updating these files with schema changes / updates is:
+
+    /etc/init.d/memcached restart    # (or as appropriate for your system)
+    ./doctrine2-cli.php orm:generate-entities ../application/
+    ./doctrine2-cli.php orm:generate-proxies
+    ./doctrine2-cli.php orm:generate-repositories ../application/
+
