@@ -6,6 +6,33 @@ The [CHANGELOG](https://github.com/inex/IXP-Manager/blob/master/CHANGELOG.md) co
 2. Using Git, checkout the next version up from yours. All versions are tagged `vx.y.z`.
 3. Complete any tasks identified by the changelog for the next version such as:
    * `application.ini` changes;
-   * database schema updates.
+   * database schema updates;
+   * running additional scripts or tasks specified.
 4. Repeat steps (2) and (3) until you've reached the latest version.
 
+
+## Correcting Database Issues / Verifying Your Schema
+
+Because of the manual process of database updates, it is possible your database schema may fall out of sync. 
+
+If you are having issues, **first and foremost, restart Memcached**. Doctrine2 caches entities and schema information in Memcached so, after an upgrade, you must restart Memcached.
+
+You can verify and update your schema using the `bin/doctrine2-cli.php` script. The first action should be validation - here is a working example with no database issues:
+
+    $ ./doctrine2-cli.php orm:validate-schema
+    [Mapping]  OK - The mapping files are correct.
+    [Database] OK - The database schema is in sync with the mapping files.
+
+If there are issues, you can use the following to show what SQL commands are required to bring your schema into line:
+
+    $ ./doctrine2-cli.php orm:schema-tool:update --dump-sql
+
+And you can let Doctrine make the changes for you via:
+
+    $ ./doctrine2-cli.php orm:schema-tool:update --force
+
+### Update Entities, Proxies and Repositories
+
+Doctrine2 maintains the entities, proxies and repository classes. Ideally you should never need to do the following on a production installation - as we maintain these files with Git - but if you're developing / testing IXP Manager, you may need to.
+
+The general process 
