@@ -1,6 +1,6 @@
 IXP Manager requires a MySQL(*) database. In this step we will just create the database and access details, in a later step we will use Doctrine to create the schema.
 
-(*) Doctrine ORM uses a Database Abstraction Layer (DBAL) meaning that [any supported database](http://www.doctrine-project.org/projects/dbal.html) by Doctrine should work fine but we have used MySQL exclusively.
+(*) Doctrine ORM uses a Database Abstraction Layer (DBAL) meaning that [any supported database](http://www.doctrine-project.org/projects/dbal.html) by Doctrine should work fine but we have used MySQL / MariaDB exclusively and do not support any others. Nor do we guarantee that at some point we will start using MySQL specific features.
 
 
 ## Database and User Creation
