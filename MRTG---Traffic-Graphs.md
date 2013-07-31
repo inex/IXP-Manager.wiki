@@ -111,15 +111,17 @@ At the bottom of the [mrtg.cfg.template](https://github.com/inex/IXP-Manager/blo
 
 ## Integrating with IXP Manager
 
-Member / customer graphing will work immediately with one configuration option in `application/config/application.ini`. In the example above, our `WorkDir` was `/srv/mrtg` and so the configuration option you need is:
+Member / customer graphing will work immediately with one configuration option in the IXP table of the database. In the example above, our `WorkDir` was `/srv/mrtg` and so the configuration option you need is to set the `mrtg_path` of your IXP in the `ixp` table as follows:
 
-    mrtg.path = /srv/mrtg
+    UPDATE `ixp` SET `mrtg_path` = '/srv/mrtg';
 
-That's it! If you want to use a separate server for collecting and generating the graphs, you can make this WorkDir available over HTTP/HTTPS (secured access by only the web server's IP of course!) and use a configuration option such as:
+If you are using the multi-IXP environment, you can set the above in the frontend under the IXPs menu option - and, **in a muilti-IXP environment, you will need to set it per IXP**.
 
-    mrtg.path = http://mrtg.example.com/mrtg
+That's it! If you want to use a separate server for collecting and generating the graphs, you can make this WorkDir available over HTTP/HTTPS (secured access by only the web server's IP of course!) and use a configuration option such as the following in place of `/srv/mrtg':
 
-This is possible as graphs are read using [file_get_contents()](http://php.net/manual/en/function.file-get-contents.php).
+    http://mrtg.example.com/mrtg
+
+This is possible as graphs are read using [readfile()](http://php.net/manual/en/function.readfile.php).
 
 
 ### Aggregate IXP and Infrastructure Graphs
@@ -157,4 +159,3 @@ This table is very useful and is used, for example, for generating alert emails 
 To have this information stored (which is gathered from the MRTG log files), put something like the following in your cron:
 
     0 2     * * *   root    $APPLICATION_PATH/bin/ixptool.php -a statistics-cli.upload-traffic-stats-to-db
-
