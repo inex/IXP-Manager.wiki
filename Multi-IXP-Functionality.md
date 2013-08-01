@@ -41,3 +41,7 @@ If you have a `$customer` entity, you can get their associated IXPs via:
 To get all customers of a specific IXP:
 
     $ixp->getCustomers()
+
+To get the default IXP in single-IXP mode:
+
+    $ixp = $this->getD2R( '\\Entities\\IXP' )->getDefault();
