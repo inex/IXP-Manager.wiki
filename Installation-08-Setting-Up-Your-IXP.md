@@ -89,6 +89,7 @@ These are just some of the backend automatic provisioning / configuration tasks 
 * Nagios configuration
 * IXP Staff email
 * DNS zone population
+* [Export Member Details](Exporting-Member-Details)
 
 **All of these need to be documented.**
 
