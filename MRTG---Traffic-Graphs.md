@@ -140,10 +140,14 @@ These are defined and built automatically from the switches you have defined. Th
 
 If you have defined these in the `mrtg.cfg.template` file as described above, then add a configuration line such as the following for each to `application/config/application.ini`:
 
-    mrtg.trunk_graphs[] = "core-sw1-sw2-lan1::PoP 1 to PoP 2 (LAN1)"
-    mrtg.trunk_graphs[] = "core-sw1-sw3-lan1::PoP 1 to PoP 3 (LAN1)"
+    mrtg.trunk_graphs[] = "ixpid::core-sw1-sw2-lan1::PoP 1 to PoP 2 (LAN1)"
+    mrtg.trunk_graphs[] = "ixpid::core-sw1-sw3-lan1::PoP 1 to PoP 3 (LAN1)"
 
-where `core-sw1-sw2-lan1` is the name as defined in `mrtg.cfg.template`.
+where:
+
+* ixpid is the ID (from the database table `ixp`) of the IXP where these graphs reside. In a single-IXP environment (i.e. you have not enabled [multi-IXP](Multi-IXP-Functionality)), this will always be `1`;
+* `core-sw1-sw2-lan1` is the name as defined in `mrtg.cfg.template`; and 
+* `PoP 1 to PoP 2 (LAN1)` is the title used on the frontend.
 
 These graphs will be available in the *Statistics* menu under *Inter-Switch / PoP Graphs*.
 
