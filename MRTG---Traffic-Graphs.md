@@ -115,7 +115,7 @@ Member / customer graphing will work immediately with one configuration option i
 
     UPDATE `ixp` SET `mrtg_path` = '/srv/mrtg';
 
-If you are using the multi-IXP environment, you can set the above in the frontend under the IXPs menu option - and, **in a muilti-IXP environment, you will need to set it per IXP**.
+If you are using the multi-IXP environment, you can set the above in the frontend under the IXPs menu option - and, **in a muilti-IXP environment, you will need to set it per IXP**. If you are in single-IXP mode, you can find a link to edit the IXP under the *Infrastructres* page.
 
 That's it! If you want to use a separate server for collecting and generating the graphs, you can make this WorkDir available over HTTP/HTTPS (secured access by only the web server's IP of course!) and use a configuration option such as the following in place of `/srv/mrtg':
 
@@ -126,12 +126,9 @@ This is possible as graphs are read using [readfile()](http://php.net/manual/en/
 
 ### Aggregate IXP and Infrastructure Graphs
 
-Add configuration options as follows to `application/config/application.ini` for overall IXP and infrastructure aggregate graphs:
+The MRTG script creates aggregate graphs for the entire IXP as well as per-infrastructure graphs. These are named `aggregate` for the IXP and `networkX` for the infrastructures. Edit your IXP and infrastructures and set the *Aggregate Graph Name* to these as appropriate.
 
-    mrtg.traffic_graphs[] = "aggregate::Aggregate Graphs" 
-    mrtg.traffic_graphs[] = "network1::Infrastructure #1" 
-
-Use incrementing values from `1` after `network` above for each infrastructure you have defined. `aggregate` is the aggregate peering traffic (over all ports defined as peering ports) for the entire exchange.
+Use incremental values from `1` after `network` above for each infrastructure you have defined. `aggregate` is the aggregate peering traffic (over all ports defined as peering ports) for the entire exchange.
 
 These graphs are available from the *Statistics* menu under *Overall Peering Graphs*. Also, the graphs on the admin dashboard are the monthly versions of these and will appear on the dashboard when configured as above.
 
