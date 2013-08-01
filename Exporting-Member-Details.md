@@ -13,4 +13,10 @@ There are two examples included:
 
 This was based on LONAP's original members detail page and can be seen in the file [`_skins/example/public/member-details.phtml`](https://github.com/inex/IXP-Manager/blob/master/application/views/_skins/example/public/member-details.phtml).
 
-If your [skin configuration](Skinning) is set to `example`, then this page could be viewed using a URL such as https://www.example.com/ixp/public/member-details. It could be easily edited and included directly into an existing webpage or styled and added as the content of an iframe.
+If your [skin configuration](Skinning) is set to `example`, then this page could be viewed using a URL such as `https://www.example.com/ixp/public/member-details`. It could be easily edited and included directly into an existing webpage or styled and added as the content of an iframe.
+
+## A JSON Example
+
+There is a JSON example in [`_skins/example/public/member-details/json.phtml`](https://github.com/inex/IXP-Manager/blob/master/application/views/_skins/example/public/member-details/json.phtml). It is quite clunky but it allows customisation without code changes.
+
+This would be accessed as `https://www.example.com/ixp/public/member-details/format/json/template/json`.
