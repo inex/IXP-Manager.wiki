@@ -3,14 +3,15 @@ The upgrade process for IXP Manager is currently a manual task. Especially datab
 The [CHANGELOG](https://github.com/inex/IXP-Manager/blob/master/CHANGELOG.md) contains all the information you need. The general process is:
 
 1. Identify which version of IXP Manager you are running (it's in the footer of all web pages and it can be found in `library/IXP/Version.php`.
-2. Using Git, checkout the next version up from yours. All versions are tagged `vx.y.z`.
-3. Complete any tasks identified by the changelog for the next version such as:
+2. Enable [maintenance mode](Maintenance-Mode).
+3. Using Git, checkout the next version up from yours. All versions are tagged `vx.y.z`.
+4. Complete any tasks identified by the changelog for the next version such as:
    * `application.ini` changes;
    * database schema updates;
    * running additional scripts or tasks specified.
-4. Restart Memcached. **Do not forget / skip this step!**
-5. Repeat steps (2), (3) and (4) until you've reached the latest version.
-
+5. Restart Memcached. **Do not forget / skip this step!**
+6. Repeat steps (2), (3) and (4) until you've reached the latest version.
+7. Disable [maintenance mode](Maintenance-Mode).
 
 ## Correcting Database Issues / Verifying Your Schema
 
@@ -42,4 +43,3 @@ The process for updating these files with schema changes / updates is:
     ./doctrine2-cli.php orm:generate-entities ../application/
     ./doctrine2-cli.php orm:generate-proxies
     ./doctrine2-cli.php orm:generate-repositories ../application/
-
