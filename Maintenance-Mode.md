@@ -2,6 +2,8 @@
 
 While most [updates](Installation-09-Upgrading-IXP-Manager) of IXP Manager are quick, some may be more involved with schema updates or complicated migration steps. In these cases it's useful and advisable to put IXP Manager in *maintenance mode*.
 
+When maintenance mode is enabled, the front-end will make it abundantly clear that the user is in maintenance mode via page titles and footer alerts. This way, the user will not forget to disable maintenance mode when finished. There is also a defined constant called `MAINTENANCE_MODE` which will evaluate as true or false.
+
 ## Set Up Maintenance Mode
 
 To set up maintenance mode, copy our default file as follows:
