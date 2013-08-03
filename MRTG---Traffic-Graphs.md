@@ -90,13 +90,6 @@ We've made these files very modular so, if you need to change them, you should o
 
 which are included just after the header and at the very end respectivily. Skinning these will allow you to easily drop additional content into your MRTG configuration.
 
-### Inter-Switch Link Graphs
-
-The above will generate graphs for all your customer ports and aggregate graphs for all items mentioned at the start of this page except inter-switch graphs (assuming your port types are set correctly).
-
-At the bottom of the [mrtg.cfg.template](https://github.com/inex/IXP-Manager/blob/master/tools/runtime/mrtg/mrtg.cfg.template) file are examples of how to set up inter-switch link graphs. Copy and edit these for your own infrastructure.
-
-
 ## Integrating with IXP Manager
 
 Member / customer graphing will work immediately with one configuration option in the IXP table of the database. In the example above, our `workdir` was `/srv/mrtg` and so the configuration option you need is to set the `mrtg_path` of your IXP in the `ixp` table as follows:
@@ -124,7 +117,11 @@ These are defined and built automatically from the switches you have defined. Th
 
 ### Inter-Switch / Trunk Graphs
 
-If you have defined these in the `mrtg.cfg.template` file as described above, then add a configuration line such as the following for each to `application/config/application.ini`:
+The above will generate graphs for all your customer ports and aggregate graphs for all items mentioned at the start of this page except inter-switch graphs. There is currently really no way to be able to create a sane definition of these in the IXP Manager database, so we chicken out and let each IXP do it manually.  Simplicity r00lz.
+
+[Skin](Skinning) the `trunks.cfg` file as we have done as a [working / production example here](https://github.com/inex/IXP-Manager/blob/nf-mrtg-generator/application/views/_skins/inex/statistics-cli/mrtg/trunks.cfg). 
+
+Once you have defined your own trunks as described above, then add a configuration line such as the following for each to `application/config/application.ini`:
 
     mrtg.trunk_graphs[] = "ixpid::core-sw1-sw2-lan1::PoP 1 to PoP 2 (LAN1)"
     mrtg.trunk_graphs[] = "ixpid::core-sw1-sw3-lan1::PoP 1 to PoP 3 (LAN1)"
@@ -134,6 +131,8 @@ where:
 * ixpid is the ID (from the database table `ixp`) of the IXP where these graphs reside. In a single-IXP environment (i.e. you have not enabled [multi-IXP](Multi-IXP-Functionality)), this will always be `1`;
 * `core-sw1-sw2-lan1` is the name as defined in `mrtg.cfg.template`; and 
 * `PoP 1 to PoP 2 (LAN1)` is the title used on the frontend.
+
+We've included matching sample `mrtg.trunk_graphs` in our skinned file above.
 
 These graphs will be available in the *Statistics* menu under *Inter-Switch / PoP Graphs*.
 
