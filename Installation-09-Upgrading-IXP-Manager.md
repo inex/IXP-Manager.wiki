@@ -5,13 +5,14 @@ The [CHANGELOG](https://github.com/inex/IXP-Manager/blob/master/CHANGELOG.md) co
 1. Identify which version of IXP Manager you are running (it's in the footer of all web pages and it can be found in `library/IXP/Version.php`.
 2. Enable [maintenance mode](Maintenance-Mode).
 3. Using Git, checkout the next version up from yours. All versions are tagged `vx.y.z`.
-4. Complete any tasks identified by the changelog for the next version such as:
+4. Ensure your foreign references to submodules are in sync via: `git submodule update`
+5. Complete any tasks identified by the changelog for the next version such as:
    * `application.ini` changes;
    * database schema updates;
    * running additional scripts or tasks specified.
-5. Restart Memcached. **Do not forget / skip this step!**
-6. Repeat steps (2), (3) and (4) until you've reached the latest version.
-7. Disable [maintenance mode](Maintenance-Mode).
+6. Restart Memcached. **Do not forget / skip this step!**
+7. Repeat steps (2), (3) and (4) until you've reached the latest version.
+8. Disable [maintenance mode](Maintenance-Mode).
 
 ## Correcting Database Issues / Verifying Your Schema
 
