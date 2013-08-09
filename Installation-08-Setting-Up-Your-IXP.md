@@ -85,7 +85,7 @@ These are just some of the backend automatic provisioning / configuration tasks 
 * RADIUS authentication provisioning
 * TACACS authentication provisioning
 * Console server provisioning
-* Smokeping configuration
+* [Smokeping configuration](Smokeping)
 * Nagios configuration
 * IXP Staff email
 * DNS zone population
