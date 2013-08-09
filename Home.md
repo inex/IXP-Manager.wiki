@@ -54,3 +54,12 @@ If you want commercial support, please contact the authors directly for a quote:
  * info (at) netability.ie
 
 Any code developed commercially or otherwise will be released under the same license as **IXP Manager**.
+
+## Sponsors
+
+The primary sponsors and developers are the team at [INEX](https://www.inex.ie) who have been working on IXP Manager since 2007 (or earlier in some areas).
+
+As well as [INEX](https://www.inex.ie), the following have sponsored the IXP Manager project by using the commercial support options above to extend IXP Manager's capabilities.
+
+* [IIX Corp.](http://www.iixpeering.net/) - International Internet Exchange
+* [LONAP](http://www.lonap.net/) - London Access Point
