@@ -121,7 +121,7 @@ The above will generate graphs for all your customer ports and aggregate graphs 
 
 [Skin](Skinning) the `trunks.cfg` file as we have done as a [working / production example here](https://github.com/inex/IXP-Manager/blob/nf-mrtg-generator/application/views/_skins/inex/statistics-cli/mrtg/trunks.cfg). 
 
-Once you have defined your own trunks as described above, then add a configuration line such as the following for each to `application/config/application.ini`:
+Once you have defined your own trunks as described above, then add a configuration line such as the following for each to `application/configs/application.ini`:
 
     mrtg.trunk_graphs[] = "ixpid::core-sw1-sw2-lan1::PoP 1 to PoP 2 (LAN1)"
     mrtg.trunk_graphs[] = "ixpid::core-sw1-sw3-lan1::PoP 1 to PoP 3 (LAN1)"
