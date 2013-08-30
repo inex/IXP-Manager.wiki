@@ -50,11 +50,11 @@ See the [template files here](https://github.com/inex/IXP-Manager/tree/master/ap
 
 You can then generate the configuration via:
 
-    APPLICATION_PATH/bin/ixptool.php -a -a smokeping-cli.gen-conf >/path/to/smokeping/config
+    APPLICATION_PATH/bin/ixptool.php -a smokeping-cli.gen-conf >/path/to/smokeping/config
 
 If you set `smokeping.conf.dstfile` above, then you can just do:
 
-    APPLICATION_PATH/bin/ixptool.php -a -a smokeping-cli.gen-conf
+    APPLICATION_PATH/bin/ixptool.php -a smokeping-cli.gen-conf
 
 and allow cron to email any potential error output. After this, just (re)start Smokeping.
 
