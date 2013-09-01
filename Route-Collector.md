@@ -1,7 +1,7 @@
 Route collectors are an important member setup, diagnostic and metric tool for IXPs. IXP Manager will generate the relevant bits of a route collector configuration for you. In the example below, we use Quagga. At INEX we use a Cisco IOS router with VRFs for our collector - please open a ticket if you'd like us to document that configuration also.
 
 
-# Configuration Options in `application.ini`
+## Configuration Options in `application.ini`
 
 The following configuration options are required for basic route collector configuration generation:
 
@@ -17,7 +17,7 @@ The `asn` is your route collector AS number and is used for the configuration to
 
 If `dstpath` is not set, the configuration will be generated to stdout. Otherwise, the configuration will be placed in the specific path in a file called `rc-{$vlanid}.conf` where `$vlanid` is the database ID of the VLAN for which we are generating the configuration.
 
-# Writing / Altering Configuration Templates
+## Writing / Altering Configuration Templates
 
 **Remember** - use [skinning](Skinning) to make changes to this or add your own. For example, if you set target above to `bird` and had you skin configured as `myixpskin`, then the configuration would be generated from `application/views/_skins/myixpskin/router-cli/collector/bird/index.cfg`.
 
@@ -36,4 +36,12 @@ The follow variables are available for each member's IPv4 / IPv6 VLAN interface 
      * `maxprefixes` - the configured maximum prefix setting.
 
 As mentioned above, there is a complete example provided in `application/views/router-cli/collector/quagga` which should give you all the details you need.
+
+## Generating the Configuration
+
+Once you have set the `application.ini` settings, all you need is the database ID of the VLAN you wish to generate the configuration for. You'll get this by hovering over any of the actions in the VLAN section of IXP Manager and examining the URL. 
+
+Then, by executing the following, all active VLAN interfaces will have a BGP configuration generated for them via:
+
+    ${APPLICATION_PATH}/bin/ixptool.php -a router-cli.gen-collector-conf -p vlanid=X
 
