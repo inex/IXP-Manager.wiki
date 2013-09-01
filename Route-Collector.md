@@ -1,5 +1,6 @@
-Route collectors are an important member setup, diagnostic and metric tool for IXPs. IXP Manager will generate the relevant bits of a route collector configuration for you. In the example below, we use Quagga. At INEX we use a Cisco IOS router with VRFs for our collector - please open a ticket if you'd like us to document that configuration also.
+Route collectors are an important member setup, diagnostic and metric tool for IXPs. IXP Manager will generate the relevant bits of a route collector configuration for you. In the example below, we use Quagga. 
 
+At INEX we use a Cisco IOS router with VRFs for our collector - please open a ticket if you'd like us to document that configuration also.
 
 ## Configuration Options in `application.ini`
 
@@ -15,7 +16,7 @@ The `target` option above is only used to specify the template directory to use 
 
 The `asn` is your route collector AS number and is used for the configuration to enter the BGP configuration subsection - i.e. `router bgp 65500`.
 
-If `dstpath` is not set, the configuration will be generated to stdout. Otherwise, the configuration will be placed in the specific path in a file called `rc-{$vlanid}.conf` where `$vlanid` is the database ID of the VLAN for which we are generating the configuration.
+If `dstpath` is not set, the configuration will be generated to stdout. Otherwise, the configuration will be placed in the specified path in a file called `rc-{$vlanid}.conf` where `$vlanid` is the database ID of the VLAN for which we are generating the configuration.
 
 ## Writing / Altering Configuration Templates
 
@@ -45,3 +46,26 @@ Then, by executing the following, all active VLAN interfaces will have a BGP con
 
     ${APPLICATION_PATH}/bin/ixptool.php -a router-cli.gen-collector-conf -p vlanid=X
 
+
+## Syncing the Configuration with the Router
+
+Note that the provided Quagga example does not generate a complete router configuration - rather it just generates the necessary BGP clauses (and a few other bits). This is because, unfortunately, Quagga does not have a `reload` method for it's BGP daemon - updating a complete configuration would require a daemon restart which is unacceptable.
+
+Instead, we start with a [base Quagga configuration](Route Collector - Sample Quagga Base Config) and then use RANCID to push the generated changes to it. For example, if `/tmp/rc-X.conf` is the generated configuration, we push that via:
+
+    /path/to/clogin -x /tmp/rc-X.conf rc.example.com 
+
+Other BGP daemons such as OpenBGPd and Bird do have a reload function and, for these, your templates could easily contain a complete configuration.
+
+**Please note** - due to the way these changes are pushed to Quagga / Cisco IOS, you will need to manually remove sessions for departed members until we develop a way of automating that.
+
+## Future Enhancements
+
+The code is currently written assuming a dedicated Quagga / other router server per VLAN and so, a run of `router-cli.gen-collector-conf` will only generate BGP sessions for a single VLAN. Future work should include:
+
+* moving the target specifier from `application.ini` to a command line parameter;
+* allowing the route collector ASN be specified on the command line;
+* allowing the output file be specified on the command line;
+* allowing multiple VLANs to be generated at once (using the VRF paramater from the VLAN database).
+
+Please feel free to poke me - @barryo - about these enhancements.
