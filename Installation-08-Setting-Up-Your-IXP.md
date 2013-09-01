@@ -79,7 +79,7 @@ These are just some of the backend automatic provisioning / configuration tasks 
 * [Customise Content](Customise Content)
 * [Enable reseller functionality if so required](Reseller-Functionality)
 * [Enable various email notifications](Email-Notifications)
-* Route Collector configuration
+* [Route Collector configuration](Route Collector)
 * Route Server configuration
 * AS112 configuration
 * RADIUS authentication provisioning
