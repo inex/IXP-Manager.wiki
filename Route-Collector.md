@@ -1,0 +1,39 @@
+Route collectors are an important member setup, diagnostic and metric tool for IXPs. IXP Manager will generate the relevant bits of a route collector configuration for you. In the example below, we use Quagga. At INEX we use a Cisco IOS router with VRFs for our collector - please open a ticket if you'd like us to document that configuration also.
+
+
+# Configuration Options in `application.ini`
+
+The following configuration options are required for basic route collector configuration generation:
+
+    ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+    ;; Route Collector Details
+    router.collector.conf.target = "quagga"
+    router.collector.conf.asn = 65500  
+    router.collector.conf.dstpath = APPLICATION_PATH "/../var/spool"
+
+The `target` option above is only used to specify the template directory to use in the generation of the configuration - specifically: `application/views/router-cli/collector/{$target}/index.cfg`. There is a full Quagga example available in the default templates at `application/views/router-cli/collector/quagga/index.cfg`.
+
+The `asn` is your route collector AS number and is used for the configuration to enter the BGP configuration subsection - i.e. `router bgp 65500`.
+
+If `dstpath` is not set, the configuration will be generated to stdout. Otherwise, the configuration will be placed in the specific path in a file called `rc-{$vlanid}.conf` where `$vlanid` is the database ID of the VLAN for which we are generating the configuration.
+
+# Writing / Altering Configuration Templates
+
+**Remember** - use [skinning](Skinning) to make changes to this or add your own. For example, if you set target above to `bird` and had you skin configured as `myixpskin`, then the configuration would be generated from `application/views/_skins/myixpskin/router-cli/collector/bird/index.cfg`.
+
+**Contribute back** - if you write a config generator for another router, please open a pull request and contribute it back to the project. 
+
+The follow variables are available for each member's IPv4 / IPv6 VLAN interface in the `$v[46]ints` array:
+
+     * `cid` - customer ID;
+     * `cname` - full customer name;
+     * `cshortname` - customer shortname;
+     * `autsys` - customer AS number;
+     * `peeringmacro` - customer's appropriate peering macro (if V6 interface then the V6 macro if defined, else the v4 macro. If no macro, it will be `AS65500` where 65500 is their AS number);
+     * `vliid` - VLAN interface ID
+     * `address` - IPv4/6 address
+     * `bgpmd5secret` - their configured BGP MD5 secret (or false if not defined)
+     * `maxprefixes` - the configured maximum prefix setting.
+
+As mentioned above, there is a complete example provided in `application/views/router-cli/collector/quagga` which should give you all the details you need.
+
