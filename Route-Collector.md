@@ -12,7 +12,7 @@ The following configuration options are required for basic route collector confi
     router.collector.conf.asn = 65500  
     router.collector.conf.dstpath = APPLICATION_PATH "/../var/spool"
 
-The `target` option above is only used to specify the template directory to use in the generation of the configuration - specifically: `application/views/router-cli/collector/{$target}/index.cfg`. There is a full Quagga example available in the default templates at `application/views/router-cli/collector/quagga/index.cfg`.
+The `target` option above is only used to specify the template directory to use in the generation of the configuration - specifically: `application/views/router-cli/collector/{$target}/index.cfg`. There is a full Quagga example available in the default templates at `application/views/router-cli/collector/quagga/index.cfg`. **NB:** Note that the target can also be specified on the command line - see below.
 
 The `asn` is your route collector AS number and is used for the configuration to enter the BGP configuration subsection - i.e. `router bgp 65500`.
 
@@ -51,6 +51,7 @@ You can also pass additional options - do this using comma separated `option=val
 The available additional options are:
 
 * `proto=[4|6]` - limit configuration to the given protocol. For example, Quagga can only listen on all interfaces or a single given interface. You may need to separate Quagga into specific protocols if you have a route collector for more than a single peering LAN.
+* `target=qwerty` - the target directory (in `router-cli/collector/) from which to load the `index.cfg` template file.
 
 ## Syncing the Configuration with the Router
 
@@ -68,7 +69,6 @@ Other BGP daemons such as OpenBGPd and Bird do have a reload function and, for t
 
 The code is currently written assuming a dedicated Quagga / other router server per VLAN and so, a run of `router-cli.gen-collector-conf` will only generate BGP sessions for a single VLAN. Future work should include:
 
-* moving the target specifier from `application.ini` to a command line parameter;
 * allowing the route collector ASN be specified on the command line;
 * allowing the output file be specified on the command line;
 * allowing multiple VLANs to be generated at once (using the VRF paramater from the VLAN database).
