@@ -46,6 +46,11 @@ Then, by executing the following, all active VLAN interfaces will have a BGP con
 
     ${APPLICATION_PATH}/bin/ixptool.php -a router-cli.gen-collector-conf -p vlanid=X
 
+You can also pass additional options - do this using comma separated `option=value` pairs on the `-p` switch above - e.g. `-p vlanid=X,proto=4`. 
+
+The available additional options are:
+
+* `proto=[4|6]` - limit configuration to the given protocol. For example, Quagga can only listen on all interfaces or a single given interface. You may need to separate Quagga into specific protocols if you have a route collector for more than a single peering LAN.
 
 ## Syncing the Configuration with the Router
 
