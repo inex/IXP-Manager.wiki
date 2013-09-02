@@ -14,7 +14,7 @@ The following configuration options are required for basic route collector confi
 
 The `target` option above is only used to specify the template directory to use in the generation of the configuration - specifically: `application/views/router-cli/collector/{$target}/index.cfg`. There is a full Quagga example available in the default templates at `application/views/router-cli/collector/quagga/index.cfg`. **NB:** Note that the target can also be specified on the command line - see below.
 
-The `asn` is your route collector AS number and is used for the configuration to enter the BGP configuration subsection - i.e. `router bgp 65500`.
+The `asn` is your route collector AS number and is used for the configuration to enter the BGP configuration subsection - i.e. `router bgp 65500`. **NB:** Note that the ASN can also be specified on the command line - see below.
 
 If `dstpath` is not set, the configuration will be generated to stdout. Otherwise, the configuration will be placed in the specified path in a file called `rc-{$vlanid}.conf` where `$vlanid` is the database ID of the VLAN for which we are generating the configuration.
 
@@ -52,6 +52,7 @@ The available additional options are:
 
 * `proto=[4|6]` - limit configuration to the given protocol. For example, Quagga can only listen on all interfaces or a single given interface. You may need to separate Quagga into specific protocols if you have a route collector for more than a single peering LAN.
 * `target=qwerty` - the target directory (in `router-cli/collector/) from which to load the `index.cfg` template file.
+* `asn=65500` - the ASN of the route collector (typically used in the ''router bgp 65500'' cluase).
 
 ## Syncing the Configuration with the Router
 
