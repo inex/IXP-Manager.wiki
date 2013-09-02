@@ -70,7 +70,6 @@ Other BGP daemons such as OpenBGPd and Bird do have a reload function and, for t
 
 The code is currently written assuming a dedicated Quagga / other router server per VLAN and so, a run of `router-cli.gen-collector-conf` will only generate BGP sessions for a single VLAN. Future work should include:
 
-* allowing the route collector ASN be specified on the command line;
 * allowing the output file be specified on the command line;
 * allowing multiple VLANs to be generated at once (using the VRF paramater from the VLAN database).
 
