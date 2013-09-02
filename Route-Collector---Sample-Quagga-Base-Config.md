@@ -49,6 +49,7 @@ Note that the prefix lists below are updated by the default templates:
      ip prefix-list ipv4-martians seq 65 deny 240.0.0.0/4 le 32
      ip prefix-list ipv4-martians seq 70 deny 255.255.255.255/32
      ip prefix-list ipv4-martians seq 75 deny 0.0.0.0/32
+     ip prefix-list ipv4-martians seq 80 permit any
      !
      ipv6 prefix-list ipv6-deny-all seq 5 deny any
      ipv6 prefix-list ipv6-ebgp-relaxed seq 5 deny 3ffe::/16 le 128
@@ -62,6 +63,7 @@ Note that the prefix lists below are updated by the default templates:
      ipv6 prefix-list ipv6-ebgp-relaxed seq 45 deny ff00::/8 le 128
      ipv6 prefix-list ipv6-ebgp-relaxed seq 50 permit 2000::/3 le 48
      ipv6 prefix-list ipv6-ebgp-relaxed seq 55 deny ::/0 le 128
+     ipv6 prefix-list ipv6-ebgp-relaxed seq 60 permit any
      !
      access-list 10 remark Mgmt Access
      access-list 10 permit 192.168.0.0 0.0.0.255
