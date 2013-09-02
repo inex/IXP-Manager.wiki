@@ -2,10 +2,6 @@ At this point, you should be able to log into your **IXP Manager** using the adm
 
 You now need to start adding the nuts and bolts of your IXP into **IXP Manager**.
 
-## Documentation Deficit
-
-**The documentation from here in may get a little sketchy but we'll build it up as we assist IXPs implementing IXP Manager. Please do this with us via the mailing list.**
-
 ## Schema Diagrams
 
 Schema diagrams are available [here](https://github.com/inex/IXP-Manager/tree/master/data/schemas). These may help with understanding the below.
@@ -60,7 +56,7 @@ We're transitioning away from the above but for now you'll need to add these man
 * ''rs[12]address'' is the address of the primary and secondary route servers;
 * ''dnsfile'' is used by a script to populate the inverse / rDNS entries for peering addresses.
 
-See [this page](Network Information) for details on the new more flexible version of this table that we are transitioning to. Some backend scripts still rely on the old table and we'll make it clear what script uses what table as we document this. If not stated, assume [this new method is used](Network Information).
+See [this page](Network Information) for details on the new more flexible version of this table that we are transitioning to. Many backend scripts still rely on the old table.
 
 ## Adding Customers, Contacts, Users and Ports
 
@@ -90,8 +86,6 @@ These are just some of the backend automatic provisioning / configuration tasks 
 * IXP Staff email
 * DNS zone population
 * [Export Member Details](Exporting-Member-Details)
-
-**All of these need to be documented.**
 
 
 ## Next Step
