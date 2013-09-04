@@ -10,7 +10,8 @@ While not yet documented, the backend table for this is made up of detected and 
 The features of the peering manager include:
 
 * the ability to request peerings with a auto-generated peering request which is built up of all your own details as well as the other member's details (ASN, IP address, NOC details, etc);
-* logging of peering requests sent in the peers notes file;
+* logging of peering requests sent (and which user sent them) in the peers notes file;
+* logging of when the last peering request was sent and a warning if you try to send another;
 * the ability to add custom notes against each peer with a clear indicator that those notes exist;
 * the ability to manually move a peer to the *Peers* or *Rejected / Ignored* tabs.
 
@@ -27,3 +28,8 @@ To enable test mode, just set the following in `application.ini`:
     peeringmanager.testemail = "user@example.com"
 
 When test mode is enabled, there will be a clear alert displayed at the top of the peering manager page.
+
+Normally, the peering manager adds a note to the peer's notes and sets a request last sent date when a peering request is sent. In test mode, this will not happen. If you want this to happen in test mode, set testnote and testdate to true. E.g.:
+
+    peeringmanager.testnote = true
+    peeringmanager.testdate = true
