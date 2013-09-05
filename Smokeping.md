@@ -58,6 +58,11 @@ If you set `smokeping.conf.dstfile` above, then you can just do:
 
 and allow cron to email any potential error output. After this, just (re)start Smokeping.
 
+A number of parameters ca be specified on the command line via comma separated pairs such as `-p param1=value1,param2=vlaue2`. These parameters are:
+
+* `ixp` - the id of the IXP to generate the configuration for - mandatory in multi-IXP environments.
+* `cgiurl`, `imgcache`, `imgurl`, `datadir`, `piddir` and `smokemail` these can be specific on the command line rather than the `application.ini` file which is useful for multi-IXP environments.
+
 *Needless to say, Smokeping needs to run on a host that has access to your peering VLAN(s) and it will only monitor interfaces with an IPv4/6 address that has the appropriate *Can Ping* flag set in the VLAN interface.*
 
 ## Viewing Smokeping in IXP Manager
