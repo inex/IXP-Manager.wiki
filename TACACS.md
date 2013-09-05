@@ -24,3 +24,20 @@ Two other parameters can be set - `secret` and `accountingfile` - which will be 
 
 *Needless to say, you will need to reload TACACS after generated the config file.*
 
+## Hiding the Key from Public Repos
+
+The `header.cfg` file contains a line:
+
+    key = "{$secret}"
+
+if you don't want to set this via the command line and would rather hardcode it in your skin, then change this line to:
+
+    {tmplinclude file='router-cli/tacacs/tacplus/key.cfg}
+
+and place something such as the following in that file:
+
+    key = "soopersecret"
+
+Git will ignore these files via the pattern:
+
+    application/views/_skins/*/router-cli/tacacs/*/key.cfg
