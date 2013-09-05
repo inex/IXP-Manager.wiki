@@ -1,0 +1,15 @@
+RADIUS AAA is used by some IXPs to manage access to, for example, smart PDUs for co-located member equipment.
+
+IXP Manager can configure you RADIUS user list for you via the [TACACS mechanism](TACACS).
+
+Let's assume `myskin` is you [skinned folder](Skinning), then proceed as follows:
+
+    cd APPLICATION_PATH/views
+    mkdir -p ./_skins/router-cli/tacacs/radius
+    cp ./router-cli/tacacs/tacplus/* ./_skins/router-cli/tacacs/radius
+
+Then edit these files for a working RADIUS users configuration and generate the configuration by using the `target` parameter:
+
+    APPLICATION_PATH/bin/ixptool.php -a router-cli.gen-tacacs-conf -p target=radius
+
+See the [TACACS documentation](TACACS) for full details.
