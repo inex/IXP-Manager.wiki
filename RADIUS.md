@@ -10,6 +10,8 @@ Let's assume `myskin` is you [skinned folder](Skinning), then proceed as follows
 
 Then edit these files for a working RADIUS users configuration and generate the configuration by using the `target` parameter:
 
-    APPLICATION_PATH/bin/ixptool.php -a router-cli.gen-tacacs-conf -p target=radius
+    APPLICATION_PATH/bin/ixptool.php -a router-cli.gen-radius-conf -p target=radius
+
+*Note that `gen-radius-conf` is just an alias for `gen-tacacs-conf` but it helps avoid confusion!`
 
 See the [TACACS documentation](TACACS) for full details.
