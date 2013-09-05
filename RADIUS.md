@@ -12,6 +12,6 @@ Then edit these files for a working RADIUS users configuration and generate the 
 
     APPLICATION_PATH/bin/ixptool.php -a router-cli.gen-radius-conf -p target=radius
 
-*Note that `gen-radius-conf` is just an alias for `gen-tacacs-conf` but it helps avoid confusion!`
+*Note that `gen-radius-conf` is just an alias for `gen-tacacs-conf` but it helps avoid confusion!*
 
 See the [TACACS documentation](TACACS) for full details.
