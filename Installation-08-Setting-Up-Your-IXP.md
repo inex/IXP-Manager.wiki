@@ -78,7 +78,7 @@ These are just some of the backend automatic provisioning / configuration tasks 
 * [Route Collector configuration](Route Collector)
 * Route Server configuration
 * [AS112 configuration](AS112)
-* RADIUS authentication provisioning
+* [RADIUS authentication provisioning](RADIUS)
 * [TACACS authentication provisioning](TACACS)
 * Console server provisioning
 * [Smokeping configuration](Smokeping)
