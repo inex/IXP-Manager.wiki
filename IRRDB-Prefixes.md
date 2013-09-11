@@ -19,3 +19,5 @@ The above command will:
 * use the appropriate AS macro or ASN
 * use transactions to update the database so, even in the middle of a refresh, a full set of prefixes for all customers will still be available.
 
+Note that our current implementation only queries RADB as BGPQ3 does not support the RIPE whois protocol. Our version will however set the RADB source database according to the member's stated IRRDB database as set on the customer add / edit page - so, for customer's registered with the RIPE IRRDB, the RIPE database of RADB is queried.
+
