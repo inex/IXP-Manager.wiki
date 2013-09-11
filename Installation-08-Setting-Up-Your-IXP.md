@@ -76,6 +76,7 @@ These are just some of the backend automatic provisioning / configuration tasks 
 * [Enable reseller functionality if so required](Reseller-Functionality)
 * [Enable various email notifications](Email-Notifications)
 * [Route Collector configuration](Route Collector)
+* Maintain your own database of registered member [IRRDB prefixes](IRRDB-Prefixes)
 * Route Server configuration
 * [AS112 configuration](AS112)
 * [RADIUS authentication provisioning](RADIUS)
