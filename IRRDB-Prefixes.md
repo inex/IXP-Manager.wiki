@@ -9,15 +9,18 @@ IXP Manager can maintain a list of member `route:/route6:` prefixes as registere
 
 Then, to update your prefix filter table (`irrdb_prefix`), just execute:
 
-    APPLICATION_PATH/bin/ixptool.php -a irrdb-cli.update-prefix-db
+    APPLICATION_PATH/bin/ixptool.php -a irrdb-cli.update-prefix-db [-v]
 
-It took my (@barryo) test system about 3mins to query ~60 members and populate the database the ~53k prefixes.
+It took my (@barryo) test system 1m33.265s to query ~51 route server client members and populate the database with the ~20k prefixes.
 
 The above command will:
 
-* iterate over all customers for IPv4 and IPv6
+* iterate over all route server client customers for IPv4 and IPv6
 * use the appropriate AS macro or ASN
 * use transactions to update the database so, even in the middle of a refresh, a full set of prefixes for all customers will still be available.
 
 Note that our current implementation only queries RADB as BGPQ3 does not support the RIPE whois protocol. Our version will however set the RADB source database according to the member's stated IRRDB database as set on the customer add / edit page - so, for customer's registered with the RIPE IRRDB, the RIPE database of RADB is queried.
 
+Verbosity is available via the `-v` flag.
+
+The command will rigorously validate the return code and output of BGPQ3 and it will through an alert rather than removing prefixes when/if BGPQ3 returns an empty prefix list where prefixes already exist in the database.
