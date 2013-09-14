@@ -11,13 +11,15 @@ Then, to update your prefix filter table (`irrdb_prefix`), just execute:
 
     APPLICATION_PATH/bin/ixptool.php -a irrdb-cli.update-prefix-db [-v]
 
-It took my (@barryo) test system 1m33.265s to query ~51 route server client members and populate the database with the ~20k prefixes.
-
 The above command will:
 
 * iterate over all route server client customers for IPv4 and IPv6
 * use the appropriate AS macro or ASN
-* use transactions to update the database so, even in the middle of a refresh, a full set of prefixes for all customers will still be available.
+* query the RADB against the appropriate source set for that customer
+* compare prefixes in the database already (if any) against RADB and insert / delete as appropriate
+* validate the prefix for proper CIDR notation before database inserts
+* update the last_seen time for all prefixes for that customer
+* we use transactions to update the database so, even in the middle of a refresh, a full set of prefixes for all customers will still be available.
 
 Note that our current implementation only queries RADB as BGPQ3 does not support the RIPE whois protocol. Our version will however set the RADB source database according to the member's stated IRRDB database as set on the customer add / edit page - so, for customer's registered with the RIPE IRRDB, the RIPE database of RADB is queried.
 
