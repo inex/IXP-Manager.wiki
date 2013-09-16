@@ -12,6 +12,7 @@ To complete the installation using the included config/scripts, you will also ne
 * **git** - distributed revision control system (e.g.: apt-get install git)
 * **subversion** - Advanced version control system (e.g.: apt-get install subversion)
 * **memcache extension module for PHP5** (e.g.: apt-get install php5-memcache)
+* **SNMP extension module for PHP5** (e.g.: apt-get install php5-snmp)
 * **php-apc** - APC (Alternative PHP Cache) module for PHP 5 (e.g.: apt-get install php-apc)
 * **php-mbstring** - may be built into the PHP core
 * **php-gettext** - may be built into the PHP core
