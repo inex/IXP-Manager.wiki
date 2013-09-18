@@ -9,6 +9,7 @@ The [CHANGELOG](https://github.com/inex/IXP-Manager/blob/master/CHANGELOG.md) co
 5. Complete any tasks identified by the changelog for the next version such as:
    * `application.ini` changes;
    * database schema updates;
+   * review any changed view files against those that you may have skinned;
    * running additional scripts or tasks specified.
 6. Restart Memcached. **Do not forget / skip this step!**
 7. Repeat steps (2), (3) and (4) until you've reached the latest version.
