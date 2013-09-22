@@ -10,6 +10,7 @@ Use whatever means you like to create a database and user for IXP Manager. For e
     $ mysql -u root -p
     mysql> CREATE DATABASE `ixp`;
     mysql> GRANT ALL ON `ixp`.* TO `ixp`@`127.0.0.1` IDENTIFIED BY 'password';
+    mysql> GRANT ALL ON `ixp`.* TO `ixp`@`localhost` IDENTIFIED BY 'password';
     mysql> FLUSH PRIVILEGES;
 
 
