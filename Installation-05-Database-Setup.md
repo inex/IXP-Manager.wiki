@@ -66,10 +66,10 @@ Example (for Ubuntu/Debian):
 
 If you want to install php 5.4 (not 5.5) on ubuntu 12.04 lts, here the commands 
 
-apt-get install python-software-properties
-add-apt-repository ppa:ondrej/php5-oldstable
-apt-get update
-apt-get upgrade
-apt-get dist-upgrade
+    apt-get install python-software-properties
+    add-apt-repository ppa:ondrej/php5-oldstable
+    apt-get update
+    apt-get upgrade
+    apt-get dist-upgrade
 
 ***
