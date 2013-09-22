@@ -1,6 +1,6 @@
 IXP-Manager supports to generate config files for IXP route servers based on the [The BIRD Internet Routing Daemon](http://bird.network.cz/).
 
-Setting Up Your Server for Config File generation
+## Setting Up Your Server for Config File generation
 
 [Install IRR Tool Set](http://irrtoolset.isc.org/wiki/IRRToolSetInstallation)
 
