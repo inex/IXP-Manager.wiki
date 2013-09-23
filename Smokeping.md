@@ -2,7 +2,7 @@
 
 > While it should never be used as a tool for monitoring IXP latency (as routers de-prioritise ICMP requests and handle them in their management plane, it acts more of a indication of the router load than the latency of the exchange fabric), it can be a useful tool for identifying and diagnosing other customer / member issues. 
 
-IXP Manager can configure Smokeping to monitor member routers and display those graphs in member statistic pages.
+IXP Manager can configure Smokeping to monitor member routers and display those graphs in member statistic pages.  Presuming it is installed.
 
 ## IXP Manager Configuration
 
