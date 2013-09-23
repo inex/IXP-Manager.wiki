@@ -62,3 +62,12 @@ The sflow server will need:
 * configure and start `rrdcached`.  We recommend using journaled mode with the `-P FLUSH,UPDATE -m 0666 -l unix:/var/run/rrdcached.sock` options enabled.  Note that these options allow uncontrolled write access to the RRD files from anyone on the sflow machine.
 * on FreeBSD it is a good idea to set `net.inet.udp.blackhole=1` in /etc/sysctl.conf, to stop the kernel from replying to unknown sflow packets with an ICMP unreachable reply.
 
+# Configuring sflowtool
+
+For production purposes, it's a good idea to use sflowtool fanout, with multiple daemons running on the sflow collector box. The main sflowtool daemon listens on the sflow socket and fans out to several other daemons.  E.g. INEX uses:
+
+- ixp manager sflow support ``sflowtool -4 -p 6343 -f 127.0.0.1/5500 -f 127.0.0.1/5501 -f 193.242.111.xx/6343``
+- bgp listener for peering matrix ``sflowtool -4 -p 5501 -l``
+- ixp manager development environment ``sflowtool -4 -p 5500 -l``
+
+It's important to specify -4 in sflowtool >= 3.23 because otherwise it will listen on both ipv4 and ipv6 sockets. If you have multiple sflowtool daemons running and all attempting to listen on ipv6:*, they will interfere with each other.
