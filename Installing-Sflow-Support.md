@@ -58,9 +58,56 @@ The sflow server will need:
 
 * Install IXP Manager using the instructions provided in [the IXP Manager wiki](Installation-02-Downloading), including the third party libraries.  You can ignore Doctrine, as it's not required by the sflow module.
 * Install the IXPManager perl library in the `tools/perl-lib/IXPManager` directory (`perl Makefile.PL; make install`)
-* customize the `application/configs/application.ini` configuration file as required, particularly the sflow.* section.
 * configure and start `rrdcached`.  We recommend using journaled mode with the `-P FLUSH,UPDATE -m 0666 -l unix:/var/run/rrdcached.sock` options enabled.  Note that these options allow uncontrolled write access to the RRD files from anyone on the sflow machine.
 * on FreeBSD it is a good idea to set `net.inet.udp.blackhole=1` in /etc/sysctl.conf, to stop the kernel from replying to unknown sflow packets with an ICMP unreachable reply.
+
+## application.ini
+
+The `application/configs/application.ini` configuration file is used by `sflow-graph.php`.  There are three variables which can be set:
+
+* `sflow.rootdir`: the directory where all the sflow .rrd files will be stored.  Must be the same as the `sflow_rrddir` parameter in `ixpmanager.conf`.
+* `sflow.rrd.rrdcached.sock`: the location of the rrdcached socket.  Usually set to `unix:/var/run/rrdcached.sock`.
+* `sflow.rrd.rrdtool`: the location of the rrdtool binary.
+
+Sample configuration might looks like this:
+
+```
+; sflow parameters (peer to peer graphs)
+sflow.enabled = true
+sflow.rootdir = /data/ixpmatrix
+sflow.rrd.rrdtool = /usr/bin/rrdtool
+sflow.rrd.rrdcached.sock = unix:/var/run/rrdcached.sock
+```
+
+## ixpmanager.conf
+
+At some stage in the future, `ixpmanager.conf` will be replaced completely by `application.ini`.  For the moment, the following sflow parameters can be set in the `<ixp>` section:
+
+* `sflow_rrdcached`: set to 0 or 1, depending on whether you want to use rrdcached or not. 
+* `sflowtool`: the location of the sflowtool binary.
+* `sflowtool_opts`: command-line options to pass to sflowtool
+* `sflow_rrddir`: the directory where all the sflow .rrd files will be stored.  Must be the same as the `sflow.rootdir` parameter in `application.ini`.
+
+Note that the <sql> section of `ixpmanager.conf` will need to be configured to give the sflow collector system access to your SQL database.
+
+An example ixpmanager.conf might look like this:
+
+```
+<sql>
+        dbase_type      = mysql
+        dbase_database  = ixpmanager
+        dbase_username  = ixpmanager_user
+        dbase_password  = blahblah
+        dbase_hostname  = sql.example.com
+</sql>
+
+<ixp>
+        sflowtool_opts = -4 -p 6343
+        sflowtool_rrdcached = 1
+        sflowtool = /usr/bin/sflowtool
+        sflow_rrddir = /data/ixpmatrix
+</ixp>
+```
 
 # Configuring sflowtool
 
@@ -70,4 +117,4 @@ For production purposes, it's a good idea to use sflowtool fanout, with multiple
 - bgp listener for peering matrix ``sflowtool -4 -p 5501 -l``
 - ixp manager development environment ``sflowtool -4 -p 5500 -l``
 
-It's important to specify -4 in sflowtool >= 3.23 because otherwise it will listen on both ipv4 and ipv6 sockets. If you have multiple sflowtool daemons running and all attempting to listen on ipv6:*, they will interfere with each other.
+It's important to specify `-4` in sflowtool >= 3.23 because otherwise it will listen on both ipv4 and ipv6 sockets. If you have multiple sflowtool daemons running and all attempting to listen on ipv6:*, they will interfere with each other.
