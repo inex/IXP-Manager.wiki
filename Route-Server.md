@@ -35,25 +35,32 @@ The follow variables are available for each member's IPv4 / IPv6 VLAN interface 
 
 As mentioned above, there are complete examples for Bird and Quagga provided in `application/views/router-cli/server/{quagga,bird}` which should give you all the details you need.
 
-## String Prefix Filtering
+The three key files that are required in each target directory are:
+
+* `header.cfg` - **optional** - if present, will be printed once at the start. Can be used to set standard configuration options such as logging, non-customer specific access lists, vty configs, etc. Also, for Quagga, which we expect to be piped to an active Quagga instance in the demo files, it sends the `conf t` command.
+* `neighbor.cfg` - **required** - parsed and printed for each member. This is the heart of you per-member configuration.
+* `footer.cfg` - **optional** - if present, will be printed once at the end. For Quagga, which we expect to be piped to an active Quagga instance in the demo files, it sends the `exit; wr mem` commands.
+
+
+
+
+## Strict Prefix Filtering
 
 At INEX, we use strict inbound prefix filtering to ensure no route server client can insert bad or dangerous route prefixes. The prefixes are taken from the database via [the IRRDB prefix mechanism](IRRDB Prefixes). Ensure either set this up, use a different template or uncheck the *Apply IRRDB Filtering* field in every VLAN interface.
 
 ## Generating the Configuration
 
-Once you have set the `application.ini` settings, all you need is the database ID of the VLAN you wish to generate the configuration for. You'll get this by hovering over any of the actions in the VLAN section of IXP Manager and examining the URL. 
+Once you have set up a configuration file, all you need is the database ID of the VLAN you wish to generate the configuration for. You'll get this by hovering over any of the actions in the VLAN section of IXP Manager and examining the URL. 
 
-Then, by executing the following, all active VLAN interfaces will have a BGP configuration generated for them via:
+Then, by executing the following, all active VLAN interfaces marked as *Route Server Client* will have a BGP configuration generated for them via:
 
-    ${APPLICATION_PATH}/bin/ixptool.php -a router-cli.gen-collector-conf -p vlanid=X
-
-You can also pass additional options - do this using comma separated `option=value` pairs on the `-p` switch above - e.g. `-p vlanid=X,proto=4`. 
+    ${APPLICATION_PATH}/bin/ixptool.php -a router-cli.gen-server-conf -p vlanid=X,target=bird,proto=6 --config=/full/path/to/config.conf
 
 The available additional options are:
 
-* `proto=[4|6]` - limit configuration to the given protocol. For example, Quagga can only listen on all interfaces or a single given interface. You may need to separate Quagga into specific protocols if you have a route collector for more than a single peering LAN.
-* `target=qwerty` - the target directory (in `router-cli/collector/) from which to load the `index.cfg` template file.
-* `asn=65500` - the ASN of the route collector (typically used in the ''router bgp 65500'' cluase).
+* `vlan=X` - the VLAN ID to generate the configuration for;
+* `proto=[4|6]` - generate configuration for the given protocol;
+* `target=bird` - the target directory (in `router-cli/server/) from which to load the `neighbor.cfg` template file.
 
 ## Syncing the Configuration with the Router
 
