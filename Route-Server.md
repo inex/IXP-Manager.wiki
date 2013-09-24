@@ -42,8 +42,6 @@ The three key files that are required in each target directory are:
 * `footer.cfg` - **optional** - if present, will be printed once at the end. For Quagga, which we expect to be piped to an active Quagga instance in the demo files, it sends the `exit; wr mem` commands.
 
 
-
-
 ## Strict Prefix Filtering
 
 At INEX, we use strict inbound prefix filtering to ensure no route server client can insert bad or dangerous route prefixes. The prefixes are taken from the database via [the IRRDB prefix mechanism](IRRDB Prefixes). Ensure either set this up, use a different template or uncheck the *Apply IRRDB Filtering* field in every VLAN interface.
@@ -62,20 +60,22 @@ The available additional options are:
 * `proto=[4|6]` - generate configuration for the given protocol;
 * `target=bird` - the target directory (in `router-cli/server/) from which to load the `neighbor.cfg` template file.
 
+You can also generate the snippet for a single member (excluding the header and footer templates) by specifying the parameter:
+
+* `cust=$shortname` - shortname of the customer to generate the snippet for.
+
+
 ## Syncing the Configuration with the Router
 
 Note that the provided Quagga example does not generate a complete router configuration - rather it just generates the necessary BGP clauses (and a few other bits). This is because, unfortunately, Quagga does not have a `reload` method for it's BGP daemon - updating a complete configuration would require a daemon restart which is unacceptable.
 
-Instead, we start with a [base Quagga configuration](Route Collector - Sample Quagga Base Config) and then use RANCID to push the generated changes to it. For example, if `/tmp/rc-X.conf` is the generated configuration, we push that via:
+Instead, we start with a base Quagga configuration and then use RANCID to push the generated changes to it.
 
-    /path/to/clogin -x /tmp/rc-X.conf rc.example.com 
+For example, if `/tmp/rs-vlanX-ipvY.conf` is the generated configuration, we push that via:
 
-Other BGP daemons such as OpenBGPd and Bird do have a reload function and, for these, your templates could easily contain a complete configuration.
+    /path/to/clogin -x /tmp/rs-vlanX-ipvY.conf rs1.example.com 
 
-**Please note** - due to the way these changes are pushed to Quagga / Cisco IOS, you will need to manually remove sessions for departed members until we develop a way of automating that.
+The other daemon we have bundled configurations for, Bird, does have a reload function and, for this, we generate a complete configuration.
 
-## Future Enhancements
+**Please note** - due to the way these changes are pushed to Quagga, you will need to manually remove sessions for departed members until we develop a way of automating that.
 
-The code is currently written assuming a dedicated Quagga / other router server per VLAN (and possibly protocol) and so, a run of `router-cli.gen-collector-conf` will only generate BGP sessions for a single VLAN. Future work should include allowing multiple VLANs to be generated at once (using the VRF paramater from the VLAN database).
-
-Please feel free to poke me - @barryo - about these enhancements.
