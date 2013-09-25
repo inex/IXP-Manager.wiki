@@ -1,4 +1,4 @@
-## **** WORK IN PROGRESS - SEPT 2013 - NOT READY FOR USE ****
+## **** WIP - SEPT 2013 - NOT READY FOR USE ****
 
 Normally on a peering exchange, all connected parties will establish bilateral peering relationships with each other member port connected to the exchange. As the number of connected parties increases, it becomes increasingly more difficult to manage peering relationships with members of the exchange. 
 
