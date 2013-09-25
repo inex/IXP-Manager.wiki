@@ -54,7 +54,7 @@ The sflow server will need:
 
 * Install the open source packages mentioned above.  On FreeBSD, these can be bulk installed using the following command.
 
-> portinstall apache22 sflowtool git devel/subversion databases/rrdtool php5-pdo_mysql mrtg p5-Daemon-Control p5-Config-General p5-NetAddr-IP p5-DBD-mysql
+> portinstall apache22 sflowtool git devel/subversion databases/rrdtool php5-pdo_mysql php5-session mrtg p5-Daemon-Control p5-Config-General p5-NetAddr-IP p5-DBD-mysql
 
 * Install IXP Manager using the instructions provided in [the IXP Manager wiki](Installation-02-Downloading), including the third party libraries.  You can ignore Doctrine, as it's not required by the sflow module.
 * Install the IXPManager perl library in the `tools/perl-lib/IXPManager` directory (`perl Makefile.PL; make install`)
