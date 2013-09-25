@@ -65,6 +65,8 @@ The available additional options are:
 You can also generate the snippet for a single member (excluding the header and footer templates) by specifying the parameter:
 
 * `cust=$shortname` - shortname of the customer to generate the snippet for.
+* `wrappers=0|1` - (default 1) If 0, do not include the header and footer files in the output.
+* `testmode=0|1` - (default 0) If 1, tweak the configuration for [test mode](Route-Server-Testing).
 
 
 ## Syncing the Configuration with the Router
