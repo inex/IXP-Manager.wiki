@@ -1,4 +1,3 @@
-
 ## **** WIP - SEPT 2013 - NOT READY FOR USE ****
 
 IXP Manager includes the ability to create example working member-side Quagga configurations allowing IXPs to set up near-equivalent to live environments for testing route server configurations.
@@ -28,3 +27,8 @@ Configurations can be found in the $dir/confs directory named as `$shortname-vla
 
 Note that we assume [IRRDB prefixes are available](IRRDB-Prefixes) and the appropriate `network` statements are configured for these.
 
+
+You'll also need to generate route server configuration(s) such as:
+
+    ./bin/ixptool.php -a router-cli.gen-server-conf -p vlanid=2,target=quagga,proto=4 \
+        --config=/tmp/rs1-vlan10-ipv4.conf >test/confs/rs1-vlan10-ipv4.conf
