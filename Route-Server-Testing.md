@@ -1,3 +1,4 @@
+
 ## **** WIP - SEPT 2013 - NOT READY FOR USE ****
 
 IXP Manager includes the ability to create example working member-side Quagga configurations allowing IXPs to set up near-equivalent to live environments for testing route server configurations.
@@ -8,7 +9,9 @@ There are also scripts for starting multiple Quagga instances and adding IP addr
 
 You can generate configurations for a VLAN and protocol using the following:
 
-    ${APPLICATION_PATH}/bin/ixptool.php -a router-cli.gen-server-test-confs -p vlanid=X,target=quagga,proto=6,dir=/tmp-test --config=/full/path/to/config-testing.conf
+    ${APPLICATION_PATH}/bin/ixptool.php -a router-cli.gen-server-test-confs \
+        -p vlanid=X,target=quagga,proto=6,dir=/tmp-test                     \
+        --config=/full/path/to/config-testing.conf
 
 The available additional options are:
 
