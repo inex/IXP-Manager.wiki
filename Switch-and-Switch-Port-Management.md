@@ -1,4 +1,4 @@
-**INTRODUCED:** 20130524 - V3.0.13 (largely sponsored by [LONAP](http://www.lonap.net/))
+**SNMP SUPPORT INTRODUCED:** 20130524 - V3.0.13 (largely sponsored by [LONAP](http://www.lonap.net/))
 
 Customer ports are known as _Virtual Interfaces_ in IXP Manager and a virtual interface is made up of a _VLAN Interface_ and a _Physical Interface_. When a physical interface is added, it must be linked with a physical _SwitchPort_ belonging to a _Switch_.
 
