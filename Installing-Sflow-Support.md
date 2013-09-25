@@ -103,7 +103,7 @@ An example ixpmanager.conf might look like this:
 
 <ixp>
         sflowtool = /usr/bin/sflowtool
-        sflowtool_opts = -4 -p 6343
+        sflowtool_opts = -4 -p 6343 -l
         sflow_rrdcached = 1
         sflow_rrddir = /data/ixpmatrix
 </ixp>
