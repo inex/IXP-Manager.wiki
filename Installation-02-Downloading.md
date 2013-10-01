@@ -13,6 +13,8 @@ Move to the directory where you wish to store the source. Note that it **should 
     cd /usr/local
     git clone {$CLONE_URL} ixp
 
+If you have not forked, you can skip to [the third party libraries section below](https://github.com/inex/IXP-Manager/wiki/Installation-02-Downloading#install-third-party-libraries).
+
 If you have forked, you should try to avoid using your own **master** branch and keep that for pulling conflict free updates from INEX's canonical repository. Instead, create a new branch now for your own IXP:
 
     cd /usr/local/ixp
