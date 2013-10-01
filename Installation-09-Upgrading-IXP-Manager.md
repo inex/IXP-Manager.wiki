@@ -37,12 +37,16 @@ The [CHANGELOG](https://github.com/inex/IXP-Manager/blob/master/CHANGELOG.md) co
         git submodule update
 
 5\. Complete any tasks identified by the changelog (the `CHANGELOG.md` file in the root directory) for your new version such as:
+
    * `application.ini` changes;
    * database schema updates;
    * review any changed view files against those that you may have skinned;
    * running additional scripts or tasks specified.
+
 6\. Restart Memcached. **Do not forget / skip this step!**
+
 7\. Repeat steps (2), (3), (4) and (5) until you've reached the latest version.
+
 8\. Disable [maintenance mode](Maintenance-Mode).
 
 ## Correcting Database Issues / Verifying Your Schema
