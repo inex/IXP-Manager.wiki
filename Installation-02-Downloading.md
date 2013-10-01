@@ -4,7 +4,7 @@ In this documentation, we will assume you choose to fork and clone from Github.
 
 ## Forking and / or Cloning from Github
 
-**First, read [this page about forking vs. cloning IXP Manager](Forking-vs.-Cloning). From that page, you'll have an appropriate `$CLONE_URL` for below.
+**First, read [this page about forking vs. cloning IXP Manager](Forking-vs.-Cloning). From that page, you'll have an appropriate `$CLONE_URL` for below.**
 
 Now, log into the server where you wish to install IXP Manager.
 
