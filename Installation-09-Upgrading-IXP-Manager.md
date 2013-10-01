@@ -31,7 +31,7 @@ The [CHANGELOG](https://github.com/inex/IXP-Manager/blob/master/CHANGELOG.md) co
         git fetch 
         # now, you can switch to the next version - let's assume our current version 
         # is v3.4.7. The next version is v3.4.8
-        git checkot v3.4.8
+        git checkout v3.4.8
 
 4\. Ensure your foreign references to submodules are in sync via: 
 
