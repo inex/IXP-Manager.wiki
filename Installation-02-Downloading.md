@@ -41,6 +41,10 @@ If you have forked, you should try to avoid using your own **master** branch and
 
 You can now develop / edit your production branch and push changes back to your own fork on GitHub.
 
+If you have forked, add a remote for the INEX canonical repository as well:
+
+    git remote add inex https://github.com/inex/IXP-Manager.git
+
 Regularly *pulling* from our master will keep you up to date. Any other branches on our repository are typically feature branches representing work in progress. See the [upgrading instructions](Installation-09-Upgrading-IXP-Manager) for more information on this.
 
 
