@@ -4,6 +4,8 @@ IXP Manager includes the ability to create example working member-side Quagga co
 
 There are also scripts for starting multiple Quagga instances and adding IP addresses to your local loopback interface for this purpose.
 
+**@barryo: A base level of knowledge and experience of route servers and Linux networking commands is expected in the below. Please feel free to contribute improved documentation.**
+
 ## Generate Member/Customer-Side Configurations
 
 You can generate configurations for a VLAN and protocol using the following:
