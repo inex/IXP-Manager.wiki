@@ -35,3 +35,4 @@ You'll also need to generate route server configuration(s) such as:
     ./bin/ixptool.php -a router-cli.gen-server-conf -p vlanid=2,target=quagga,proto=4 \
         --config=/tmp/rs1-vlan10-ipv4.conf >test/confs/rs1-vlan10-ipv4.conf
 
+../../bin/ixptool.php -a router-cli.gen-server-test-setup -p vlanid=2,target=quagga,proto=4,dir=/home/barryo/Zend/workspaces/zf10/IXP2/test --config=/tmp/rs1-vlan10-ipv4-testing.conf
