@@ -1,4 +1,3 @@
-
 Normally on a peering exchange, all connected parties will establish bilateral peering relationships with each other member port connected to the exchange. As the number of connected parties increases, it becomes increasingly more difficult to manage peering relationships with members of the exchange. 
 
 However, by using a route servers for all peering relationships, the number of BGP sessions per router stays at two: one for each route server (assuming a resilient set up). Clearly this is a more sustainable way of maintaining IXP peering relationships with a large number of participants.
@@ -59,7 +58,7 @@ Then, by executing the following, all active VLAN interfaces marked as *Route Se
 
 The available additional options are:
 
-* `vlan=X` - the VLAN ID to generate the configuration for;
+* `vlan=X` - the VLAN database ID to generate the configuration for;
 * `proto=[4|6]` - generate configuration for the given protocol;
 * `target=bird` - the target directory (in `router-cli/server/) from which to load the `neighbor.cfg` template file.
 
@@ -83,4 +82,3 @@ For example, if `/tmp/rs-vlanX-ipvY.conf` is the generated configuration, we pus
 The other daemon we have bundled configurations for, Bird, does have a reload function and, for this, we generate a complete configuration.
 
 **Please note** - due to the way these changes are pushed to Quagga, you will need to manually remove sessions for departed members until we develop a way of automating that.
-
