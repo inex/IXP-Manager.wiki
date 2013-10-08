@@ -43,6 +43,7 @@ This will download and install all the required libraries under `library/`.
 
 Doctrine ORM 2.3 is installed using PHP PEAR:
     
+    apt-get install pear
     pear channel-discover pear.symfony.com
     pear channel-discover pear.doctrine-project.org
     pear install doctrine/DoctrineORM
