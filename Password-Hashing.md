@@ -1,4 +1,3 @@
-
 Password hashing is a configuration option. In `application.ini` with two options currently available:
 
     resources.auth.oss.pwhash  = "bcrypt"
@@ -23,7 +22,7 @@ These are where many other systems are configured from the IXP Manager database 
 * helpdesk software;
 * etc.
 
-It is difficult (even impossible) to find a hash function suitable to all that is significantly better than plaintext. 
+It is difficult (even impossible) to find a hash function suitable to all that is significantly better than plaintext / unsalted MD5. 
 
 
 
