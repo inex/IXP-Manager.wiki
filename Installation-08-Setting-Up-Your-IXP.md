@@ -58,6 +58,25 @@ We're transitioning away from the above but for now you'll need to add these man
 
 See [this page](Network Information) for details on the new more flexible version of this table that we are transitioning to. Many backend scripts still rely on the old table.
 
+## Perl Libraries
+
+While we have migrated most standalone Perl scripts to core IXP Manager, there are still a few left. These require some additional installation steps to work.
+
+In all cases below, `$APPLICATION_PATH` is the base directory of your IXP Manager installation. On Ubuntu for example, install:
+
+    apt-get install libconfig-general-perl libnetaddr-ip-perl librrds-perl
+
+And install the Perl library for IXP Manager:
+
+    cd $APPLICATION_PATH/tools/perl-lib/IXPManager
+    perl Makefile.PL
+    make install
+
+Then copy and edit the configuration file to set the database connection settings:
+
+    cp $APPLICATION_PATH/tools/perl-lib/IXPManager/ixpmanager.conf /usr/local/etc/
+    joe /usr/local/etc/ixpmanager.conf                 # and set database settings
+
 ## Adding Customers, Contacts, Users and Ports
 
 * [Customers / Members](Customers)
