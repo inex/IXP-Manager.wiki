@@ -5,6 +5,12 @@ The current supported API calls are:
 * ddd
 
 
+## Getting Your API Key(s)
+
+All API interactions are secured via per-user API keys that are only sent over HTTPS. 
+
+You can create / delete your key(s) by using the menu option *My Account -> API Keys*.
+
 ## Background
 
 This API is *semi-RESTful* in that it supports GET/POST requests and responds via HTTP status codes but it does not implement a full RESTful interface for all data objects. 
