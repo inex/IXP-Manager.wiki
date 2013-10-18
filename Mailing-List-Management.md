@@ -78,16 +78,20 @@ Use the initialisation function for new IXP Manager users (or initial set up of 
 
 Pipe all subscribed users to the `add_members` Mailman script:
 
-    curl -f "https://www.example.com/ixp/apiv1/mailing-list/get-subscribed/key/MyKey/list/listname1" \
+    curl -f "https://www.example.com/ixp/apiv1/mailing-list/get-subscribed/key/MyKey/list/listname1" | \
         /path/to/mailman/bin/add_members -r - -w n -a n listname1 >/dev/null
 
 Pipe all users who are unsubscribed to the `remove_members` Mailman script:
 
-    curl -f "https://www.example.com/ixp/apiv1/mailing-list/get-unsubscribed/key/MyKey/list/listname1" \
+    curl -f "https://www.example.com/ixp/apiv1/mailing-list/get-unsubscribed/key/MyKey/list/listname1" | \
         /path/to/mailman/bin/remove_members -f - -n -N listname1 >/dev/null
 
-4. The execution of the `cli.mailing-list-password-sync` action which sets the mailing list password for  all users who are unsubscribed to the given mailing list based on their IXP Manager user password. This action `exec()` the change password command directly. **See Password Synchronisation below.** Unlike the above three operations, the password sync executes a command directly (via PHP `exec()`). If you just want to print the commands to stdout, add the parameters `-v -p noexec=1`.
+Sync the passwords from IXP Manager to Mailman with something like:
 
+    curl -f "https://www.example.com/ixp/apiv1/mailing-list/password-sync/key/MyKey/list/listname1" | \
+        egrep "^/path/to/mailman/bin/withlist -q -l -r changepw '.+' '.+' '.+'$" | /bin/sh >/dev/null
+
+*(Feel free to make the above regexp more secure and update this document).*        
 
 
 ## How to Implement
