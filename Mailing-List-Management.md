@@ -53,13 +53,13 @@ Users in IXP Manager will either be marked as being subscribed to a list, not su
 There are four steps to performing the synchronisation **for each list** which are done by either using the IXP Manager CLI script `bin/ixptool.php` or the [API V1](API V1) interface. What follows if the CLI version and below that is the API version.
 
 
-1. The execution of the `mailing-list-cli.mailing-list-init` script which is really for new IXP Manager users (or initial set up of the mailing list feature). This script is piped the full subscribers list from Mailman (via `list_members`). This function will iterate through all users and, if they have no preference set for subscription to this list, will either add a "not subscribed" preference if their email address is not in the provided list of subscribers or a "subscribed" preference if it is.
+1. The execution of the `mailing-list-cli.list-init` script which is really for new IXP Manager users (or initial set up of the mailing list feature). This script is piped the full subscribers list from Mailman (via `list_members`). This function will iterate through all users and, if they have no preference set for subscription to this list, will either add a "not subscribed" preference if their email address is not in the provided list of subscribers or a "subscribed" preference if it is.
 
-2. The execution of the `mailing-list-cli.mailing-list-subscribed` action which lists all users who are subscribed to the given mailing list based on their user preferences. This is piped to the `add_members` Mailman script.
+2. The execution of the `mailing-list-cli.get-subscribed` action which lists all users who are subscribed to the given mailing list based on their user preferences. This is piped to the `add_members` Mailman script.
 
-3. The execution of the `mailing-list-cli.mailing-list-unsubscribed` action which lists all users who are unsubscribed to the given mailing list based on their user preferences. This is piped to the `remove_members` Mailman script.
+3. The execution of the `mailing-list-cli.get-unsubscribed` action which lists all users who are unsubscribed to the given mailing list based on their user preferences. This is piped to the `remove_members` Mailman script.
 
-4. The execution of the `mailing-list-cli.mailing-list-password-sync` action which sets the mailing list password for  all users who are unsubscribed to the given mailing list based on their IXP Manager user password. This action `exec()` the change password command directly. **See Password Synchronisation below.** Unlike the above three operations, the password sync executes a command directly (via PHP `exec()`). If you just want to print the commands to stdout, add the parameters `-v -p noexec=1`.
+4. The execution of the `mailing-list-cli.password-sync` action which sets the mailing list password for  all users who are unsubscribed to the given mailing list based on their IXP Manager user password. This action `exec()` the change password command directly. **See Password Synchronisation below.** Unlike the above three operations, the password sync executes a command directly (via PHP `exec()`). If you just want to print the commands to stdout, add the parameters `-v -p noexec=1`.
 
 ### API V1 Interface 
 
@@ -98,11 +98,11 @@ Sync the passwords from IXP Manager to Mailman with something like:
 
 You can implement mailing list management by configuring IXP Manager as above. Then execute the following command for the CLI version:
 
-    bin/ixptool.php -a mailing-list-cli.mailing-list-sync-script >bin/mailing-list-sync.sh
+    bin/ixptool.php -a mailing-list-cli.sync-script >bin/mailing-list-sync.sh
 
 Or the following for the API V1 version **(and make sure to update the assignments at the top of the script)**:
 
-    bin/ixptool.php -a mailing-list-cli.mailing-list-sync-script --p1=apiv1 >bin/mailing-list-sync-apiv1.sh
+    bin/ixptool.php -a mailing-list-cli.sync-script --p1=apiv1 >bin/mailing-list-sync-apiv1.sh
 
 This generates a script called `mailing-list-sync[-apiv1].sh` which performs each of the above four steps for each configured mailing list. If your mailing list configuration does not change, you will not need to rerun this.
 
