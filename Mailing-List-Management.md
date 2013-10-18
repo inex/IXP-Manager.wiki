@@ -50,7 +50,7 @@ Users in IXP Manager will either be marked as being subscribed to a list, not su
     mailinglist.listname1.subscribed = 0/1
 
 
-There are four steps to performing the synchronisation **for each list** which are done using the IXP Manager CLI script `bin/ixptool.php`:
+There are four steps to performing the synchronisation **for each list** which are done by either using the IXP Manager CLI script `bin/ixptool.php` or the [API V1](API V1) interface. What follows if the CLI version and below that is the API version.
 
 
 1. The execution of the `cli.mailing-list-init` script which is really for new IXP Manager users (or initial set up of the mailing list feature). This script is piped the full subscribers list from Mailman (via `list_members`). This function will iterate through all users and, if they have no preference set for subscription to this list, will either add a "not subscribed" preference if their email address is not in the provided list of subscribers or a "subscribed" preference if it is.
@@ -60,6 +60,30 @@ There are four steps to performing the synchronisation **for each list** which a
 3. The execution of the `cli.mailing-list-unsubscribed` action which lists all users who are unsubscribed to the given mailing list based on their user preferences. This is piped to the `remove_members` Mailman script.
 
 4. The execution of the `cli.mailing-list-password-sync` action which sets the mailing list password for  all users who are unsubscribed to the given mailing list based on their IXP Manager user password. This action `exec()` the change password command directly. **See Password Synchronisation below.** Unlike the above three operations, the password sync executes a command directly (via PHP `exec()`). If you just want to print the commands to stdout, add the parameters `-v -p noexec=1`.
+
+### API V1 Interface 
+
+The CLI version of mailing list management was presented above. If you wish to use the API version, proceed as follows where:
+
+* `MyKey` is one of your SUPERUSER API keys;
+* `https://www.example.com/ixp/` is your IXP Manager web interface;
+* `listname1` is the mailing list handle as defined above in `application.ini`.
+
+
+1. The execution of the `cli.mailing-list-init` script which is really for new IXP Manager users (or initial set up of the mailing list feature). This script is piped the full subscribers list from Mailman (via `list_members`). This function will iterate through all users and, if they have no preference set for subscription to this list, will either add a "not subscribed" preference if their email address is not in the provided list of subscribers or a "subscribed" preference if it is.
+
+Pipe all subscribed users to the `add_members` Mailman script:
+
+    curl -f "https://www.example.com/ixp/apiv1/mailing-list/get-subscribed/key/MyKey/list/listname1" \
+        /path/to/mailman/bin/add_members -r - -w n -a n listname1 >/dev/null
+
+Pipe all users who are unsubscribed to the `remove_members` Mailman script:
+
+    curl -f "https://www.example.com/ixp/apiv1/mailing-list/get-unsubscribed/key/MyKey/list/listname1" \
+        /path/to/mailman/bin/remove_members -f - -n -N listname1 >/dev/null
+
+4. The execution of the `cli.mailing-list-password-sync` action which sets the mailing list password for  all users who are unsubscribed to the given mailing list based on their IXP Manager user password. This action `exec()` the change password command directly. **See Password Synchronisation below.** Unlike the above three operations, the password sync executes a command directly (via PHP `exec()`). If you just want to print the commands to stdout, add the parameters `-v -p noexec=1`.
+
 
 
 ## How to Implement
