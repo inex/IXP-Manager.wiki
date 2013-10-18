@@ -70,7 +70,11 @@ The CLI version of mailing list management was presented above. If you wish to u
 * `listname1` is the mailing list handle as defined above in `application.ini`.
 
 
-1. The execution of the `cli.mailing-list-init` script which is really for new IXP Manager users (or initial set up of the mailing list feature). This script is piped the full subscribers list from Mailman (via `list_members`). This function will iterate through all users and, if they have no preference set for subscription to this list, will either add a "not subscribed" preference if their email address is not in the provided list of subscribers or a "subscribed" preference if it is.
+Use the initialisation function for new IXP Manager users (or initial set up of the mailing list feature) which updates IXP Manager with all currently subscribed mailing list members:
+
+    /path/to/mailman/bin/list_members listname1 >/path/to/ixp-manager/tmp/ml-listname1.txt
+    curl -f --data-urlencode addresses@/path/to/ixp-manager/tmp/ml-listname1.txt \
+        "https://www.example.com/ixp/apiv1/mailing-list/init/key/MyKey/list/listname1"
 
 Pipe all subscribed users to the `add_members` Mailman script:
 
