@@ -31,5 +31,13 @@ The API logic is implemented via a Zend Framework module called `apiv1` (in retr
 
 Shared functionality between the API, CLI and web frontend controllers are implemented as traits.
 
+### Example
 
+You can see the additional of the API functionality as well as a proof of concept conversion of mailing list management from just CLI to both CLI and API by diffing between the tags `v3.5.4` and `v3.6.0`.
+
+If you want to reference files for the mailing list API, then look at:
+
+* [application/modules/apiv1/controllers/MailingListController.php](https://github.com/inex/IXP-Manager/blob/master/application/modules/apiv1/controllers/MailingListController.php) - the API controller;
+* [library/IXP/Controller/Trait/MailingList.php](https://github.com/inex/IXP-Manager/blob/master/library/IXP/Controller/Trait/MailingList.php) - shared functionality between CLI and API actions;
+* [application/controllers/MailingListCliController.php](https://github.com/inex/IXP-Manager/blob/master/application/controllers/MailingListCliController.php) - the resultant CLI controller that is sharing the above trait with the API.
 
