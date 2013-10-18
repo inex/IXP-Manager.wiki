@@ -1,0 +1,23 @@
+From version 3.6 (2013-10-18), we introduced a basic semi-RESTful API which I'll (@barryo) refer to as APIv1 (or *poor man's API*). 
+
+This API is *semi-RESTful* in that it supports GET/POST requests and responds via HTTP status codes but it does not implement a full RESTful interface for all data objects. 
+
+The current primary motivators for this API are:
+
+* reduce reliance on the CLI based `ixptool.php` command as it often affects services on other machines requiring the use of ssh / RANCID / etc;
+* provide additional features for customers / members such as access to traffic graphs and statistics via a simple URL.
+
+The current supported API calls are:
+
+* ddd
+
+
+## Technical Implementation
+
+The API logic is implemented via a Zend Framework module called `apiv1` (in retrospect, this is also how the CLI controller should have been implemented). 
+
+Shared functionality between the API, CLI and web frontend controllers are implemented as traits.
+
+
+
+
