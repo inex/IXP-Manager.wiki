@@ -45,11 +45,13 @@ The [CHANGELOG](https://github.com/inex/IXP-Manager/blob/master/CHANGELOG.md) co
    * review any changed view files against those that you may have skinned;
    * running additional scripts or tasks specified.
 
-6\. Restart Memcached. **Do not forget / skip this step!**
+6\. Restart Memcached. **Do not forget / skip this step!** 
 
-7\. Repeat steps (2), (3), (4) and (5) until you've reached the latest version.
+7\. Restart php5-fpm (if you use php as fpm module)
 
-8\. Disable [maintenance mode](Maintenance-Mode).
+8\. Repeat steps (2), (3), (4) and (5) until you've reached the latest version.
+
+9\. Disable [maintenance mode](Maintenance-Mode).
 
 ## Correcting Database Issues / Verifying Your Schema
 
