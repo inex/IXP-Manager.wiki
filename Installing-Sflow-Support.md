@@ -79,9 +79,9 @@ sflow.rrd.rrdtool = /usr/bin/rrdtool
 sflow.rrd.rrdcached.sock = unix:/var/run/rrdcached.sock
 ```
 
-`sflow-graph.php` is used to serve P2P graphs to IXP Manager on demand. Install it so that it is accessible via Apache - **ensure it is secured access by only the web server's IP** as sflow-tool.php leaves all security checks and enforcement to IXP Manager. 
+`sflow-graph.php` is used to serve P2P graphs to IXP Manager on demand.  For performance reasons, it has no built-in authentication, so it **must be secured by restricting access to only the main IXP Manager web server's IP address**, so that authentication is handled by IXP Manager.  This can be done by placing IP address restrictions in the sflow web server location configuration, or else by configuring a virtual http server listening on a different port or even a different host, and using firewalls or packet filters to block access from untrusted third parties.
 
-Let's assume it's accessible via `http://sflow.private.network/p2p/sflow-tool.php`. To point IXP manager at this script, goto *Infrastructres* and click to edit your IXP at the end of the list. Then place this URL in the *MRTG P2P Path* field.
+For example, if the `sflow-graph.php` servlet is accessible via the IP address restricted URL `http://sflow.example.com/p2p/sflow-tool.php`, IXP Manager can be configured to use this location by going to *Infrastructres* and clicking to edit your IXP at the end of the list. Then place this URL in the *MRTG P2P Path* field.
 
 ## ixpmanager.conf
 
