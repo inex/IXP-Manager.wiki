@@ -12,9 +12,9 @@ The RRD files are stored on disk and can be accessed either by home-grown code o
 
 # Switch Configuration
 
-Many vendors support sflow, but some do not.  There is a [partial list](http://www.sflow.org/products/network.php) on the sflow web site.  Unfortunately, IXP Manager does not support netflow data export for traffic analysis.
+Many vendors support sflow, but some do not.  There is a [partial list](http://www.sflow.org/products/network.php) on the sflow web site.  At this time, IXP Manager does not support netflow data export for traffic analysis.
 
-Sflow uses data sampling.  This means that the results it produces are not 100% correct, but on large data sets, it tends to be quite accurate.  Each switch needs to be configured to have a particular sampling rate. The exact rate chosen will depend on the traffic levels on the switch, how powerful the switch management plane CPU is, and how much bandwidth is available for the switch management.
+Sflow uses data sampling.  This means that the results it produces are estimated projections, but on large data sets, these projections tend to be statistically accurate.  Each switch needs to be configured to have a particular sampling rate. The exact rate chosen will depend on the traffic levels on the switch, how powerful the switch management plane CPU is, and how much bandwidth is available for the switch management.
 
 On a small setup with relatively low levels of traffic (e.g. 100kpps), it would be useful to leave the sampling rate very low (e.g. 1:256).  If the switch or the entire network is handling very large quantities of traffic, this figure should be high enough that IXP ports with low quantities of traffic will still get good quality graphs, but low enough that the switch management CPU isn't trashed, and that packets are not dropped on the management ethernet port.
 
@@ -115,7 +115,9 @@ An example ixpmanager.conf might look like this:
 
 # Configuring sflowtool
 
-For production purposes, it's a good idea to use sflowtool fanout, with multiple daemons running on the sflow collector box. The main sflowtool daemon listens on the sflow socket and fans out to several other daemons.  E.g. INEX uses:
+The sflow data from all the IXP switches should be directed at a single sflow collector.
+
+For production purposes, it's often a good idea to use sflowtool fanout, with multiple daemons running on the sflow collector box. The main sflowtool daemon listens to sflow data streams coming from the switches and then fans this data out to other sflowtool daemons.  E.g. INEX uses:
 
 - ixp manager sflow support ``sflowtool -4 -p 6343 -f 127.0.0.1/5500 -f 127.0.0.1/5501 -f 193.242.111.xx/6343``
 - bgp listener for peering matrix ``sflowtool -4 -p 5501 -l``
