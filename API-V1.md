@@ -3,6 +3,7 @@ From version 3.6 (2013-10-18), we introduced a basic semi-RESTful API which I'll
 ### API Calls for Administrators / SUPERUSERS
 
 * [Mailing List Management](https://github.com/inex/IXP-Manager/wiki/Mailing-List-Management#api-v1-interface)
+* [RIR Object Generation](RIR-Objects)
 
 ### API Calls for Customer / Member Users
 
@@ -40,4 +41,3 @@ If you want to reference files for the mailing list API, then look at:
 * [application/modules/apiv1/controllers/MailingListController.php](https://github.com/inex/IXP-Manager/blob/master/application/modules/apiv1/controllers/MailingListController.php) - the API controller;
 * [library/IXP/Controller/Trait/MailingList.php](https://github.com/inex/IXP-Manager/blob/master/library/IXP/Controller/Trait/MailingList.php) - shared functionality between CLI and API actions;
 * [application/controllers/MailingListCliController.php](https://github.com/inex/IXP-Manager/blob/master/application/controllers/MailingListCliController.php) - the resultant CLI controller that is sharing the above trait with the API.
-
