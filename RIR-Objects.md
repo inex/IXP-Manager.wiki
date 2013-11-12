@@ -29,7 +29,7 @@ Any variables defined in `application.ini` will be available to you in your temp
 
 ## autnum:
 
-You'll find a standard template for an `autnum:` object at `application/modules/apiv1/views/rir/tmpl/autnum.tpl` (as well as INEX's own version under `_skins/inex/rir/tmpl/autnum.tpl`).
+You'll find a standard template for an `autnum:` object at `application/modules/apiv1/views/rir/tmpl/autnum.tpl` (as well as INEX's own versions under `_skins/inex/rir/tmpl/autnum-as2128.tpl` and `autnum-as43760.tpl`).
 
 Just copy one of these to your own skin directory and edit as appropriate.
 
