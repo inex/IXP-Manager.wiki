@@ -1,0 +1,1 @@
+IXP Manager can generate (and email) your RIR objects - for example your AS-SETs, AS object, etc.
