@@ -18,5 +18,18 @@ There are a number of predefined objects available under `application/modules/ap
 
 Any variables defined in `application.ini` will be available to you in your templates. For example, we use `rir.ripe_password` (which can be found in `application.ini.dist`) to configure our RIPE object password. This is then available in the templates as `$options.rir.ripe_password`.
 
-## Predefined Objects
+## Available Template Variables
+
+* `$customers` - complete Doctrine2 objects of all current external trafficing customers / members. You should be able to derive everything from this.
+* `$asns` - an associate array indexed by ASN containing elements:
+  * `['asmacro']` - the member's AS macro (or the ASN if no macro);
+  * `['name']` - the member's name
+
+# Predefined Objects
+
+## autnum:
+
+You'll find a standard template for an `autnum:` object at `application/modules/apiv1/views/rir/tmpl/autnum.tpl` (as well as INEX's own version under `_skins/inex/rir/tmpl/autnum.tpl`).
+
+Just copy one of these to your own skin directory and edit as appropriate.
 
