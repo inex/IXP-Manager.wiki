@@ -38,7 +38,8 @@ Just copy one of these to your own skin directory and edit as appropriate.
 
 You can create an AS-SET of connected ASNs / AS macros (see INEX's [AS-SET-INEX-CONNECTED](https://apps.db.ripe.net/search/lookup.html?source=ripe&key=AS-SET-INEX-CONNECTED&type=AS_SET) as an example) via the example template `as-set-ixp-connected`.
 
-## as-set: - Connected ASNs
+## as-set: - Route Server ASNs
 
 You can create an AS-SET of ASNs / AS macros connected to the route servers (see [INEX's AS-SET-INEX-RS](https://apps.db.ripe.net/search/lookup.html?source=ripe&key=AS-SET-INEX-RS&type=AS_SET) as an example) via the example template `as-set-ixp-rs`.
 
+There's also templates for v4 and v6 only versions: `as-set-ixp-rs-v4` and `as-set-ixp-rs-v6`.
