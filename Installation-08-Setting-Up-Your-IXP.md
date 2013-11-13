@@ -98,6 +98,7 @@ These are just some of the backend automatic provisioning / configuration tasks 
 * Maintain your own database of registered member [IRRDB prefixes](IRRDB-Prefixes)
 * Route Server configuration
 * [AS112 configuration](AS112)
+* [Auto-generation of RIR AS / AS-SET objects](RIR-Objects)
 * [RADIUS authentication provisioning](RADIUS)
 * [TACACS authentication provisioning](TACACS)
 * Console server provisioning
