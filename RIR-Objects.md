@@ -20,16 +20,16 @@ Any variables defined in `application.ini` will be available to you in your temp
 
 ## Available Template Variables
 
-* `$customers` - complete Doctrine2 objects of all current external trafficing customers / members. You should be able to derive everything from this.
-* `$asns` - an associate array indexed by ASN containing elements:
+* `$customers` - complete Doctrine2 objects of all current external trafficing customers / members. You should be able to derive everything from this. Indexed by customer ID.
+* `$asns` - an associate array for the generation of an IXP AS object indexed by ASN containing elements:
   * `['asmacro']` - the member's AS macro (or the ASN if no macro);
   * `['name']` - the member's name
+* `$rsclients` - an associative array for the generation of an IXP's route server AS object. See the function definition for `generateRouteServerClientDetails()` in [this class definition](https://github.com/inex/IXP-Manager/blob/master/application/modules/apiv1/controllers/RirController.php) for details on the array structure.
 
 # Predefined Objects
 
 ## autnum:
 
-You'll find a standard template for an `autnum:` object at `application/modules/apiv1/views/rir/tmpl/autnum.tpl` (as well as INEX's own versions under `_skins/inex/rir/tmpl/autnum-as2128.tpl` and `autnum-as43760.tpl`).
+You'll find a standard template for an `autnum:` object at `application/modules/apiv1/views/rir/tmpl/autnum.tpl`; as well as INEX's own versions under `_skins/inex/rir/tmpl/autnum-as2128.tpl` and `autnum-as43760.tpl` for the IXP route collector and and route servers respectively).
 
 Just copy one of these to your own skin directory and edit as appropriate.
-
