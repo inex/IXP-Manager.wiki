@@ -4,6 +4,7 @@ From version 3.6 (2013-10-18), we introduced a basic semi-RESTful API which I'll
 
 * [Mailing List Management](https://github.com/inex/IXP-Manager/wiki/Mailing-List-Management#api-v1-interface)
 * [RIR Object Generation](RIR-Objects)
+* [Route Collector Configuration Generator](Route-Collector)
 
 ### API Calls for Customer / Member Users
 
