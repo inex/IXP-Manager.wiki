@@ -1,22 +1,25 @@
-Route collectors are an important member setup, diagnostic and metric tool for IXPs. IXP Manager will generate the relevant bits of a route collector configuration for you. In the example below, we use Quagga. 
+Route collectors are an important member setup, diagnostic and metric tool for IXPs. IXP Manager will generate the relevant bits of a route collector configuration for you. In the example below, we use Quagga. A Bird target is also included in the code.
 
-At INEX we use a Cisco IOS router with VRFs for our collector - please open a ticket if you'd like us to document that configuration also.
+At INEX we use a Cisco IOS router with VRFs for our collector - please open a ticket if you'd like us to document that configuration also. We use Bird for the quarantine LAN collectors. This is included.
 
 ## Configuration Options in `application.ini`
 
-The following configuration options are required for basic route collector configuration generation:
+The following configuration options are optional for basic route collector configuration generation:
 
     ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
     ;; Route Collector Details
     router.collector.conf.target = "quagga"
-    router.collector.conf.asn = 65500  
     router.collector.conf.dstpath = APPLICATION_PATH "/../var/spool"
 
-The `target` option above is only used to specify the template directory to use in the generation of the configuration - specifically: `application/views/router-cli/collector/{$target}/index.cfg`. There is a full Quagga example available in the default templates at `application/views/router-cli/collector/quagga/index.cfg`. **NB:** Note that the target can also be specified on the command line - see below.
+These can be passed when calling the API also.
 
-The `asn` is your route collector AS number and is used for the configuration to enter the BGP configuration subsection - i.e. `router bgp 65500`. **NB:** Note that the ASN can also be specified on the command line - see below.
+The `target` option above is only used to specify the template directory to use in the generation of the configuration - specifically: `application/views/router-cli/collector/{$target}/index.cfg`. There is a full Quagga example available in the default templates at `application/views/router-cli/collector/quagga/index.cfg` and a Bird example at `application/views/router-cli/collector/bird/index.cfg`. **NB:** Note that the target can also be specified on the command line - see below.
 
-If `dstpath` is not set, the configuration will be generated to stdout. Otherwise, the configuration will be placed in the specified path in a file called `rc-{$vlanid}.conf` where `$vlanid` is the database ID of the VLAN for which we are generating the configuration.
+**For CLI invocation only:** If `dstpath` is not set, the configuration will be generated to stdout. Otherwise, the configuration will be placed in the specified path in a file called `rc-{$vlanid}.conf` where `$vlanid` is the database ID of the VLAN for which we are generating the configuration.
+
+## Configuration Files
+
+Key / value pairs can be defined in standard Smarty configuration files for use in your templates. Our sample templates expect certain parameters to be defined and you can see an [example file here](https://github.com/inex/IXP-Manager/blob/master/application/configs/route-collector-example.conf). 
 
 ## Writing / Altering Configuration Templates
 
@@ -36,15 +39,15 @@ The follow variables are available for each member's IPv4 / IPv6 VLAN interface 
      * `bgpmd5secret` - their configured BGP MD5 secret (or false if not defined)
      * `maxprefixes` - the configured maximum prefix setting.
 
-As mentioned above, there is a complete example provided in `application/views/router-cli/collector/quagga` which should give you all the details you need.
+As mentioned above, there are complete examples provided in `application/views/router-cli/collector/[quagga/vird]` which should give you all the details you need.
 
-## Generating the Configuration
+## Generating the Configuration via the CLI
 
 Once you have set the `application.ini` settings, all you need is the database ID of the VLAN you wish to generate the configuration for. You'll get this by hovering over any of the actions in the VLAN section of IXP Manager and examining the URL. 
 
 Then, by executing the following, all active VLAN interfaces will have a BGP configuration generated for them via:
 
-    ${APPLICATION_PATH}/bin/ixptool.php -a router-cli.gen-collector-conf -p vlanid=X
+    ${APPLICATION_PATH}/bin/ixptool.php -a router-cli.gen-collector-conf -p vlanid=X --config=/full/path/to/config.conf
 
 You can also pass additional options - do this using comma separated `option=value` pairs on the `-p` switch above - e.g. `-p vlanid=X,proto=4`. 
 
@@ -52,7 +55,18 @@ The available additional options are:
 
 * `proto=[4|6]` - limit configuration to the given protocol. For example, Quagga can only listen on all interfaces or a single given interface. You may need to separate Quagga into specific protocols if you have a route collector for more than a single peering LAN.
 * `target=qwerty` - the target directory (in `router-cli/collector/) from which to load the `index.cfg` template file.
-* `asn=65500` - the ASN of the route collector (typically used in the ''router bgp 65500'' cluase).
+
+## Generating the Configuration via the API
+
+You can generate a route collector configuration via the API by using a URL such as:
+
+    https://www.ixp.net/apiv1/router/collector-conf             
+        /key/${KEY}/target/bird/vlanid/${vlanid}/proto/${proto} 
+        /config/rc-vlanid${vlanid}-ipv${proto}
+
+## Sample Startup / Reconfigure Script
+
+See the following Gist for how we in INEX spin up route collectors on our quarantine VLAN (which uses the public IP addressing): https://gist.github.com/barryo/7529951
 
 ## Syncing the Configuration with the Router
 
