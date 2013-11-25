@@ -56,6 +56,7 @@ The sflow server will need:
 
 > portinstall apache22 sflowtool git devel/subversion databases/rrdtool php5-pdo_mysql php5-session mrtg p5-Daemon-Control p5-Config-General p5-NetAddr-IP p5-DBD-mysql
 
+* Daemon::Control is available on ubuntu as libdaemon-control-perl.
 * Install IXP Manager using the instructions provided in [the IXP Manager wiki](Installation-02-Downloading), including the third party libraries.  You can ignore Doctrine, as it's not required by the sflow module.
 * Install the IXPManager perl library in the `tools/perl-lib/IXPManager` directory (`perl Makefile.PL; make install`)
 * configure and start `rrdcached`.  We recommend using journaled mode with the `-P FLUSH,UPDATE -m 0666 -l unix:/var/run/rrdcached.sock` options enabled.  Note that these options allow uncontrolled write access to the RRD files from anyone on the sflow machine.
