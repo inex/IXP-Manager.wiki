@@ -64,7 +64,7 @@ While we have migrated most standalone Perl scripts to core IXP Manager, there a
 
 In all cases below, `$APPLICATION_PATH` is the base directory of your IXP Manager installation. On Ubuntu for example, install:
 
-    apt-get install libconfig-general-perl libnetaddr-ip-perl librrds-perl
+    apt-get install libconfig-general-perl libnetaddr-ip-perl librrds-perl libdbi-perl
 
 And install the Perl library for IXP Manager:
 
