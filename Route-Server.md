@@ -2,11 +2,21 @@ Normally on a peering exchange, all connected parties will establish bilateral p
 
 However, by using a route servers for all peering relationships, the number of BGP sessions per router stays at two: one for each route server (assuming a resilient set up). Clearly this is a more sustainable way of maintaining IXP peering relationships with a large number of participants.
 
-At INEX we have two route servers (diversely location) with one running the Euro-IX Quagga branch and the other running Bird. 
+At INEX we have two route servers (diversely located) with one running the Euro-IX Quagga branch and the other running Bird. 
 
 This page will explain how to automatically generate secure route server configurations.
 
 The [route server testing](Route-Server-Testing) page also shows some practical examples.
+
+The features of the route server configurations that we generate include:
+
+* full prefix filtering based on IRRDB entries (can be disabled on a per member basis if required) [see [IRRDB filtering](IRRDB-Prefixes)];
+* full origin ASN filtering based on IRRDB entries (can be disabled on a per member basis if required) [see [IRRDB filtering](IRRDB-Prefixes)];
+* in all cases, prefix filtering for IPv4 and v6 based on the IANA special purpose registries;
+* ensuring next hop is the neighbor address to ensure no next hop hijacking;
+* max prefix limits;
+* multiple VLAN interfaces for a single member also supported.
+
 
 ## Configuration Options
 
@@ -31,6 +41,7 @@ The follow variables are available for each member's IPv4 / IPv6 VLAN interface 
      * `autsys` - customer AS number;
      * `peeringmacro` - customer's appropriate peering macro (if V6 interface then the V6 macro if defined, else the v4 macro. If no macro, it will be `AS65500` where 65500 is their AS number);
      * `vliid` - VLAN interface ID
+     * `fvliid` - formatted VLAN interface ID using `sprintf( "%04d" )`;
      * `address` - IPv4/6 address
      * `bgpmd5secret` - their configured BGP MD5 secret (or false if not defined)
      * `maxprefixes` - the configured maximum prefix setting.
@@ -48,7 +59,7 @@ The three key files that are required in each target directory are:
 
 At INEX, we use strict inbound prefix filtering to ensure no route server client can insert bad or dangerous route prefixes. The prefixes are taken from the database via [the IRRDB prefix mechanism](IRRDB Prefixes). Ensure either set this up, use a different template or uncheck the *Apply IRRDB Filtering* field in every VLAN interface.
 
-## Generating the Configuration
+## Generating the Configuration via the CLI
 
 Once you have set up a configuration file, all you need is the database ID of the VLAN you wish to generate the configuration for. You'll get this by hovering over any of the actions in the VLAN section of IXP Manager and examining the URL. 
 
@@ -67,6 +78,15 @@ You can also generate the snippet for a single member (excluding the header and 
 * `cust=$shortname` - shortname of the customer to generate the snippet for.
 * `wrappers=0|1` - (default 1) If 0, do not include the header and footer files in the output.
 * `testmode=0|1` - (default 0) If 1, tweak the configuration for [test mode](Route-Server-Testing).
+
+
+## Generating the Configuration via the API
+
+You can generate a route server configuration via the API by using a URL such as:
+
+https://www.ixp.net/apiv1/router/server-conf             
+    /key/${KEY}/target/bird/vlanid/${vlanid}/proto/${proto} 
+    /config/rs-vlanid${vlanid}-ipv${proto}
 
 
 ## Syncing the Configuration with the Router
