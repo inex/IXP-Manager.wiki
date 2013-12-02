@@ -84,9 +84,9 @@ You can also generate the snippet for a single member (excluding the header and 
 
 You can generate a route server configuration via the API by using a URL such as:
 
-https://www.ixp.net/apiv1/router/server-conf             
-    /key/${KEY}/target/bird/vlanid/${vlanid}/proto/${proto} 
-    /config/rs-vlanid${vlanid}-ipv${proto}
+    https://www.ixp.net/apiv1/router/server-conf             
+        /key/${KEY}/target/bird/vlanid/${vlanid}/proto/${proto} 
+        /config/rs-vlanid${vlanid}-ipv${proto}
 
 
 ## Syncing the Configuration with the Router
