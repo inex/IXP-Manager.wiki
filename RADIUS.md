@@ -1,6 +1,6 @@
 RADIUS AAA is used by some IXPs to manage access to, for example, smart PDUs for co-located member equipment.
 
-IXP Manager can configure you RADIUS user list for you via the [TACACS mechanism](TACACS).
+IXP Manager can configure your RADIUS user list for you via the [TACACS mechanism](TACACS).
 
 Let's assume `myskin` is you [skinned folder](Skinning), then proceed as follows:
 
