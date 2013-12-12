@@ -26,7 +26,7 @@ Then, by executing the following, all active VLAN interfaces will have a BGP con
 The available additional options are:
 
 * `proto=[4|6]` - (required) the protocol to generate the ARPA for. 
-* `target=qwerty` - the target directory (in `vlan-cli/arpa/) from which to load the `index.cfg` template file.
+* `target=qwerty` - the target directory (in `vlan-cli/arpa/`) from which to load the `index.cfg` template file.
 
 ## Syncing the Configuration with the DNS Server
 
