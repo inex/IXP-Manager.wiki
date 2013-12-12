@@ -2,7 +2,7 @@ RADIUS AAA is used by some IXPs to manage access to, for example, smart PDUs for
 
 IXP Manager can configure your RADIUS user list for you via the [TACACS mechanism](TACACS).
 
-Let's assume `myskin` is you [skinned folder](Skinning), then proceed as follows:
+Let's assume `myskin` is your [skinned folder](Skinning), then proceed as follows:
 
     cd APPLICATION_PATH/views
     mkdir -p ./_skins/router-cli/tacacs/radius
