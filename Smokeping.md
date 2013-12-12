@@ -30,7 +30,7 @@ Add the following to your `application.ini` and alter as appropriate:
     ;; form <##keyword##>. There is a sample template included with SmokePing. (mandatory)
     smokeping.conf.smokemail = "/usr/local/etc/smokeping/smokemail"
     
-    ;; Smokeping typically includess a file with paths to various executables
+    ;; Smokeping typically includes a file with paths to various executables
     ;; Set the full path and filename for that include here if you wish
     smokeping.conf.pathnames = "/etc/smokeping/config.d/pathnames"
     
