@@ -67,7 +67,7 @@ A number of parameters ca be specified on the command line via comma separated p
 
 ## Viewing Smokeping in IXP Manager
 
-There will be a *Smokeping* button available in the member drilldown graphs (per port graphs) in the admin section. As Smokeping is inappropriate for actually monitoring true latency on the exchange, these graphs are not available to customers as this would lead to confusion and mis-interpretation.
+There will be a *Smokeping* button available in the member drilldown graphs (per port graphs) in both the member and admin sections.
 
 ## Future Expansion?
 
