@@ -8,7 +8,7 @@ IXP Manager can configure Smokeping to monitor member routers and display those 
 
 Add the following to your `application.ini` and alter as appropriate:
 
-    ;; destintation file for the configuration. If not set, the generator sends it to stdout
+    ;; destination file for the configuration. If not set, the generator sends it to stdout
     ;smokeping.conf.dstfile = '/etc/smokeping/config'
     
     ;; Complete URL path of the SmokePing.cgi (mandatory)
