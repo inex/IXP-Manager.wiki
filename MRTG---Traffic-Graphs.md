@@ -6,9 +6,9 @@
 * aggregate graphs for inter-switch links; and
 * aggregate and per port graphs for each member / customer.
 
-MRTG is particualr efficient in the SNMP sense as, irrespective of how many times an interface is used for different graphs, it is only polled once per run.
+MRTG is particularly efficient in the SNMP sense as, irrespective of how many times an interface is used for different graphs, it is only polled once per run.
 
-Please ensure you have configured your port types correct as discussed in the *Port Types* section [of this page](Switch-and-Switch-Port-Management).
+Please ensure you have configured your port types correctly as discussed in the *Port Types* section [of this page](Switch-and-Switch-Port-Management).
 
 Graphs are generated for bits per/second, packets p/s, errors p/s and discards p/s.
 
