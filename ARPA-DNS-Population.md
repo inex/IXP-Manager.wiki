@@ -6,7 +6,7 @@ IXP Manager can generate your ARPA DNS entries for your peering IP space as per 
 
 **Contribute back** - if you write a useful generator, please open a pull request and contribute it back to the project. 
 
-The follow variables are available for each member's IPv4 / IPv6 VLAN interface in the `$addresses` array:
+The following variables are available for each member's IPv4 / IPv6 VLAN interface in the `$addresses` array:
 
     [enabled]  => 1/0
     [hostname] => ixp.rtr.example.com
