@@ -4,7 +4,7 @@ TACACS is used in most IXPs to manage access to switching and routing devices:
 * to allow limited / full access to vendor support / TAC personnel;
 * to allow member user access to services such as the route collector.
 
-IXP Manager can configure you TACACS service for you.
+IXP Manager can configure your TACACS service for you.
 
 
 ## TACACS Configuration
@@ -22,7 +22,7 @@ A number of parameters ca be specified on the command line via comma separated p
 
 Two other parameters can be set - `secret` and `accountingfile` - which will be used in the `header.cfg` template file. These are defaulted to `soopersecret` and `/var/log/tac_plus/tac_plus.log` if not skinned or set as a parameter.
 
-*Needless to say, you will need to reload TACACS after generated the config file.*
+*Needless to say, you will need to reload TACACS after generating the config file.*
 
 ## Hiding the Key from Public Repos
 
