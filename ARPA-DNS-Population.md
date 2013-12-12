@@ -2,7 +2,7 @@ IXP Manager can generate your ARPA DNS entries for your peering IP space as per 
 
 ## Writing / Altering Configuration Templates
 
-**Remember** - use [skinning](Skinning) to make changes to this or add your own. For example, if you set target above to `bind` and had you skin configured as `myixpskin`, then the configuration would be generated from `application/views/_skins/myixpskin/vlan-cli/arpa/bind/index.cfg`.
+**Remember** - use [skinning](Skinning) to make changes to this or add your own. For example, if you set target above to `bind` and had your skin configured as `myixpskin`, then the configuration would be generated from `application/views/_skins/myixpskin/vlan-cli/arpa/bind/index.cfg`.
 
 **Contribute back** - if you write a useful generator, please open a pull request and contribute it back to the project. 
 
