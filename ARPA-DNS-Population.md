@@ -32,7 +32,7 @@ The available additional options are:
 
 The provided Bind example comes with `header.cfg` and `footer.cfg` files which you can copy and skin and use to include any static configuration you may need.
 
-If you DNS server is on the local machine, you can just redirect the output to an appropriate file and reload Bind. Otherwise you can script the generation to also scp the file to an appropriate server.
+If your DNS server is on the local machine, you can just redirect the output to an appropriate file and reload Bind. Otherwise you can script the generation to also scp the file to an appropriate server.
 
 
 If you're using PowerDNS with MySQL (for example), you could write a generator that creates the appropriate `REPLACE` statements for example, and then pipe these into MySQL.
