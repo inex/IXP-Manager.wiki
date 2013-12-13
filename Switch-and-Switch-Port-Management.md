@@ -44,3 +44,14 @@ On the right of each switch entry is a dropdown menu offering a number of views 
 * **View Live Ports States (with SNMP poll)** - also extremely useful in that it performs an immediate SNMP poll and displays port information such as speed, MTU, operational and admin state, name, description and alias.
 
 * **View Port Report** - displays a basic port report with a customer list. Needs more work but useful as a printable report for performing on site maintenance for example.
+
+### Migrating Customers to a New Switch
+
+When moving IXP customers from one switch to another, add the new switch into the IXP Manager configuration as described above.  The customer port assignments can easily be changed to the new switch using the IXP Manager web interface.  It is advisable not to delete the old port assignment and create a new one, because if this happens, then the old customer port graphs will not be preserved.
+
+When the switch port updates have been completed, it's advisable to rebuild the mrtg configuration using the CLI tool and also to update the layer 2 database, otherwise some MRTG and sflow stats may be lost.
+
+```
+ixptool.php -a statistics-cli.gen-mrtg-conf
+update-l2database.pl --vlan XXX
+```
