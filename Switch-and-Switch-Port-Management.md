@@ -55,3 +55,5 @@ When the switch port updates have been completed, it's advisable to rebuild the 
 ixptool.php -a statistics-cli.gen-mrtg-conf
 update-l2database.pl --vlan XXX
 ```
+
+After this is done, the MRTG daemon will need to be restarted.  The sflow collector daemons do not need to be restarted and will automatically reconfigure themselves.
