@@ -2,6 +2,14 @@
 
 IXP Manager can use [sflow](http://www.sflow.org/) data to build peer-to-peer traffic graphs and traffic aggregate analysis of bytes/packets, split by VLAN and protocol (IPv4 / IPv6), for both individual IXP peering ports, and for entire VLANs.
 
+# Prerequisites
+
+To enable sflow graphs, you will need all your IXP edge ports to be connected to an sflow capable switch, and also for all these switches to support sflow accounting in the same direction.  In other words, either all must support ingress accounting or else all must support egress accounting.
+
+Most switches which support sflow will support ingress accounting, because this is what's required in [RFC 3176](http://www.ietf.org/rfc/rfc3176). Some switches, notably Dell Force10, only support egress sflow.  If you use these on your IXP alongside other switches which only support ingress sflow, then the sflow graphs will show twice the traffic in one direction for the p2p graphs and zero traffic in the other direction.  There is no way for IXP Manager to work around this problem.
+
+If not all of the IXP edge ports are sflow capable, then sflow traffic data will be lost for these ports.  This means that some point-to-point traffic graphs will show up with zero traffic, and that the sflow aggregate graphs will be wrong.
+
 # Methodology
 
 Similar to netflow, sflow needs to be configured using an accounting perimeter.  This means that ingress sflow accounting should be enabled on all edge ports, but on none of the core ports.  If it's enabled on any of the core ports, traffic will be double-counted which leads to inaccuracy.
