@@ -10,6 +10,8 @@ Most switches which support sflow will support ingress accounting, because this 
 
 If not all of the IXP edge ports are sflow capable, then sflow traffic data will be lost for these ports.  This means that some point-to-point traffic graphs will show up with zero traffic, and that the sflow aggregate graphs will be wrong.
 
+Note that of Cisco's entire product range, only the Nexus 3000 and Nexus 3100 series switches support sflow.  IXP Manager does not support netflow and has no current plans to support it in the future, as most Cisco L2 Netflow implementations do not export mac address information and consequently are too incomplete to provide workable peer-to-peer statistics.
+
 # Methodology
 
 Similar to netflow, sflow needs to be configured using an accounting perimeter.  This means that ingress sflow accounting should be enabled on all edge ports, but on none of the core ports.  If it's enabled on any of the core ports, traffic will be double-counted which leads to inaccuracy.
