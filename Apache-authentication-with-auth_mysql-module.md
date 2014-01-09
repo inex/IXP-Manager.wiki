@@ -1,6 +1,8 @@
 ### Using IXP Manager user database as authentication backend for Apache
 
-Historically, we have used apache htpasswd type files to authenticate users in private areas of our web site, but with the new IXP Manager portal, we can provide a unified user login and password authentication rather than having to maintain separate usernames and password files or copy these around different areas.
+Note: This is not required for IXP Manger's own web authentication, but this may be of use when integrating other web sites which require a customer login for example a wiki, private pages on another web server, etc. to use the same username and password as in the IXP Manager database.
+
+Historically, we have used apache htpasswd type files to authenticate users in private areas of our web site, but with the IXP Manager portal, we can provide a unified user login and password authentication rather than having to maintain separate usernames and password files or copy these around different areas.
 
 This procedure works on Debian and is probably similar for Ubuntu.
 
