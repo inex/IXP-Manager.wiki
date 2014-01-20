@@ -80,10 +80,10 @@ See issue #122 for a discussion on Ubuntu installation.
 When you look at the source HTML of the Smokeping page that IXP Manager generates, you'll see generated
 Smokeping image URLs like the following:
 
-  https://www.example.com/ixp/smokeping/retrieve-image/ixp/1/scale/3hours/infra/2/vlan/3/vlanint/94/proto/ipv4
+    https://www.example.com/ixp/smokeping/retrieve-image/ixp/1/scale/3hours/infra/2/vlan/3/vlanint/94/proto/ipv4
 
 IXP Manager will call something like 
 
-  file_get_contents( 'https://portal.nwax.net/smokeping/smokeping.cgi?.....' )
+    file_get_contents( 'https://portal.nwax.net/smokeping/smokeping.cgi?.....' )
 
 You should see these requests to Smokeping in your web server log files. Find these and compare them to the URLs that Smokeping itself generates for its own display of the images to ensure you have everything - and especially the *Smokeping URL* in IXP configuration set up correctly.
