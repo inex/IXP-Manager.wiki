@@ -65,6 +65,18 @@ A number of parameters can be specified on the command line via comma separated 
 
 *Needless to say, Smokeping needs to run on a host that has access to your peering VLAN(s) and it will only monitor interfaces with an IPv4/6 address that has the appropriate *Can Ping* flag set in the VLAN interface.*
 
+### Apache Configuration
+
+You need to be able to pass IXP Manager a Smokeping URL such as `http://127.0.0.1/smokeping`. IXP Manager will add the trailing slash as assume the directory index is configured for the CGI script. Thus you need an Apache configuration such as:
+
+    ScriptAlias /smokeping/smokeping.cgi /usr/lib/cgi-bin/smokeping.cgi
+    Alias /smokeping /usr/share/smokeping/www
+    
+    <Directory "/usr/share/smokeping/www">
+        Options FollowSymLinks
+        DirectoryIndex smokeping.cgi
+    </Directory>
+
 ## Viewing Smokeping in IXP Manager
 
 There will be a *Smokeping* button available in the member drilldown graphs (per port graphs) in both the member and admin sections.
@@ -75,7 +87,7 @@ Allow customers to specify ping beacon(s) in their network (such as DNS servers)
 
 ## Troubleshooting
 
-See issue #122 for a discussion on Ubuntu installation. 
+See issue #122 for a discussion on Ubuntu installation and diagnosing issues in general. 
 
 When you look at the source HTML of the Smokeping page that IXP Manager generates, you'll see generated
 Smokeping image URLs like the following:
@@ -84,6 +96,18 @@ Smokeping image URLs like the following:
 
 IXP Manager will call something like 
 
-    file_get_contents( 'https://portal.nwax.net/smokeping/smokeping.cgi?.....' )
+    file_get_contents( 'https://www.example.com/smokeping/?.....' )
 
-You should see these requests to Smokeping in your web server log files. Find these and compare them to the URLs that Smokeping itself generates for its own display of the images to ensure you have everything - and especially the *Smokeping URL* in IXP configuration set up correctly.
+You should see these requests to Smokeping in your Smokeping web server log files. Find these and compare them to the URLs that Smokeping itself generates for its own display of the images to ensure you have everything - and especially the *Smokeping URL* in IXP configuration set up correctly.
+
+Also, try testing these URLs directly on the IXP Manager server via:
+
+    php -r 'echo file_get_contents( "https://..." );' 
+
+Lastly, you can also see the URLs IXP Manager generates if logging is set to debug level in your `var/log/YYYY/MM/YYYYMMDD.log` files. Debug level is `7` and is set in `application.ini`. For example:
+
+    ondemand_resources.logger.enabled = 1
+    ondemand_resources.logger.writers.stream.level = 7
+    ondemand_resources.logger.writers.stream.path  = APPLICATION_PATH "/../var/log"
+    ondemand_resources.logger.writers.stream.owner = www-data
+    ondemand_resources.logger.writers.stream.group = www-data
