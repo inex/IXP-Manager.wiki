@@ -1,8 +1,8 @@
-### Using IXP Manager user database as authentication backend for Apache
+### Using IXP Manager User Database as Authentication Backend for Apache
 
 Note: This is not required for IXP Manger's own web authentication, but this may be of use when integrating other web sites which require a customer login for example a wiki, private pages on another web server, etc. to use the same username and password as in the IXP Manager database.
 
-Historically, we have used apache htpasswd type files to authenticate users in private areas of our web site, but with the IXP Manager portal, we can provide a unified user login and password authentication rather than having to maintain separate usernames and password files or copy these around different areas.
+Historically, we (LONAP) have used apache htpasswd type files to authenticate users in private areas of our web site, but with the IXP Manager portal, we can provide a unified user login and password authentication rather than having to maintain separate usernames and password files or copy these around different areas.
 
 This procedure works on Debian and is probably similar for Ubuntu.
 
@@ -16,8 +16,8 @@ Create a view similar to the following:
       SELECT u.username AS username, MD5( u.password ) AS pass_md5, u.disabled AS disabled, u.privs AS privs, u.custid AS custid
       FROM cust
       INNER JOIN user u ON u.custid = cust.id
-      WHERE u.disabled =0
-      AND cust.status =1;
+      WHERE u.disabled = 0
+      AND cust.status = 1;
 
 Create a user with read only access to this view (and no other tables in the database). You can also restrict access to specific IP addresses:
 
@@ -27,7 +27,7 @@ Create a user with read only access to this view (and no other tables in the dat
 
 The aim is to limit access to only the ENCRYPTED password strings and not allow remote access to the plaintext passwords that may be contained in tables behind this view.
 
-### Configuring a new Apache server
+### Configuring a new Apache Server
 
 To enable on a **new** server.
 Install and enable the apache mod_auth_mysql module:
@@ -87,5 +87,5 @@ For definitive documentation for the particular version of the module you have u
 
 
 It is possible that other forms of encryption could be added, to support different applications.
-mySQL supports other hash functions e.g. crypt, SHA1, AES and its own password encoding method.
+MySQL supports other hash functions e.g. crypt, SHA1, AES and its own password encoding method.
 
