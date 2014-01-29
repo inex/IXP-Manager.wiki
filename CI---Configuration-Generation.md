@@ -22,7 +22,7 @@ Implemented [here](https://github.com/inex/IXP-Manager/blob/master/tests/apiv1/R
 * ensures the resultant configurations match the known good versions.
 
 
-### Regenerated the Known Good Configurations
+### Regenerating the Known Good Configurations
 
 YMMV, but we have an automated script for this - [regenerate.sh](https://github.com/inex/IXP-Manager/blob/master/data/travis-ci/known-good/regenerate.sh) - which you can change to suit your own system.
 
