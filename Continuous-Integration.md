@@ -73,3 +73,8 @@ Time: 917 ms, Memory: 3.00Mb
 
 OK (2 tests, 25 assertions)
 ```
+
+## Some Implemented Tests
+
+* [Configuration Generation](CI - Configuration Generation)
+
