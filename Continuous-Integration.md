@@ -6,6 +6,8 @@ We won't be aggressively writing tests for the existing codebase but will add te
 
 ## Setting Up phpunit Tests
 
+**DISCLAIMER:** This is not a tutorial on unit testing, phpunit or anything else. If you have no experience with these tools, please read up on them elsewhere first.
+
 Documentation by real example can be found via the [.travis.yml](https://github.com/inex/IXP-Manager/blob/master/.travis.yml) file and [the Travis data directory](https://github.com/inex/IXP-Manager/tree/master/data/travis-ci) which contains scripts, database dumps and configurations.
 
 Testing assumes *a known good sample database* which contains a small mix of customers with different configuration options. You first need to create a database, add a database user, import this testing database and then configure an `application.ini` section for testing.
@@ -44,4 +46,30 @@ Lastly, edit the [`phpunit.xml`](https://github.com/inex/IXP-Manager/blob/master
 * `IXP_PHPUNIT_API_KEY` is set to an administrator key as per the included testing database. No need to change this.
 * `IXP_PHPUNIT_HOMEDIR` - **change this** to the full path to your IXP Manager source code directory.
 
+## Running Tests
 
+Here we assume we are location in the base directory of where you cloned IXP Manager. First, update the application environment by editing `public/.htaccess` and setting:
+
+    SetEnv APPLICATION_ENV ci
+
+Start the built in PHP web server if you wish to use it:
+
+    php -S 127.0.0.1:8080 -t public/
+
+And then kick off the tests:
+
+    phpunit
+
+Sample output:
+
+```
+PHPUnit 3.7.28 by Sebastian Bergmann.
+
+Configuration read from /Users/barryo/dev/IXP-Manager/phpunit.xml
+
+..
+
+Time: 917 ms, Memory: 3.00Mb
+
+OK (2 tests, 25 assertions)
+```
