@@ -88,10 +88,11 @@ You can generate a route server configuration via the API by using a URL such as
         /key/${KEY}/target/bird/vlanid/${vlanid}/proto/${proto} 
         /config/rs-vlanid${vlanid}-ipv${proto}
 
-An example of the scripts we at INEX use to rebuild our Bird route servers regularly can be found at:
+An example of the scripts and crontab that we at INEX use to rebuild our Bird route servers regularly can be found at:
 
 * https://github.com/inex/IXP-Manager/blob/master/tools/runtime/route-servers/api-reconfigure-example.sh
 * https://github.com/inex/IXP-Manager/blob/master/tools/runtime/route-servers/api-reconfigure-all.sh
+* https://github.com/inex/IXP-Manager/blob/master/tools/runtime/route-servers/crontab
 
 ## Syncing the Configuration with the Router
 
