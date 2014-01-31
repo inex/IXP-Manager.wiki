@@ -89,6 +89,7 @@ Then copy and edit the configuration file to set the database connection setting
 These are just some of the backend automatic provisioning / configuration tasks that the IXP Manager database provides:
 
 * [MRTG Integration](MRTG - Traffic Graphs)
+* [sflow Support including Peer to Peer Graphs](Installing Sflow Support)
 * [L2 / MAC Address Database](MAC Address Database) 
 * [Update Switches and Ports via SNMP](Updating-Switches-and-Ports-via-SNMP)
 * [Customise Content](Customise-Content)
