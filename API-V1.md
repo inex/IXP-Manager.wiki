@@ -8,6 +8,10 @@ From version 3.6 (2013-10-18), we introduced a basic semi-RESTful API which I'll
 
 ### API Calls for Customer / Member Users
 
+### Public / Test API Calls
+
+* Hello World: `index/hello`
+
 *None yet.*
 
 ## Getting Your API Key(s)
