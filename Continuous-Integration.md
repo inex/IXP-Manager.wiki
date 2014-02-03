@@ -15,7 +15,7 @@ Testing assumes *a known good sample database* which contains a small mix of cus
 In MySQL:
 
 ```mysql
-CREATE DATABASE ixp_ci;
+CREATE DATABASE ixp_ci CHARACTER SET = 'utf8mb4' COLLATE = 'utf8mb4_unicode_ci';;
 GRANT ALL ON `ixp_ci`.* TO `ixp_ci`@`localhost` IDENTIFIED BY 'somepassword';
 FLUSH PRIVILEGES;
 ```
