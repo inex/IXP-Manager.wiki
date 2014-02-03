@@ -8,11 +8,14 @@ IXP Manager requires a MySQL(*) database. In this step we will just create the d
 Use whatever means you like to create a database and user for IXP Manager. For example:
 
     $ mysql -u root -p
-    mysql> CREATE DATABASE `ixp`;
+    mysql> CREATE DATABASE `ixp` CHARACTER SET = 'utf8mb4' COLLATE = 'utf8mb4_unicode_ci';
     mysql> GRANT ALL ON `ixp`.* TO `ixp`@`127.0.0.1` IDENTIFIED BY 'password';
     mysql> GRANT ALL ON `ixp`.* TO `ixp`@`localhost` IDENTIFIED BY 'password';
     mysql> FLUSH PRIVILEGES;
 
+If you get an error above in relation to `utfmb4`, it's probably because you're running MySQL < 5.5.3 (and you should upgrade!). As an alternative you can:
+
+    mysql> CREATE DATABASE `ixp` CHARACTER SET = 'utf8' COLLATE = 'utf8_unicode_ci';
 
 ## Schema Diagrams
 
