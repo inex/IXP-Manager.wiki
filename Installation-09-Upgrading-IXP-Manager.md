@@ -6,7 +6,7 @@ The [CHANGELOG](https://github.com/inex/IXP-Manager/blob/master/CHANGELOG.md) co
 
 2\. Enable [maintenance mode](Maintenance-Mode).
 
-3\. Using Git, checkout the next version up from yours. All versions are tagged `vx.y.z`. How you do this will depend on whether you have forked our repository (3a) or cloned ours directly (3b):
+3\. Using Git, checkout the next version up from yours. All versions are tagged `vx.y.z`. How you do this will depend on whether you have forked our repository (3a) or cloned ours directly (3b). Carry out either 3a or 3b and **then continue from step 4**.
 
 3a. Checking out the next version from a forked repository:
 
