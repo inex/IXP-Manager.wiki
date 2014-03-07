@@ -1,4 +1,4 @@
-Password hashing is a configuration option. In `application.ini` with two options currently available:
+Password hashing is a configuration option. In `application.ini` there are two options currently available:
 
     resources.auth.oss.pwhash  = "bcrypt"
     resources.auth.oss.hash_cost  = 9
@@ -9,22 +9,19 @@ or
 
 When plaintext is selected, there is a message displayed to the user on the password reset page and on the profile page to alert them to this.
 
-## Why would we want plaintext passwords?
+Note that using `plaintext` passwords is inherently insecure and INEX strongly advises IXP Manager operators not to use this.
 
-There are situations where hashing the password is problematic (or impossible). 
+## Why is the option to use plaintext available?
 
-These are where many other systems are configured from the IXP Manager database / have configurations auto-generated from the database such as:
+IXP Manager can interface with several third party packages with authentication requirements, including:
 
-* mailing list subscriptions (password to access archives and settings);
-* TACACS+ access to route collectors / console servers;
-* RADIUS authentication for PDUs for co-located kit;
-* staff services such as email, HTTP auth;
-* helpdesk software;
+* mailing list subscriptions (password to access archives and settings)
+* TACACS+ / RADIUS authentication for route collectors / console servers
+* staff services such as email, HTTP auth
+* helpdesk software
 * etc.
 
-It is difficult (even impossible) to find a hash function suitable to all that is significantly better than plaintext / unsalted MD5. 
-
-
+There is no single hashing mechanism which is supported by all these systems. If password hashing is enabled, then IXP Manager cannot fully integrate with these packages.
 
 ## History
 
