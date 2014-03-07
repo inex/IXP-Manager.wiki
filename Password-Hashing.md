@@ -9,7 +9,7 @@ or
 
 When plaintext is selected, there is a message displayed to the user on the password reset page and on the profile page to alert them to this.
 
-## Why Would We Want Plaintext Passwords?
+## Why would we want plaintext passwords?
 
 There are situations where hashing the password is problematic (or impossible). 
 
