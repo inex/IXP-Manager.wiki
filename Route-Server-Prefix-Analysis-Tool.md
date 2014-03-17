@@ -6,7 +6,9 @@ When a member is added to IXP Manager, you set a source of IRRDB information for
 
 The [IRRDB prefix update process] maintains a list of your members' `route[6]:` objects in your local database. 
 
-This information is then used along with information from your Bird route server instance to create three tables for your members:
+This information is then used along with information from your Bird route server instance to create three tables for your members which are described below as well as a screen shot from the AS112 member point of view:
+
+![Screenshot of Asterisk wallboard functionality](https://github.com/inex/IXP-Manager/wiki/images/route-server-prefix-analysis-tool.png)
 
 * **Advertised but Not Accepted:** These are routes that are advertised to the route servers but that the route servers are NOT accepting because there is no exact `route[6]` object. *(Note that at INEX, we filter these objects on prefix size so if members are deaggregating their annoucements, then they must also create route objects for these deaggregated prefixes.)*
 
