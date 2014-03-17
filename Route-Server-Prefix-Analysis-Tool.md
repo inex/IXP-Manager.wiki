@@ -35,7 +35,7 @@ This information is then used along with information from your Bird route server
 * In your `application.ini` file, ensure the following is not set or is set to false:
 
 ```ini
-frontend.disabled.rs-prefixes = true
+frontend.disabled.rs-prefixes = false
 ```
 
 Once you make the last change above, the prefix analysis tool will be available to administrators and members on IXP Manager.
