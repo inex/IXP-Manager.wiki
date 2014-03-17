@@ -16,4 +16,26 @@ This information is then used along with information from your Bird route server
 
 * **Advertised and Accepted:** These are routes that are advertised to the route servers and that the route servers are accepting as valid. As such, these routes are distributed to the other route server users. 
 
+## Implementation
 
+### Limits / Caveats
+
+* Currently a Perl script which accesses the database directly. There's nothing wrong with this but over time, we'd like to change this to PHP which posts to an IXP Manager API;
+* At INEX we run two peering LANs with two route servers each - this script can only be used on one LAN and one route server. Thus, pick you most popular LAN and route server.
+* Will only work with a Bird route server.
+* Expects to be used within the IXP Manager route server configuration ecosystem.
+* A manual setting is required in the script - this is not good and will be removed when it is migrated to PHP.
+
+### Setting Up
+
+* Download [this script](https://github.com/inex/IXP-Manager/blob/master/tools/runtime/route-servers/compare-route-server-prefixes.pl) to your route server;
+* Ensure you [install and configure the IXP Manager Perl library](https://github.com/inex/IXP-Manager/wiki/Installation-08-Setting-Up-Your-IXP#perl-libraries) on this route server also;
+* Edit the `compare-route-server-prefixes.pl` script and set the Bird configuration file and socket (you can find the position in the file by searching for `XXX-SET-ME`);
+* Execute the `compare-route-server-prefixes.pl` script a few times a day as you think appropriate;
+* In your `application.ini` file, ensure the following is not set or is set to false:
+
+```ini
+frontend.disabled.rs-prefixes = true
+```
+
+Once you make the last change above, the prefix analysis tool will be available to administrators and members on IXP Manager.
