@@ -1,7 +1,5 @@
 The *Route Server Prefix Analysis tool* allows your members to examine what routes they are advertising to the route servers, which are being accepted and which are being rejected. 
 
-**NB:** currently only works with a Bird route server instance.
-
 When a member is added to IXP Manager, you set a source of IRRDB information for this member. This is typically RIPE, ARIN, a susbet of RADB databases or a mixture of these.
 
 The [IRRDB prefix update process] maintains a list of your members' `route[6]:` objects in your local database. 
