@@ -37,3 +37,5 @@ frontend.disabled.rs-prefixes = false
 ```
 
 Once you make the last change above, the prefix analysis tool will be available to administrators and members on IXP Manager.
+
+* You may also wish to review and [skin](Skinning) the [templates](https://github.com/inex/IXP-Manager/tree/master/application/views/rs-prefixes).
