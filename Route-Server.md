@@ -44,7 +44,10 @@ The follow variables are available for each member's IPv4 / IPv6 VLAN interface 
      * `fvliid` - formatted VLAN interface ID using `sprintf( "%04d" )`;
      * `address` - IPv4/6 address
      * `bgpmd5secret` - their configured BGP MD5 secret (or false if not defined)
-     * `maxprefixes` - the configured maximum prefix setting.
+     * `maxprefixes` - the configured maximum prefix setting;
+     * `location_name` - full location name;
+     * `location_shortname` - location shortname;
+     * `location_tag` - location tag.
 
 As mentioned above, there are complete examples for Bird and Quagga provided in `application/views/router-cli/server/{quagga,bird}` which should give you all the details you need.
 
