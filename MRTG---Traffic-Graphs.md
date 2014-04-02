@@ -119,7 +119,7 @@ These are defined and built automatically from the switches you have defined. Th
 
 The above will generate graphs for all your customer ports and aggregate graphs for all items mentioned at the start of this page except inter-switch graphs. There is currently really no way to be able to create a sane definition of these in the IXP Manager database, so we chicken out and let each IXP do it manually.  Simplicity r00lz.
 
-[Skin](Skinning) the `trunks.cfg` file as we have done as a [working / production example here](https://github.com/inex/IXP-Manager/blob/nf-mrtg-generator/application/views/_skins/inex/statistics-cli/mrtg/trunks.cfg). 
+[Skin](Skinning) the `trunks.cfg` file as we have done as a [working / production example here](https://github.com/inex/IXP-Manager/blob/master/application/views/_skins/inex/statistics-cli/mrtg/trunks.cfg). 
 
 Once you have defined your own trunks as described above, then add a configuration line such as the following for each to `application/configs/application.ini`:
 
