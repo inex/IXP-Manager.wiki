@@ -13,7 +13,7 @@ The following variables are available for each member's IPv4 / IPv6 VLAN interfa
     [address]  => 192.0.2.0 / 2001:db8:67::56f
     [arpa]     => 0.2.0.192.in-addr.arpa / f.6....0.2.ip6.arpa
 
-As mentioned above, there is a complete example provided in `application/views/clan-cli/arpa/bind` which should give you all the details you need.
+As mentioned above, there is a complete example provided in `application/views/vlan-cli/arpa/bind` which should give you all the details you need.
 
 ## Generating the Configuration
 
