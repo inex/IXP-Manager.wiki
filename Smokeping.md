@@ -87,7 +87,7 @@ Allow customers to specify ping beacon(s) in their network (such as DNS servers)
 
 ## Troubleshooting
 
-See issue #122 for a discussion on Ubuntu installation and diagnosing issues in general. 
+See issue [#122](https://github.com/inex/IXP-Manager/issues/122) for a discussion on Ubuntu installation and diagnosing issues in general. 
 
 When you look at the source HTML of the Smokeping page that IXP Manager generates, you'll see generated
 Smokeping image URLs like the following:
