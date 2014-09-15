@@ -77,6 +77,13 @@ Then copy and edit the configuration file to set the database connection setting
     cp $APPLICATION_PATH/tools/perl-lib/IXPManager/ixpmanager.conf /usr/local/etc/
     joe /usr/local/etc/ixpmanager.conf                 # and set database settings
 
+If you need to install the IXP Manager Perl library on another server which doesn't have IXP manager installed (e.g. route server, route collector, etc), you can easily create a library distribution tar file:
+
+    cd $APPLICATION_PATH/tools/perl-lib/IXPManager
+    make dist
+
+This file can then be copied separately to the rest of IXP Manager.
+
 ## Adding Customers, Contacts, Users and Ports
 
 * [Customers / Members](Customers)
