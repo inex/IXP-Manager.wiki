@@ -1,7 +1,7 @@
 The frontend for IXP Manager is a PHP application which requires:
 
 * a Linux / BSD host.  Windows may be possible but is unsupported as we have not developed or run IXP Manager on this platform.
-* MySQL version 5.3 or later, or MariaDB version 10 or later.
+* MySQL version 5.5.4 or later, or MariaDB version 10 or later.
 * Apache.  Nginx may be possible, but it is untested and unsupported.
 * PHP 5.4. Note that IXP Manager will not run on older versions of PHP.
 * Memcached - optional but highly recommended.
