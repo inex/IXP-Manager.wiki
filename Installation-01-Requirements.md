@@ -17,7 +17,8 @@ To complete the installation using the included config/scripts, you will also ne
 * **php-mbstring** - may be built into the PHP core
 * **php-gettext** - may be built into the PHP core
 * **php-iconv** - may be built into the PHP core
-* PHP database libraries for your chosen database
+* **php-PEAR** - the PHP PEAR library
+* **php-mysql** - or the PHP database libraries for your chosen database
 
 In addition to this, there are a number of third party libraries required. Do not install them in advance - you'll be instructed to do this during the installation process and there are some scripts to make it easier.
 
