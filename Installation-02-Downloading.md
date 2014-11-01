@@ -52,6 +52,7 @@ I've found a quirk here which requires a symbolic link to be added. Find the Doc
 
 * for Ubuntu: `/usr/share/php/Doctrine`
 * for FreeBSD: `/usr/local/share/pear/Doctrine`
+* for Mac OS/X: `/usr/lib/php/pear/Doctrine`
 
 and then (using Ubuntu as an example):
 
