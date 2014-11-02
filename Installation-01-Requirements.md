@@ -22,7 +22,7 @@ To complete the installation using the included config/scripts, you will also ne
 
 On FreeBSD, this can be bulk-installed using the following command:
 
-    pkg install git subversion memcached php5 mod_php5 php5-snmp php5-mbstring php5-iconv pear php5-pdo_mysql pecl-APC pear mysql55-server mysql55-client apache22
+    pkg install git subversion memcached php5 mod_php5 php5-gettext php5-snmp php5-mbstring php5-iconv pear php5-pdo_mysql pecl-APC pear mysql55-server mysql55-client apache22
 
 In addition to this, there are a number of third party libraries required. Do not install them in advance - you'll be instructed to do this during the installation process and there are some scripts to make it easier.
 
