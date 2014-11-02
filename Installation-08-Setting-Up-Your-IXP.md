@@ -60,13 +60,9 @@ See [this page](Network Information) for details on the new more flexible versio
 
 ## Perl Libraries
 
-While we have migrated most standalone Perl scripts to core IXP Manager, there are still a few left. These require some additional installation steps to work.
+While most standalone IXP Manager Perl scripts have been migrated to PHP, there are still a few left.  Many of these depend on the IXP Manager perl library.
 
-In all cases below, `$APPLICATION_PATH` is the base directory of your IXP Manager installation. On Ubuntu for example, install:
-
-    apt-get install libconfig-general-perl libnetaddr-ip-perl librrds-perl libdbi-perl libdbd-mysql-perl
-
-And install the Perl library for IXP Manager:
+To install this library, it is first necesssary to install the perl libraries listed in the [Installation Instructions](https://github.com/inex/IXP-Manager/wiki/Installation).  Once this has been completed, the IXP Manager perl library can be installed using the following commands:
 
     cd $APPLICATION_PATH/tools/perl-lib/IXPManager
     perl Makefile.PL
