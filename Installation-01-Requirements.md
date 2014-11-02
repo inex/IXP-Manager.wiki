@@ -17,13 +17,14 @@ To complete the installation using the included config/scripts, you will also ne
 * **php-mbstring** - may be built into the PHP core
 * **php-gettext** - may be built into the PHP core
 * **php-iconv** - may be built into the PHP core
+* **php-ctype** - may be built into the PHP core
 * **php-simplexml** - may be built into the PHP core
 * **php-PEAR** - the PHP PEAR library
 * **php-pdo_mysql** - or the PHP database libraries for your chosen database
 
 On FreeBSD, this can be bulk-installed using the following command:
 
-    pkg install git subversion memcached php5 mod_php5 php5-gettext php5-simplexml php5-snmp php5-mbstring php5-iconv pear php5-pdo_mysql pecl-APC pear mysql55-server mysql55-client apache22
+    pkg install git subversion memcached php5 mod_php5 php5-ctype php5-gettext php5-simplexml php5-snmp php5-mbstring php5-iconv pear php5-pdo_mysql pecl-APC pear mysql55-server mysql55-client apache22
 
 In addition to this, there are a number of third party libraries required. Do not install them in advance - you'll be instructed to do this during the installation process and there are some scripts to make it easier.
 
