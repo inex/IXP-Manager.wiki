@@ -27,6 +27,16 @@ On FreeBSD, this can be bulk-installed using the following command:
 
     pkg install git subversion memcached php5 mod_php5 php5-ctype php5-gettext php5-simplexml php5-json php5-snmp php5-mbstring php5-iconv pear php5-pdo_mysql pecl-APC pear mysql55-server mysql55-client apache22
 
+Some modules use Perl, which requires certain Perl libraries to be installed.  This can be done as follows:
+
+On Ubuntu:
+
+    apt-get install libconfig-general-perl libnetaddr-ip-perl librrds-perl libdbi-perl libdbd-mysql-perl
+
+For FreeBSD:
+
+    pkg install p5-Config-General p5-NetAddr-IP p5-DBI p5-DBD-mysql p5-Template-Toolkit
+
 In addition to this, there are a number of third party libraries required. Do not install them in advance - you'll be instructed to do this during the installation process and there are some scripts to make it easier.
 
 The libraries required for the MVC architecture are:
