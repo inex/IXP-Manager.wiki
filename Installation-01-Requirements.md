@@ -27,7 +27,9 @@ On FreeBSD, this can be bulk-installed using the following command:
 
     pkg install git subversion memcached php5 mod_php5 php5-ctype php5-gettext php5-simplexml php5-json php5-snmp php5-mbstring php5-iconv pear php5-pdo_mysql pecl-APC pear mysql55-server mysql55-client apache22
 
-Some modules use Perl, which requires certain Perl libraries to be installed.  This can be done as follows:
+### Perl Dependencies
+
+Some parts of IXP Manager use perl. Perl version 5.10.1 or greater is required and it is necessary to install some CPAN modules.  This can be done as follows:
 
 On Ubuntu:
 
