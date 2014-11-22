@@ -40,9 +40,9 @@ In addition to the correct SQL configuration for the `<sql>` section, `sflow-det
 
 The system can be tested using `sflow-detect-ixp-bgp-sessions --debug`.  If it starts up correctly, the script should occasionally print out peering sessions like this:
 
-> DEBUG: [2001:db8::ff]:64979 - [2001:db8::7]:179 tcpflags 000010000: ack. database updated.
-> DEBUG: [192.0.2.126]:30502 - [192.0.2.44]:179 tcpflags 000010000: ack. database updated.
-> DEBUG: [2001:db8::5:0:1]:179 - [2001:db8::4:0:2]:32952 tcpflags 000011000: ack psh. database updated.
+    DEBUG: [2001:db8::ff]:64979 - [2001:db8::7]:179 tcpflags 000010000: ack. database updated.
+    DEBUG: [192.0.2.126]:30502 - [192.0.2.44]:179 tcpflags 000010000: ack. database updated.
+    DEBUG: [2001:db8::5:0:1]:179 - [2001:db8::4:0:2]:32952 tcpflags 000011000: ack psh. database updated.
 
 ### Running the daemon in production
 
