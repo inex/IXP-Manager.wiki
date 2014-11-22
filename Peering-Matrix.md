@@ -50,7 +50,11 @@ The script `control-sflow-detect-ixp-bgp-sessions` should be copied to the opera
 
 ## Troubleshooting
 
-* The script doesn't print anything when in debug mode: this probably means that it's not getting an sflow feed.  Check to ensure that sflowtool is feeding the script correctly by using the `sflow-detect-ixp-bgp-sessions --insanedebug`.  This should print out what the script is reading from sflowtool.  Under normal circumstances, this will be very noisy.
+* The script doesn't print anything when in debug mode
 
-* The script prints `ignored - no address match in database` when in debug mode:  if the IP addresses match those on the IXP's peering LAN, then the IP address database is not populated correctly.  This can be fixed by entering the IXP's addresses in the `IP Addressing` menu of the web UI.
+This probably means that it's not getting an sflow feed.  Check to ensure that sflowtool is feeding the script correctly by using the `sflow-detect-ixp-bgp-sessions --insanedebug`.  This should print out what the script is reading from sflowtool.  Under normal circumstances, this will be very noisy.
+
+* The script prints `ignored - no address match in database` when in debug mode
+
+If the IP addresses match those on the IXP's peering LAN, then the IP address database is not populated correctly.  This can be fixed by entering the IXP's addresses in the `IP Addressing` menu of the web UI.
 
