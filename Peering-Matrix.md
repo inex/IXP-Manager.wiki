@@ -25,7 +25,7 @@ In addition to the correct SQL configuration for the `<sql>` section, `sflow-det
 
 #### Sample ixpmanager.conf
 
-     <ixp>
+    <ixp>
       # location of sflow executable
       sflowtool = /usr/local/bin/sflowtool
       
@@ -34,7 +34,7 @@ In addition to the correct SQL configuration for the `<sql>` section, `sflow-det
       
       # sflow listener for BGP peering matrix, listening on udp port 5501
       sflowtool_bgp_opts = -4 -p 5501 -l
-     </ixp>
+    </ixp>
 
 ### Testing the daemon
 
