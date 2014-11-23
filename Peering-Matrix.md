@@ -14,7 +14,7 @@ Sflow is a packet sampling mechanism, which means that it will take some while b
 
 ### Sflow data fan-out
 
-`sflow-detect-ixp-bgp-sessions` needs its own dedicated sflow data need, so it is necessary to set up sflow data fan-out using the `sflowtool` as described in [link-goes-here].  INEX uses udp port 5501 for its bgp detection sflow feed.
+`sflow-detect-ixp-bgp-sessions` needs its own dedicated sflow data need, so it is necessary to set up sflow data fan-out using the `sflowtool` as described in the [sflow fan-out](Sflowtool-fan-out) instructions.  INEX normally uses udp port 5501 for its bgp detection sflow feed.
 
 ### Configuring ixpmanager.conf
 
