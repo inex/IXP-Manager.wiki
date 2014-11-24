@@ -126,4 +126,4 @@ An example ixpmanager.conf might look like this:
 
 # Sflowtool fanout
 
-If IXP Manager is configured with more than one component which requires an sflow feed, then it will be necessary to configure `sflowtool` to use [sflow fan-out](Sflowtool-fan-out).
+If IXP Manager is configured with more than one component which requires an sflow feed (e.g. [Peering Matrix](Peering-Matrix) support), then it will be necessary to configure `sflowtool` to use [sflow fan-out](Sflowtool-fan-out).
