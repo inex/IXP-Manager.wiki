@@ -1,6 +1,6 @@
 **INTRODUCED:** 20130410 - V3.0.9 (sponsored by [LONAP](http://www.lonap.net/))
 
-Contacts can no be assigned to multiple arbitrary groups.
+Contacts can now be assigned to multiple arbitrary groups.
 
 ## Creating / Editing / Deleting Groups
 
