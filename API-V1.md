@@ -8,11 +8,11 @@ From version 3.6 (2013-10-18), we introduced a basic semi-RESTful API which I'll
 
 ### API Calls for Customer / Member Users
 
+* [Euro-IX Member Data Export](https://github.com/inex/IXP-Manager/wiki/Euro-IX-Member-Data-Export)
+
 ### Public / Test API Calls
 
 * Hello World: `index/hello`
-
-*None yet.*
 
 ## Getting Your API Key(s)
 
