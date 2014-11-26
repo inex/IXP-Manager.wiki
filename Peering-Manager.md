@@ -5,7 +5,7 @@ The Peering Manager is a fantastic tool that allows your members to view and tra
 * *Peers:* Fellow IXP members that the member is peered with via the route servers, bilaterally or both;
 * *Rejected / Ignored:* The member can move members from any of the other tabs to this tab if they wish to ignore them, or if they have been refused peering with them. This allows them to keep their potential lists clean.
 
-While not yet documented, the backend table for this is made up of detected and established TCP sessions between member peering IP addresses on port 179 and the list of route server members.
+The backend table for this is made up of detected and established TCP sessions between member peering IP addresses on port 179 and the list of route server members - see [[Peering Matrix]] for instructions on how to set up this detection.
 
 The features of the peering manager include:
 
