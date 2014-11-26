@@ -7,6 +7,8 @@ The Peering Manager is a fantastic tool that allows your members to view and tra
 
 The backend table for this is made up of detected and established TCP sessions between member peering IP addresses on port 179 and the list of route server members - see [[Peering Matrix]] for instructions on how to set up this detection.
 
+**NB: You must check the *Peering Manager* option when editing VLANs for that VLAN to be included in the peering manager.**
+
 The features of the peering manager include:
 
 * the ability to request peerings with a auto-generated peering request which is built up of all your own details as well as the other member's details (ASN, IP address, NOC details, etc);
