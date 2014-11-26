@@ -2,6 +2,8 @@
 
 The peering matrix system builds up a list of who is interconnected to whom on the IXP.  There are two primary data sources: the route server database and sflow.  It is assumed that all IXP participants who connect to the route server have an open peering policy.
 
+**NB: You must check the Peering Matrix option when editing VLANs for that VLAN to be included in the peering matrix on the frontend.**
+
 ## Route Server database
 
 Route server peerings are automatically read from the peering matrix back-end database as necessary.  No operator input is required for this.
