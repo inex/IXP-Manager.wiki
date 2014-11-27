@@ -29,8 +29,6 @@ identity.orgname  = "INEX"
 identity.mailer.email  = "do-not-reply@example.com"
 ```
 
-```
-
 The default peering request email template [can be found here](https://github.com/inex/IXP-Manager/blob/master/application/views/peering-manager/peering-request-message.phtml). You can [[skin|Skinning]] this if you wish but it is generic enough to use as is. If you plan to use it, please ensure you also set these additional options:
 
 ```ini
