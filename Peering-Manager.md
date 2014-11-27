@@ -17,6 +17,29 @@ The features of the peering manager include:
 * the ability to add custom notes against each peer with a clear indicator that those notes exist;
 * the ability to manually move a peer to the *Peers* or *Rejected / Ignored* tabs.
 
+## Required Configuration Settings
+
+This feature requires two settings in `application.ini` which you may have already set:
+
+```ini
+;; e.g. we use "INEX" here
+identity.orgname  = "INEX"
+
+;; e.g. we use "do-not-reply@example.com" here
+identity.mailer.email  = "do-not-reply@example.com"
+```
+
+```
+
+The default peering request email template [can be found here](https://github.com/inex/IXP-Manager/blob/master/application/views/peering-manager/peering-request-message.phtml). You can [[skin|Skinning]] this if you wish but it is generic enough to use as is. If you plan to use it, please ensure you also set these additional options:
+
+```ini
+;; e.g. we use "Dublin"
+identity.location.city  = "Dublin"
+
+;; e.g. we use "IE"
+identity.location.country  = "IE"
+```
 
 ## Peering Manager Test Mode
 
