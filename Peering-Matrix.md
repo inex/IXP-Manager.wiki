@@ -48,7 +48,7 @@ The system can be tested using `sflow-detect-ixp-bgp-sessions --debug`.  If it s
 
 ### Running the daemon in production
 
-The script `control-sflow-detect-ixp-bgp-sessions` should be copied to the operating system startup directory so that `sflow-detect-ixp-bgp-sessions` is started as a normal daemon.
+The script `control-sflow-detect-ixp-bgp-sessions` should be copied (and edited if necessary) to the operating system startup directory so that `sflow-detect-ixp-bgp-sessions` is started as a normal daemon.
 
 ## Troubleshooting
 
