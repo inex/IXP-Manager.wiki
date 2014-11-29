@@ -70,7 +70,7 @@ To install this library, it is first necesssary to install the perl libraries li
 
 Then copy and edit the configuration file to set the database connection settings:
 
-    cp $APPLICATION_PATH/tools/perl-lib/IXPManager/ixpmanager.conf /usr/local/etc/
+    cp $APPLICATION_PATH/tools/perl-lib/IXPManager/ixpmanager.conf.dist /usr/local/etc/ixpmanager.conf
     joe /usr/local/etc/ixpmanager.conf                 # and set database settings
 
 If you need to install the IXP Manager Perl library on another server which doesn't have IXP manager installed (e.g. route server, route collector, etc), you can easily create a library distribution tar file:
