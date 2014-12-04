@@ -16,4 +16,6 @@ This example could be used for handling P2P traffic graphs and BGP session detec
     # sflowtool -4 -p 5500 -l
     # sflowtool -4 -p 5501 -l
 
+The `sflowtool` fanout daemon should be started by the normal operating system daemon startup mechanism, e.g. script in a `rc.d` or `init.d` directory, or by a manual entry in `/etc/rc.local`.
+
 If running `sflowtool` version 3.23 or greater, it is important to use the `-4` command-line parameter in sflowtool because otherwise it will listen on both ipv4 and ipv6 sockets. If you have an `sflowtool` process attempting to listen on a wildcard socket, it will stop other `sflowtool` processes from starting.
