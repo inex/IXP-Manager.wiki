@@ -40,4 +40,4 @@ Note that our current implementation only queries RADB as BGPQ3 does not support
 
 Verbosity is available via the `-v` flag.
 
-The command will rigorously validate the return code and output of BGPQ3 and it will through an alert rather than removing prefixes when/if BGPQ3 returns an empty prefix list where prefixes already exist in the database.
+The command will rigorously validate the return code and output of BGPQ3 and it will throw an alert rather than removing prefixes when/if BGPQ3 returns an empty prefix list where prefixes already exist in the database.
