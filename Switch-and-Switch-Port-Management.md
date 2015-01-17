@@ -23,7 +23,7 @@ This can be useful for monitoring your infrastructure.
 
 ## Port Types
 
-Switch ports are assigned types [as defined here](https://github.com/inex/IXP-Manager/blob/master/application/Entities/SwitchPort.php#L13). This is important as, for example, only ports of the type peering or undefined are offered as an option when assigning a port to a physical interface. You can edit port types in the **View / Edit Ports (with SNMP poll)** page (see below). **NB: correct port types are also essential for [MRTG traffic graphs](MRTG - Traffic-Graphs).
+Switch ports are assigned types [as defined here](https://github.com/inex/IXP-Manager/blob/master/application/Entities/SwitchPort.php#L13). This is important as, for example, only ports of the type peering or undefined are offered as an option when assigning a port to a physical interface. You can edit port types in the **View / Edit Ports (with SNMP poll)** page (see below). **NB: correct port types are also essential for [MRTG traffic graphs](MRTG - Traffic-Graphs).**
 
 In the future, we'd like to generate Nagios and other configurations based on core (inter-switch) ports.
 
