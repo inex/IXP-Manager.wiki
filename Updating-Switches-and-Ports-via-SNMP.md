@@ -22,6 +22,7 @@ The information gathered by this is visible on the _Switch_ page (select _Switch
 This same script will also poll all switch ports and:
 
 * update details such as ifAlias, operational and admin states, speed, etc;
+* if supported, update IANA MAU details (see [#130](https://github.com/inex/IXP-Manager/issues/130));
 * alert on new ports found;
 * alert of ports that have disappeared.
 
