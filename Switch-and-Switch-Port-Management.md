@@ -45,6 +45,8 @@ On the right of each switch entry is a dropdown menu offering a number of views 
 
 * **View Port Report** - displays a basic port report with a customer list. Needs more work but useful as a printable report for performing on site maintenance for example.
 
+* **View Port MAU Detail (database only)** - for switches that support the IANA MAU MIB, this view will show port media information. This is also used for the **Unused Optics** feature and port media is shown alongside customer facing port information when possible.
+
 ### Migrating Customers to a New Switch
 
 When moving IXP customers from one switch to another, add the new switch into the IXP Manager configuration as described above.  The customer port assignments can easily be changed to the new switch using the IXP Manager web interface.  It is advisable not to delete the old port assignment and create a new one, because if this happens, then the old customer port graphs will not be preserved.
