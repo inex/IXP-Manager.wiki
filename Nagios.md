@@ -82,3 +82,19 @@ We have separately released chassis check scripts for Brocade ([php](https://git
 
 We additionally check for SSH access, v6 when configured.
 
+## Monitoring Members
+
+We monitor all member router interfaces (unless asked not to) via ICMP[v6] pings with Nagios. This is all controlled [by this template](https://github.com/inex/IXP-Manager/blob/master/application/views/nagios-cli/conf/members.cfg). We also monitor the mandatory route collector BGP sessions (you obviously need a route collector that supports this via SNMP). 
+
+To enable / disable these checks, edit the VLAN interface configuration and set *IPvX Can Ping / IPvX Monitor RC BGP* appropriately.
+
+Members are added to a number of hostgroups just like switches above. Namely:
+
+* a per-switch hostgroup;
+* a per cabinet hostgroup;
+* a per location / data centre hostgroup;
+* a per protocol hostgroup;
+* a all members hostgroup; and
+* a member hostgroup (for members with multiple connections).
+
+These hostgroups are very useful to single out issues and for post-maintenance checks.
