@@ -48,6 +48,37 @@ The command `$IXPTOOL -a nagios-cli.gen-switch-config` above will generate a Nag
   * a per location / data centre group: `IXP-Switches-{$locationname}`
   * a all production switches hostgroup: `IXP-Production-Switches`
   * a per-switch vendor hostgroup: `IXP-Switches-{$vendor_shortname}`
+* a standard ping check service is also created ([based on this template](https://github.com/inex/IXP-Manager/blob/master/application/views/_skins/inex/nagios-cli/conf/switch-templates.phtml)).
 
 The different hostgroups allow you to configure service changes based on location and vendor. E.g. each vendor would typically have a custom chassis check.
+
+At INEX, we have a Extreme peering LAN and a Brocade peering LAN. As such, we have hostgroups called `IXP-Switches-Brocade` and `IXP-Switches-Extreme`. 
+
+Just running the above command will get all the switches monitoring for ping responses only but we want to monitor a lot more than that. We add in some additional service checks. The first is a standard chassis check that covers items such as both PSUs are installed and powered, CPU / load levels, memory availability, fans, temperature, etc. Here's a sample Nagios message from a functioning Extreme switch:
+
+> OK - CPU: 5sec - 10%. Uptime: 62.8 days. PSUs: 1 - presentOK: 2 - presentOK:. Overall system power state: redundant power available. Fans: [101 - OK (4311 RPM)]: [102 - OK (9273 RPM)]: [103 - OK (4468 RPM)]: [104 - OK (9637 RPM)]: [105 - OK (4165 RPM)]: [106 - OK (9273 RPM)]:. Temp: 34'C. Memory (slot:usage%): 1:29%. 
+
+All Extreme switches have a chassis check based on the following service definition:
+
+```
+define service{
+        use                             ixp-production-switch-service
+        hostgroup_name                  IXP-Switches-Extreme
+        service_description             Chassis
+        check_command                   check_extreme_chassis!snmp_community
+}
+```
+
+with a service command definition:
+
+```
+define command{
+        command_name    check_extreme_chassis
+        command_line    /usr/local/nagios-plugins/check_chassis_extreme.php -c $ARG1$ -h $HOSTADDRESS$
+}
+```
+
+We have separately released chassis check scripts for Brocade ([php](https://github.com/barryo/nagios-plugins/blob/master/check_chassis_brocade.php)|[perl](https://github.com/barryo/nagios-plugins/blob/master/check_chassis_brocade.pl)), [Cisco](https://github.com/barryo/nagios-plugins/blob/master/check_chassis_cisco.pl), [Extreme](https://github.com/barryo/nagios-plugins/blob/master/check_chassis_extreme.php) and [Linux/BSD servers](https://github.com/barryo/nagios-plugins/blob/master/check_chassis_server.pl). 
+
+We additionally check for SSH access, v6 when configured.
 
