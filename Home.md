@@ -9,18 +9,18 @@ house by the INEX operations team.
 **IXP Manager** is a complete and fully-featured application which will allow IXPs to manage their infrastructure and customers. Some of its many features include:
 
 * customer management and provisioning
-* switch and port discovery, assignment and graphing
-* graphing of individual port usage, member and core LAGs, switch aggregates, infrastructure aggregates and IXP aggregates
-* auto-generation of secure and proven configurations for as112 services, route collectors and route servers (Quagga, Bird and others)
+* switch and port [discovery](https://github.com/inex/IXP-Manager/wiki/Updating-Switches-and-Ports-via-SNMP), assignment and [graphing](https://github.com/inex/IXP-Manager/wiki/MRTG%20-%20Traffic%20Graphs)
+* [graphing](https://github.com/inex/IXP-Manager/wiki/MRTG%20-%20Traffic%20Graphs) of individual port usage, member and core LAGs, switch aggregates, infrastructure aggregates and IXP aggregates
+* auto-generation of secure and proven configurations for [as112 services](https://github.com/inex/IXP-Manager/wiki/AS112), [route collectors](https://github.com/inex/IXP-Manager/wiki/Route%20Collector) and [route servers](https://github.com/inex/IXP-Manager/wiki/Route%20server) (Quagga, Bird and others)
 * a customer portal which allows your members to:
   * view and monitor their own port's traffic (bps, pps, errors and discards)
-  * view their individual peer to peer traffic
-  * a unique tool called *My Peering Manager* allowing them to review who they are peered with and request new peerings
-* support for IXP entities including data centres, racks, switches, switch ports, vlans, IP addresses, etc
-* flexible member port configuration made up of one or more physical interfaces and one or more vlan interfaces (i.e. .1q tags supported, lags supported)
-* reseller support
-* skinable
-* integration with third party apps such as Smokeping, Mailman, Nagios, IRR registries, RADIUS, TACACS, DNS
+  * view their individual [peer to peer traffic](https://github.com/inex/IXP-Manager/wiki/Installing%20Sflow%20Support)
+  * a unique tool called *My Peering Manager* allowing them to review [who they are peered with](https://github.com/inex/IXP-Manager/wiki/Peering-Matrix) and request new peerings
+* support for [IXP entities](https://github.com/inex/IXP-Manager/wiki/Installation-08-Setting-Up-Your-IXP#setting-up-your-physical-infrastructure) including data centres, racks, switches, switch ports, vlans, IP addresses, etc
+* [flexible member port configuration](https://github.com/inex/IXP-Manager/wiki/Ports) made up of one or more physical interfaces and one or more vlan interfaces (i.e. .1q tags supported, lags supported)
+* [reseller support](https://github.com/inex/IXP-Manager/wiki/Reseller-Functionality)
+* [skinable](https://github.com/inex/IXP-Manager/wiki/Skinning)
+* integration with third party apps such as [Smokeping](https://github.com/inex/IXP-Manager/wiki/Smokeping), [Mailman](https://github.com/inex/IXP-Manager/wiki/Mailing-List-Management), [Nagios](https://github.com/inex/IXP-Manager/wiki/Nagios), [IRR registries](https://github.com/inex/IXP-Manager/wiki/RIR-Objects), [RADIUS](https://github.com/inex/IXP-Manager/wiki/RADIUS), [TACACS](https://github.com/inex/IXP-Manager/wiki/TACACS), [DNS](https://github.com/inex/IXP-Manager/wiki/ARPA-DNS-Population)
 
 IXP Manager is written in PHP using the Zend Framework, the Doctrine2 ORM
 and the Smarty templating engine. The project website and source code
