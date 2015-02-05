@@ -107,11 +107,12 @@ These are just some of the backend automatic provisioning / configuration tasks 
 * [TACACS authentication provisioning](TACACS)
 * Console server provisioning
 * [Smokeping configuration](Smokeping)
-* Nagios configuration
+* [Nagios configuration](Nagios)
 * IXP Staff email
 * [ARPA DNS zone creation and population](ARPA-DNS-Population)
 * [Export Member Details](Exporting-Member-Details)
 * [Populate and keep updated the OUI database](OUI Data)
+* [[Mailing List Management]]
 
 
 ## Next Step
