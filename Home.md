@@ -6,12 +6,21 @@ benefit the wider IXP community, and especially new and small IXPs
 looking to expand. IXP Manager is a web application built entirely in 
 house by the INEX operations team.
 
-**IXP Manager** is primarily a web application with associated scripts and
-utilities which will allow IXPs to manage new customers, provision new
-connections and services and monitor traffic usage. It also has a self
-contained customer portal allowing IXP members to view their IXP traffic
-statistics and a unique tool called My Peering Manager enabling IXP
-members to request, manage and track peerings with other members.
+**IXP Manager** is a complete and fully-featured application which will allow IXPs to manage their infrastructure and customers. Some of its many features include:
+
+* customer management and provisioning
+* switch and port discovery, assignment and graphing
+* graphing of individual port usage, member and core LAGs, switch aggregates, infrastructure aggregates and IXP aggregates
+* auto-generation of secure and proven configurations for as112 services, route collectors and route servers (Quagga, Bird and others)
+* a customer portal which allows your members to:
+  * view and monitor their own port's traffic (bps, pps, errors and discards)
+  * view their individual peer to peer traffic
+  * a unique tool called *My Peering Manager* allowing them to review who they are peered with and request new peerings
+* support for IXP entities including data centres, racks, switches, switch ports, vlans, IP addresses, etc
+* flexible member port configuration made up of one or more physical interfaces and one or more vlan interfaces (i.e. .1q tags supported, lags supported)
+* reseller support
+* skinable
+* integration with third party apps such as Smokeping, Mailman, Nagios, IRR registries, RADIUS, TACACS, DNS
 
 IXP Manager is written in PHP using the Zend Framework, the Doctrine2 ORM
 and the Smarty templating engine. The project website and source code
@@ -50,8 +59,7 @@ INEX itself has limited resources but are eager for **IXP Manager** to become th
 
 If you want commercial support, please contact the authors directly for a quote:
 
- * sales (at) opensolutions.ie
- * info (at) netability.ie
+ * sales (at) islandbridgenetworks.ie
 
 Any code developed commercially or otherwise will be released under the same license as **IXP Manager**.
 
