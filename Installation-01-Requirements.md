@@ -31,6 +31,8 @@ On FreeBSD, this can be bulk-installed using the following command:
 
 Some parts of IXP Manager use perl. Perl version 5.10.1 or greater is required and it may be necessary to install some CPAN modules.  All the perl dependencies can be checked by running the `check-perl-dependencies.pl` command in the `tools/runtime` directory.
 
+Note on RHEL and derivatives, Net_SNMP_util is installed with mrtg into `/usr/lib64/mrtg2/`, you can set environment variable `PERL5LIB=/usr/lib64/mrtg2/` to allow the scripts to find it.
+
 ### Git Submodules
 
 In addition to this, there are a number of third party libraries required. Do not install them in advance - you'll be instructed to do this during the installation process and there are some scripts to make it easier.
