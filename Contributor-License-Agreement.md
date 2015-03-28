@@ -1,4 +1,4 @@
-Please see the [contributing]() instructions for details on this:
+Please see the [contributing](https://github.com/inex/IXP-Manager/blob/master/CONTRIBUTING.md) instructions for details on this:
 
 ```
 Individual Contributor License Agreement v1.0
