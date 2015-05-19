@@ -27,6 +27,14 @@ Switch ports are assigned types [as defined here](https://github.com/inex/IXP-Ma
 
 In the future, we'd like to generate Nagios and other configurations based on core (inter-switch) ports.
 
+* **UNSET:** no type specified - will show up in drop down ports for assignments to customers and will be changed to **PEERING** on assignment.
+* **PEERING:** a peering port (customer/member connection).
+* **MONITOR:** a port assigned for use for port monitoring / mirroring as typically in the provisioning quarantine process at most IXPs of for problem diagnosis.
+* **CORE:** IXP core connections (i.e. inter-switch links).
+* **OTHER:** Something we haven't thought of? Open a ticket.
+* **MANAGEMENT:** The port used to manage the switch. Some switches have dedicated ports which show up in SNMP polls. Other smaller TOR switches may use a standard port. Can also be used to indicate management connections but it is advisable to keep management out of band to production data.
+
+
 ## Browsing / Viewing Your Switches in IXP Manager
 
 ### Switch Information
