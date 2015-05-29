@@ -59,6 +59,27 @@ and then (using Ubuntu as an example):
     cd /usr/share/php/Doctrine
     ln -s ../Symfony
 
+## Perl Libraries
+
+While most standalone IXP Manager Perl scripts have been migrated to PHP, there are still a few left which depend on the IXP Manager perl library. This library should be installed on all servers which use any IXP Manager perl scripts.
+
+To install this library, it is first necesssary to install the perl libraries listed in the [Installation Requirements](https://github.com/inex/IXP-Manager/wiki/Installation-01-Requirements).  Once this has been completed, the IXP Manager perl library can be installed using the following commands:
+
+    cd $APPLICATION_PATH/tools/perl-lib/IXPManager
+    perl Makefile.PL
+    make install
+
+Then copy and edit the configuration file to set the database connection settings:
+
+    cp $APPLICATION_PATH/tools/perl-lib/IXPManager/ixpmanager.conf.dist /usr/local/etc/ixpmanager.conf
+    joe /usr/local/etc/ixpmanager.conf                 # and set database settings
+
+If you need to install the IXP Manager Perl library on another server which doesn't have IXP manager installed (e.g. route server, route collector, etc), you can easily create a library distribution tar file:
+
+    cd $APPLICATION_PATH/tools/perl-lib/IXPManager
+    make dist
+
+This file can then be copied separately to the rest of IXP Manager.
 
 ## Next Step
 
