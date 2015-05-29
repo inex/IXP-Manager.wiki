@@ -29,6 +29,7 @@ This information is then used along with information from your Bird route server
 * Download [this script](https://github.com/inex/IXP-Manager/blob/master/tools/runtime/route-servers/compare-route-server-prefixes.pl) to your route server;
 * Ensure you [install and configure the IXP Manager Perl library](https://github.com/inex/IXP-Manager/wiki/Installation-08-Setting-Up-Your-IXP#perl-libraries) on this route server also;
 * Edit the `compare-route-server-prefixes.pl` script and set the Bird configuration file and socket (you can find the position in the file by searching for `XXX-SET-ME`);
+* See also [this diff](https://www.inex.ie/pipermail/ixpmanager/2015-May/000558.html) for further hints;
 * Execute the `compare-route-server-prefixes.pl` script a few times a day as you think appropriate;
 * In your `application.ini` file, ensure the following is not set or is set to false:
 
