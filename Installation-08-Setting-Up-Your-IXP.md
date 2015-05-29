@@ -58,28 +58,6 @@ We're transitioning away from the above but for now you'll need to add these man
 
 See [this page](Network Information) for details on the new more flexible version of this table that we are transitioning to. Many backend scripts still rely on the old table.
 
-## Perl Libraries
-
-While most standalone IXP Manager Perl scripts have been migrated to PHP, there are still a few left.  Many of these depend on the IXP Manager perl library.
-
-To install this library, it is first necesssary to install the perl libraries listed in the [Installation Instructions](https://github.com/inex/IXP-Manager/wiki/Installation).  Once this has been completed, the IXP Manager perl library can be installed using the following commands:
-
-    cd $APPLICATION_PATH/tools/perl-lib/IXPManager
-    perl Makefile.PL
-    make install
-
-Then copy and edit the configuration file to set the database connection settings:
-
-    cp $APPLICATION_PATH/tools/perl-lib/IXPManager/ixpmanager.conf.dist /usr/local/etc/ixpmanager.conf
-    joe /usr/local/etc/ixpmanager.conf                 # and set database settings
-
-If you need to install the IXP Manager Perl library on another server which doesn't have IXP manager installed (e.g. route server, route collector, etc), you can easily create a library distribution tar file:
-
-    cd $APPLICATION_PATH/tools/perl-lib/IXPManager
-    make dist
-
-This file can then be copied separately to the rest of IXP Manager.
-
 ## Adding Customers, Contacts, Users and Ports
 
 * [Customers / Members](Customers)
