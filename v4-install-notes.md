@@ -30,6 +30,12 @@ Copy and then edit distribution config files:
 cp config/identity.php.dist config/identity.php && joe config/identity.php
 ```
 
+Environment completion:
+
+```sh
+./artisan key:generate
+```
+
 ## Composer Notes
 
 Install via:
