@@ -19,11 +19,16 @@ DB_PASSWORD=foobar
 
 Then:
 
-```
+```sh
 composer install
 bower install
 ```
 
+Copy and then edit distribution config files:
+
+```sh
+cp config/identity.php.dist config/identity.php && joe config/identity.php
+```
 
 ## Composer Notes
 
