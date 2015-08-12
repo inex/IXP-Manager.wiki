@@ -1,6 +1,6 @@
 First, you need to understand what forking and cloning mean:
 
-* *Forking* means creating your own copy of INEX's repository. GitHub have an excellent explanation which you should [read here](https://help.github.com/articles/fork-a-repo). You then *clone* from your own forked repository.
+* *Forking* means creating your own copy of INEX's repository. GitHub have an excellent explanation which you should [read here](https://help.github.com/articles/fork-a-repo). You then *clone* form your own forked repository.
 * *Cloning* is like an SVN checkout (yes, it's a lot more than that, but that analogy is sufficient here for now). You can either clone from INEX's canonical repository or you can clone from your own forked repository.
 
 **On this page, when we say *forking* we mean *forking and cloning from your own repository* and when we say *cloning* we mean *cloning from INEX's canonical repository*.**
