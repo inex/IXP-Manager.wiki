@@ -1,6 +1,8 @@
 # Crash Course CentOS7 Install
 
-Due to a query on [the mailing list](https://www.inex.ie/mailman/listinfo/ixpmanager), here is a crash course on CentOS7. 
+Due to a query on [the mailing list](https://www.inex.ie/mailman/listinfo/ixpmanager), here is a crash course on CentOS7 **solely to demonstrate it works**. 
+
+**NB: the recommended Linux distribution in Ubuntu LTS (14.04 ships with PHP 5.5). The recent release of CentOS7 (1503) ships with 5.4. IXP Manager 4 (which is under active development) requires min PHP 5.5 (but more likely 5.6 as we start using some additional features). Additionally, PHP 5.4 is already end of live and security support ended 14 Sep 2015.**
 
 We used the image: [CentOS-7-x86_64-Minimal-1503-01.iso](http://ftp.heanet.ie/pub/centos/7/isos/x86_64/CentOS-7-x86_64-Minimal-1503-01.iso) and spun it up with VirtualBox (512MB RAM, 8GB HDD), using all the default options.
 
