@@ -6,11 +6,11 @@
 * aggregate graphs for inter-switch links; and
 * aggregate and per port graphs for each member / customer.
 
-MRTG is particularly efficient in the SNMP sense as, irrespective of how many times an interface is used for different graphs, it is only polled once per run.
+MRTG is particularly efficient in the SNMP sense as, irrespective of how many times an interface is referenced for different graphs, it is only polled once per run.
 
 Please ensure you have configured your port types correctly as discussed in the *Port Types* section [of this page](Switch-and-Switch-Port-Management).
 
-Graphs are generated for bits per/second, packets p/s, errors p/s and discards p/s.
+Per-second graphs are generated for bits, packets, errors and discards.
 
 ## Setting Up Your Server for Mrtg Collection
 
@@ -49,7 +49,7 @@ On FreeBSD, MRTG comes with an initd script by default and you can kick it off o
     mrtg_daemon_enable="YES"
     mrtg_daemon_config="/etc/mrtg/mrtg.cfg"
 
-However, on Ubuntu it does not but it comes with a `/etc/cron.d/mrtg` file which kicks it off every five minutes (it will demonise the first time and further cron jobs will have no effect). If you use this method, you will need to have your periodic update script restart / stop the daemon when the configuration changes.
+However, on Ubuntu it does not but it comes with a `/etc/cron.d/mrtg` file which kicks it off every five minutes (it will daemonise the first time and further cron jobs will have no effect). If you use this method, you will need to have your periodic update script restart / stop the daemon when the configuration changes.
 
 To start and stop it via standard initd scripts on Ubuntu, use [an initd script such as this](https://github.com/inex/IXP-Manager/blob/master/tools/runtime/mrtg/ubuntu-mrtg-initd) ([source](http://www.iceflatline.com/2009/08/how-to-install-and-configure-mrtg-on-ubuntu-server/)):
 
@@ -62,7 +62,7 @@ Remember to disable the default cron job for MRTG on Ubuntu!
 
 ### Periodic Updating of MRTG Config
 
-You will need to update your MRTG configuration regularly so any additions / changes made to member ports will be reflected. To do this, create or update your periodic update script (e.g. `/usr/local/bin/ixp-periodic-update.sh`):
+You will need to update your MRTG configuration regularly so any changes made to member ports will be reflected. To do this, create or update your periodic update script (e.g. `/usr/local/bin/ixp-periodic-update.sh`):
 
     #! /bin/sh
     
@@ -88,7 +88,7 @@ We've made these files very modular so, if you need to change them, you should o
 * `custom-header.cfg`
 * `custom-footer.cfg`
 
-which are included just after the header and at the very end respectivily. Skinning these will allow you to easily drop additional content into your MRTG configuration.
+which are included just after the header and at the very end respectively. Skinning these will allow you to easily drop additional content into your MRTG configuration.
 
 ## Integrating with IXP Manager
 
@@ -96,7 +96,7 @@ Member / customer graphing will work immediately with one configuration option i
 
     UPDATE `ixp` SET `mrtg_path` = '/srv/mrtg';
 
-If you are using the multi-IXP environment, you can set the above in the frontend under the IXPs menu option - and, **in a muilti-IXP environment, you will need to set it per IXP**. If you are in single-IXP mode, you can find a link to edit the IXP under the *Infrastructres* page.
+If you are using the multi-IXP environment, you can set the above in the frontend under the IXP's menu option - and, **in a multi-IXP environment, you will need to set it per IXP**. If you are in single-IXP mode, you can find a link to edit the IXP under the *Infrastructres* page.
 
 That's it! If you want to use a separate server for collecting and generating the graphs, you can make this `workdir` available over HTTP/HTTPS (secured access by only the web server's IP of course!) and use a configuration option such as the following in place of `/srv/mrtg':
 
