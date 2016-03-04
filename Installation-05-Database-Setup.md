@@ -73,3 +73,11 @@ If you want to install php 5.4 (not 5.5) on ubuntu 12.04 lts, here the commands
     apt-get dist-upgrade
 
 ***
+### Script fails with "PHP Fatal error:  require_once(): Failed opening..."
+
+./doctrine2-cli.php orm:schema-tool:create
+
+PHP Warning:  require_once(/usr/local/ixp/bin/../vendor/autoload.php): failed to open stream: No such file or directory in /usr/local/ixp/bin/utils.inc on line 24
+PHP Fatal error:  require_once(): Failed opening required '/usr/local/ixp/bin/../vendor/autoload.php' (include_path='.:/usr/share/pear:/usr/share/php') in /usr/local/ixp/bin/utils.inc on line 24
+
+No ../vendor directory is present
