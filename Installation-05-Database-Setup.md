@@ -80,8 +80,4 @@ If you want to install php 5.4 (not 5.5) on ubuntu 12.04 lts, here the commands
 PHP Warning:  require_once(/usr/local/ixp/bin/../vendor/autoload.php): failed to open stream: No such file or directory in /usr/local/ixp/bin/utils.inc on line 24
 PHP Fatal error:  require_once(): Failed opening required '/usr/local/ixp/bin/../vendor/autoload.php' (include_path='.:/usr/share/pear:/usr/share/php') in /usr/local/ixp/bin/utils.inc on line 24
 
-No ../vendor directory is present
-
-**Answer: documentation suggests to "git clone" but this gives you v4 but the documentation is for v3.7.4. Revert to 3.7.4 archive instead of cloning.
-
-
+**Answer: You are using the new v4 branch. Revert to previous version with "git checkout master"
