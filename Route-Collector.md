@@ -39,7 +39,7 @@ The follow variables are available for each member's IPv4 / IPv6 VLAN interface 
      * `bgpmd5secret` - their configured BGP MD5 secret (or false if not defined)
      * `maxprefixes` - the configured maximum prefix setting.
 
-As mentioned above, there are complete examples provided in `application/views/router-cli/collector/[quagga/vird]` which should give you all the details you need.
+As mentioned above, there are complete examples provided in `application/views/router-cli/collector/[quagga/bird]` which should give you all the details you need.
 
 ## Generating the Configuration via the CLI
 
