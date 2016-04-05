@@ -1,10 +1,10 @@
 # Euro-IX Data Export
 
-IXP Manager can export member data in a Euro-IX BCP standardised json format.  This data is exported using an authenticated REST API.
+IXP Manager can export member data in a Euro-IX BCP standardised json format.  This data is exported using an (oprionally) authenticated REST API.
 
 ## Configuring Euro-IX Data Export
 
-The `application.ini` file needs to be configured with the following parameters, suitably modified for your IXP:
+The `application.ini` (or `config/identity.php` in v4) file needs to be configured with the following parameters, suitably modified for your IXP:
 
     identity.orgname  = "INEX"
     identity.legalname  = "Internet Neutral Exchange Association Ltd"
@@ -13,6 +13,12 @@ The `application.ini` file needs to be configured with the following parameters,
     identity.ixfid  = "your-ixf-id-code"
 
 The IXF ID code is the Internet Exchange Federation ID code, described at https://github.com/euro-ix/.  If you do not have a key, you can temporarily use some random text.
+
+The API is protected and requires and API key by default. If you wish to make it publicly accessible, set the following in your `.env` file (available in v4 only):
+
+```
+IXP_API_JSONEXPORTSCHEMA_PUBLIC=true
+```
 
 ## Setting up an API Key
 
