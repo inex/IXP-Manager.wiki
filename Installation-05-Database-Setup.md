@@ -72,3 +72,13 @@ If you want to install php 5.4 (not 5.5) on ubuntu 12.04 lts, here the commands
     apt-get upgrade
     apt-get dist-upgrade
 
+### Script fails with "File mapping drivers must have a valid directory path"
+
+./doctrine2-cli.php orm:schema-tool:create
+
+                                                                                                                                         
+  [Doctrine\Common\Persistence\Mapping\MappingException]                                                                                 
+  File mapping drivers must have a valid directory path, however the given path [/usr/local/src/ixpm/ixp/application/../doctrine/schema  
+  ] seems to be incorrect!                                                                                                               
+                                                                                                                                         
+
