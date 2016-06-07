@@ -1,6 +1,6 @@
-IXP Manager requires a MySQL(*) database. In this step we will just create the database and access details, in a later step we will use Doctrine to create the schema.
+IXP Manager requires a MySQL(*) database. In this step we will just create the database and access details; in a later step we will use Doctrine to create the schema.
 
-(*) Doctrine ORM uses a Database Abstraction Layer (DBAL) meaning that [any supported database](http://www.doctrine-project.org/projects/dbal.html) by Doctrine should work fine but we have used MySQL / MariaDB exclusively and do not support any others. Nor do we guarantee that at some point we will start using MySQL specific features.
+(*) Doctrine ORM uses a Database Abstraction Layer (DBAL) meaning that [any database supported](http://www.doctrine-project.org/projects/dbal.html) by Doctrine should work fine.  We have used MySQL / MariaDB exclusively and do not support any others; nor do we guarantee that at some point we won't use MySQL specific features.
 
 
 ## Database and User Creation
@@ -23,4 +23,4 @@ Schema diagrams are available [here](https://github.com/inex/IXP-Manager/tree/ma
 
 ## Next Step
 
-Continue you installation with [Configuring IXP Manager](Installation-04-Configuration).
+Continue your installation with [Configuring IXP Manager](Installation-04-Configuration).
