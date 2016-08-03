@@ -13,13 +13,15 @@ Move to the directory where you wish to store the source. Note that it **should 
     cd /usr/local
     git clone {$CLONE_URL} ixp
 
-**NB: please checkout the master branch now as IXP Manager clone may use the in development v4 branch by default:**
+**NB: please checkout the v3.8 branch now as IXP Manager clone may use the in development v4 branch / master branch by default:**
 
-    git checkout master
+    git checkout v3.8
+
+Note that v3.8 was created as a temporary bridge pending official release of v4 as the Doctrine project removed PEAR support and so we needed to allow for Composer at the very end of v3's lifetime.
 
 If you have not forked, you can skip to [the third party libraries section below](https://github.com/inex/IXP-Manager/wiki/Installation-02-Downloading#install-third-party-libraries).
 
-If you have forked, you should try to avoid using your own **master** branch and keep that for pulling conflict free updates from INEX's canonical repository. Instead, create a new branch now for your own IXP:
+If you have forked, you should try to avoid using your own **v3.8** branch and keep that for pulling conflict free updates from INEX's canonical repository. Instead, create a new branch now for your own IXP:
 
     cd /usr/local/ixp
     git checkout -b production
@@ -35,33 +37,13 @@ Also, if you have forked, add a remote for the INEX canonical repository as well
 
 IXP Manager requires a number of third party libraries as outlined in the [requirements page](https://github.com/inex/IXP-Manager/wiki/Installation---Requirements).
 
-Some of the required libraries (especially Zend, Smarty and Doctrine) are often available as packages with Linux / BSD distributions. While you are free to use these packaged versions and link to them from the `library/` directory, this is not recommended as these may (and often are) updated out of step with IXP Manager - so, for maximum stability you are strongly advised to use out methods below.
+First, install Composer: https://getcomposer.org/download/
 
-All of the libraries bar one are included as git submodules and can be installed by executing the following commands:
+Then, run:
 
     cd /usr/local/ixp
-    git submodule init
-    git submodule update
+    /path/to/composer.phar update
 
-This will download and install all the required libraries under `library/`.
-
-Doctrine ORM 2.3 is installed using PHP PEAR:
-
-    pear channel-discover pear.symfony.com
-    pear channel-discover pear.doctrine-project.org
-    pear install doctrine/DoctrineORM
-
-I've found a quirk here which requires a symbolic link to be added. Find the Doctrine directory where the above was installed:
-
-* for Ubuntu: `/usr/share/php/Doctrine`
-* for FreeBSD: `/usr/local/share/pear/Doctrine`
-* for Mac OS/X: `/usr/lib/php/pear/Doctrine`
-* for Mac OS/X via Brew: `/usr/local/Cellar/phpXX/x.x.x/lib/php/Doctrine`
-
-and then (using Ubuntu as an example):
-
-    cd /usr/share/php/Doctrine
-    ln -s ../Symfony
 
 ## Perl Libraries
 
