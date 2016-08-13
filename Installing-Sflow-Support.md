@@ -12,7 +12,7 @@ Most switches which support sflow will support ingress accounting, because this 
 
 If not all of the IXP edge ports are sflow capable, then sflow traffic data will be lost for these ports.  This means that some point-to-point traffic graphs will show up with zero traffic, and that the sflow aggregate graphs will be wrong.
 
-Note that of Cisco's entire product range, only the Nexus 3000 and Nexus 3100 series switches support sflow.  IXP Manager does not support netflow and has no current plans to support it in the future, as most Cisco L2 Netflow implementations do not export mac address information and consequently are too incomplete to provide workable peer-to-peer statistics.
+Note that of Cisco's entire product range, only the Nexus 3000 and Nexus 3100 series switches support sflow.  IXP Manager does not support netflow and has no current plans to support it in the future, as most Cisco L2 Netflow implementations do not export mac address information and consequently are too incomplete to provide workable peer-to-peer statistics.  Furthermore, the sflow support on the Cisco Nexus 3k range is crippled due to the software only allowing ingress + egress sflow to be configured.  Functional accounting requires ingress-only or egress-only sflow to be configured on a per-port basis: ingress + egress will cause double-counting.
 
 # Methodology
 
@@ -139,3 +139,4 @@ Things which are important to get sflow support working properly include:
 * ensuring that sflow accounting is configured on peering ports and is disabled on all core ports
 * Using Arista / Cisco / Dell F10 kit with LAGs?  Make sure you configure the port channel name in the Advanced Options section of the customer's virtual interface port configuration.
 * if the sflow-to-rrd-handler script crashes, this may indicate that the back-end filesystem is overloaded.  Installing rrdcached is a first step here.  If it crashes with rrdcached enabled, then you need more disk I/O (SSDs, etc).
+* if there is too much of a difference between the sflow p2p individual aggregate stats and the port stats from the main graphing system, it might be that the switch is throttling sflow samples.  It will be necessary to check the maximum sflow pps rate on the switch processor, compare that with the pps rate in the Switch Statistics graphs and work out the switch process pps throughput on the basis of the sflow sample rate.   Increasing the sflow sampling ration may help, at the cost of less accurate graphs for peering sessions with low traffic levels.
