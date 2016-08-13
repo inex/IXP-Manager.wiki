@@ -129,3 +129,13 @@ An example ixpmanager.conf might look like this:
 # Sflowtool fanout
 
 If IXP Manager is configured with more than one component which requires an sflow feed (e.g. [Peering Matrix](Peering-Matrix) support), then it will be necessary to configure `sflowtool` to use [sflow fan-out](Sflowtool-fan-out).
+
+# Troubleshooting
+
+Things which are important to get sflow support working properly include:
+
+* the Mac Address table in IXP manager is populated correctly with all customer MAC addresses using the update-l2database.pl script
+* ensuring that all switchports are set up correctly in IXP Manager, i.e. Core ports and Peering ports are configured as such
+* ensuring that sflow accounting is configured on peering ports and is disabled on all core ports
+* Using Arista / Cisco / Dell F10 kit with LAGs?  Make sure you configure the port channel name in the Advanced Options section of the customer's virtual interface port configuration.
+* if the sflow-to-rrd-handler script crashes, this may indicate that the back-end filesystem is overloaded.  Installing rrdcached is a first step here.  If it crashes with rrdcached enabled, then you need more disk I/O (SSDs, etc).
