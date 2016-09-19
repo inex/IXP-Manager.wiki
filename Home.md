@@ -1,4 +1,4 @@
-![INEX Logo](https://github.com/inex/IXP-Manager/blob/master/public/images/inex-logo-150x73.jpg?raw=true)
+![INEX Logo](http://www.ixpmanager.org/images/logos/ixp-manager.png?raw=true)
 
 [INEX](https://www.inex.ie/) are pleased to to be able to release **IXP Manager** under
 an open source license (the GNU Public License V2) which we hope will
