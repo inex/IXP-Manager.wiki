@@ -17,6 +17,8 @@ Move to the directory where you wish to store the source. Note that it **should 
 
     git checkout v3.8
 
+For a discussion on this, see: https://www.inex.ie/pipermail/ixpmanager/2016-September/000834.html
+
 Note that v3.8 was created as a temporary bridge pending official release of v4 as the Doctrine project removed PEAR support and so we needed to allow for Composer at the very end of v3's lifetime.
 
 If you have not forked, you can skip to [the third party libraries section below](https://github.com/inex/IXP-Manager/wiki/Installation-02-Downloading#install-third-party-libraries).
