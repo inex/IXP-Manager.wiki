@@ -1,8 +1,8 @@
 The frontend for IXP Manager is a PHP application which requires:
 
-* a Linux / BSD host.  Windows may be possible but is unsupported as we have not developed or run IXP Manager on this platform. **NB:** this guide is skewed towards Ubuntu. For a [crash course on CentOS7, see here](Installation-Misc-CentOS7).
-* MySQL version 5.5.4 or later, or MariaDB version 10 or later.
-* Apache.  Nginx may be possible, but it is untested and unsupported.
+* a Linux / BSD host. **The recommended and supported target OS for IXP Manager v3 is Ubuntu 14.04 LTS**. As such, this guide is skewed towards Ubuntu. For a [crash course on CentOS7, see here](Installation-Misc-CentOS7).
+* MySQL version 5.5.4 or later **but <5.7**, or MariaDB version 10 or later.
+* Apache.  Nginx and Lighttp may be possible, but they is untested and unsupported.
 * PHP 5.4. Note that IXP Manager will not run on older versions of PHP.
 * Memcached - optional but highly recommended.
 
@@ -33,7 +33,7 @@ Some parts of IXP Manager use perl. Perl version 5.10.1 or greater is required a
 
 Note on RHEL and derivatives, Net_SNMP_util is installed with mrtg into `/usr/lib64/mrtg2/`, you can set environment variable `PERL5LIB=/usr/lib64/mrtg2/` to allow the scripts to find it.
 
-### Git Submodules
+### Third Party Packages
 
 In addition to this, there are a number of third party libraries required. Do not install them in advance - you'll be instructed to do this during the installation process and there are some scripts to make it easier.
 
