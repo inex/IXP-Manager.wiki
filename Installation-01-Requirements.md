@@ -23,6 +23,10 @@ To complete the installation using the included config/scripts, you will also ne
 * **php-PEAR** - the PHP PEAR library
 * **php-pdo_mysql** - or the PHP database libraries for your chosen database
 
+On Ubuntu 14.04 LTS, this can be bulk-installed using the following command: 
+
+    apt-get install libapache2-mod-php5 php5 php5-cgi php5-cli php5-common php5-intl php5-json php5-mcrypt php5-memcache php5-memcached php5-mysql php5-rrd php5-snmp php-apc php-gettext git subversion
+
 On FreeBSD, this can be bulk-installed using the following command:
 
     pkg install git subversion memcached php5 mod_php5 php5-ctype php5-gettext php5-simplexml php5-json php5-snmp php5-mbstring php5-iconv pear php5-pdo_mysql pecl-APC pear mysql55-server mysql55-client apache22
