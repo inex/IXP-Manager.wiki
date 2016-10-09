@@ -1,16 +1,16 @@
 Please see the [contributing](https://github.com/inex/IXP-Manager/blob/master/CONTRIBUTING.md) instructions for details on this:
 
 ```
-Individual Contributor License Agreement v1.0
+Individual Contributor License Agreement v1.1
 =============================================
 
-Internet Neutral Exchange Association Ltd
+Internet Neutral Exchange Association Company Limited By Guarantee
 
 This document clarifies the terms under which You, the person listed below,
 may make Contributions — which may include without limitation, software, bug
 fixes, configuration changes, documentation, or any other materials — to any
 of the projects owned or managed by Internet Neutral Exchange Association
-Limited, hereinafter known as "INEX".
+Company Limited By Guarantee, hereinafter known as "INEX".
 
 Please complete the following information about You and the Contributions.
 If You have questions about these terms, please contact us at
