@@ -7,6 +7,6 @@ We have a script, [update-l2database.pl](https://github.com/inex/IXP-Manager/blo
 
 and then add it to your periodic update script with:
 
-    ${dir}/update-l2database.pl
+    ${dir}/update-l2database.pl --vlan <num>
 
 
