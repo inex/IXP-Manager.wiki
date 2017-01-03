@@ -9,7 +9,7 @@ or
 
 When plaintext is selected, there is a message displayed to the user on the password reset page and on the profile page to alert them to this.
 
-Note that using `plaintext` passwords is inherently insecure and INEX strongly advises IXP Manager operators not to use this.
+Note that using `plaintext` passwords is inherently insecure and INEX strongly advises IXP Manager operators not to use this.  Plaintext passwords are deprecated and support for this feature will be removed from future releases of IXP Manager.
 
 ## Why is the option to use plaintext available?
 
