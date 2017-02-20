@@ -29,7 +29,7 @@ On Ubuntu 14.04 LTS, this can be bulk-installed using the following command:
 
 On FreeBSD, this can be bulk-installed using the following command:
 
-    pkg install git subversion memcached php5 mod_php5 php5-ctype php5-gettext php5-simplexml php5-json php5-snmp php5-mbstring php5-iconv pear php5-pdo_mysql pecl-APC pear mysql55-server mysql55-client apache22
+    pkg install git subversion memcached php56 mod_php56 php56-ctype php56-gettext php56-simplexml php56-json php56-snmp php56-mbstring php56-iconv php56-phar php56-openssl php56-filter pear php56-pdo_mysql pear mysql56-server mysql56-client apache24 npm
 
 ### Perl Dependencies
 
