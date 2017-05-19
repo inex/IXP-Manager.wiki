@@ -1,3 +1,6 @@
+> **DEPRECATED IN V4**: please use the new framework for this - [see here](http://docs.ixpmanager.org/features/dns-arpa/)
+
+
 IXP Manager can generate your ARPA DNS entries for your peering IP space as per the hostnames configured on each VLAN interface.
 
 ## Writing / Altering Configuration Templates
