@@ -1,3 +1,5 @@
+> **DEPRECATED IN V4**: please use the new framework for this - [see here](http://docs.ixpmanager.org/features/routers/)
+
 Normally on a peering exchange, all connected parties will establish bilateral peering relationships with each other member port connected to the exchange. As the number of connected parties increases, it becomes increasingly more difficult to manage peering relationships with members of the exchange. 
 
 However, by using a route servers for all peering relationships, the number of BGP sessions per router stays at two: one for each route server (assuming a resilient set up). Clearly this is a more sustainable way of maintaining IXP peering relationships with a large number of participants.
