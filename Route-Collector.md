@@ -1,3 +1,5 @@
+> **DEPRECATED IN V4**: please use the new framework for this - [see here](http://docs.ixpmanager.org/features/routers/)
+
 Route collectors are an important member setup, diagnostic and metric tool for IXPs. IXP Manager will generate the relevant bits of a route collector configuration for you. In the example below, we use Quagga. A Bird target is also included in the code.
 
 At INEX we use a Cisco IOS router with VRFs for our collector - please open a ticket if you'd like us to document that configuration also. We use Bird for the quarantine LAN collectors. This is included.
