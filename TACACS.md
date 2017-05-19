@@ -1,3 +1,6 @@
+> **DEPRECATED IN IXP MANAGER V4**: This is because we no longer support plaintext password storage. In time, with demand, we may create a TACACS+ export template again using a Bcrypt hash prefix supported by UNIX crypt.
+
+
 TACACS is used in most IXPs to manage access to switching and routing devices:
 
 * to allow staff access to these devices with administrative privileges;
