@@ -1,3 +1,6 @@
+> **DEPRECATED IN V4**: please use the new framework for this - [see here](http://docs.ixpmanager.org/install/maint-mode/)
+
+
 **Introduced in V3.4.0.**
 
 While most [updates](Installation-09-Upgrading-IXP-Manager) of IXP Manager are quick, some may be more involved with schema updates or complicated migration steps. In these cases it's useful and advisable to put IXP Manager in *maintenance mode*.
