@@ -1,3 +1,6 @@
+> **DEPRECATED IN V4**: please use the new framework for this - [see here](http://docs.ixpmanager.org/features/ixf-export/)
+
+
 # Euro-IX Data Export
 
 IXP Manager can export member data in a Euro-IX BCP standardised json format.  This data is exported using an (oprionally) authenticated REST API.
