@@ -1,3 +1,7 @@
+> **DEPRECATED IN V4**: please use the new framework for this - [see here](http://docs.ixpmanager.org/features/smokeping/)
+
+
+
 [Smokeping](http://oss.oetiker.ch/smokeping/) is a great tool for monitoring network latency. 
 
 > While it should never be used as a tool for monitoring IXP latency (as routers de-prioritise ICMP requests and handle them in their management plane, it acts more of a indication of the router load than the latency of the exchange fabric), it can be a useful tool for identifying and diagnosing other customer / member issues. 
