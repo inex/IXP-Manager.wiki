@@ -1,3 +1,6 @@
+> **DEPRECATED IN V4**: please use the new framework for this - [see here](http://docs.ixpmanager.org/usage/users/#password-hashing)
+
+
 Password hashing is a configuration option. In `application.ini` there are two options currently available:
 
     resources.auth.oss.pwhash  = "bcrypt"
