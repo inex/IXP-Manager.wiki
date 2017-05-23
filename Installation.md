@@ -1,3 +1,6 @@
+> **DEPRECATED IN V4**: please use the new framework for this - [see here](http://docs.ixpmanager.org/install/)
+
+
 This document is a step by step installation howto of the IXP Manager frontend using a Git clone.
 
 This document should work for any Linux / UNIX based system with Apache / MySQL / PHP5.4 **but the recommended and supported target OS for IXP Manager v3 is Ubuntu 14.04 LTS**.
