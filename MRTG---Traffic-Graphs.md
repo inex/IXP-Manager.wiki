@@ -1,3 +1,6 @@
+> **DEPRECATED IN V4**: please use the new framework for this - [see here](http://docs.ixpmanager.org/features/grapher/)
+
+
 **IXP Manager** uses [MRTG](http://oss.oetiker.ch/mrtg/) to poll switches and create traffic graphs for:
 
 * aggregate (total) traffic over the entire exchange (all infrastructures);
