@@ -1,3 +1,5 @@
+> **DEPRECATED IN V4**: please use the new framework for this - [see here](http://docs.ixpmanager.org/features/layer2-addresses/#oui-database)
+
 IXP Manager can store the IEEE OUI database and reference it to show the manufacturer behind a MAC address. 
 
 This facility actually existed pre-v3.0.0 but it was dropped during the migration to Doctrine2. It was bumped back up the list by [#87](https://github.com/inex/IXP-Manager/issues/87).
