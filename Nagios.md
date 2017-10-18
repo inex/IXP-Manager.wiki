@@ -1,3 +1,6 @@
+**DEPRECATED AND REMOVED IN v4.7 - SEE http://docs.ixpmanager.org/features/nagios/ FOR THE REPLACEMENT**
+
+
 IXP Manager can integrate with an existing Nagios installation to:
 
 * monitoring your switching infrastructure;
