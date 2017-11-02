@@ -1,5 +1,7 @@
 **INTRODUCED:** 20130410 - V3.0.9 (sponsored by [LONAP](http://www.lonap.net/))
 
+**DOCUMENTATION RELATES TO IXP MANAGER >=V4.7**
+
 Contacts can now be assigned to multiple arbitrary groups.
 
 ## Creating / Editing / Deleting Groups
@@ -26,20 +28,26 @@ Assigning contacts to groups is done in the contact add / edit page.
 
 ## Exporting Contact Groups
 
-Contact groups can be exported using the `ixptool.php` command, for example:
+Contact groups can be exported using the `artisan` command, for example:
 
-    bin/ixptool.php -a cli.cli-export-group -p type=ROLE,format=csv,cid=1
+    ./artisan contact:export-group --type=ROLE --cid=1 --format=csv
 
-where the possible comma separated parameters are:
+where the possible options are (from `./artisan contact:export-group --help`:
 
-* `type=XXX`: Contact group type (e.g. `ROLE`); or
-* `name=XXX`: Contact group name (e.g. `beer`).
+```
+$ ./artisan contact:export-group --help
+Usage:
+  contact:export-group [options]
 
-* `format=XXX`: Output format - one of `json` (default) or `csv`
+Options:
+      --type[=TYPE]      Contact group type (e.g. ROLE)
+      --name[=NAME]      Contact group name (e.g. beer)
+      --format[=FORMAT]  Output format - one of json (default) or csv [default: "json"]
+      --cid[=CID]        Optionally limit results to given customer id
 
-* `sn`: Customer shortname to limit results to; or
-* `cid`: Customer id to limit results to.
-
+Help:
+  Export contacts based on group information
+```
 
 ## Special Group: Roles
 
