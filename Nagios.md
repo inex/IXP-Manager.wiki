@@ -9,10 +9,9 @@ IXP Manager can integrate with an existing Nagios installation to:
 
 **NB: IXP Manager will not install and configure Nagios from scratch. You need a working Nagios installation first and then IXP Manager will automate the above areas of the configuration.**
 
-The configuration is template based and [skinable](Skinning). Sample and actual configs can be viewed as follows:
+The configuration is template based and [skinable](Skinning). Sample configs can be found in:
 
-* sample: [application/views/nagios-cli/conf](https://github.com/inex/IXP-Manager/tree/master/application/views/nagios-cli/conf)
-* INEX: [application/views/_skins/inex/nagios-cli/conf](https://github.com/inex/IXP-Manager/tree/master/application/views/_skins/inex/nagios-cli/conf)
+* $IXPROOT/application/views/nagios-cli/conf
 
 As a starting point, you should create your own skins directory and copy over the sample configurations.
 
@@ -45,13 +44,13 @@ fi
 
 The command `$IXPTOOL -a nagios-cli.gen-switch-config` above will generate a Nagios switch configuration with:
 
-* a `ixp-production-switch` host template and a `ixp-production-switch-service` service template (from $IXPROOT/application/views/nagios-cli/conf/switch-definitions.phtml);
-* a host entry for each active switch based on the details in the switch database (from $IXPROOT/application/views/nagios-cli/conf/switch-hosts.phtml);
-* each switch is placed in three hostgroups ($IXPROOT/application/views/_skins/inex/nagios-cli/conf/switch-templates.phtml):
+* a `ixp-production-switch` host template and a `ixp-production-switch-service` service template (see: $IXPROOT/application/views/nagios-cli/conf/switch-definitions.phtml);
+* a host entry for each active switch based on the details in the switch database (see: $IXPROOT/application/views/nagios-cli/conf/switch-hosts.phtml);
+* each switch is placed in three hostgroups (see: $IXPROOT/application/views/_skins/inex/nagios-cli/conf/switch-templates.phtml):
   * a per location / data centre group: `IXP-Switches-{$locationname}`
   * a all production switches hostgroup: `IXP-Production-Switches`
   * a per-switch vendor hostgroup: `IXP-Switches-{$vendor_shortname}`
-* a standard ping check service is also created ($IXPROOT/application/views/_skins/inex/nagios-cli/conf/switch-templates.phtml).
+* a standard ping check service is also created (see: $IXPROOT/application/views/_skins/inex/nagios-cli/conf/switch-templates.phtml).
 
 The different hostgroups allow you to configure service changes based on location and vendor. E.g. each vendor would typically have a custom chassis check.
 
@@ -87,7 +86,7 @@ We additionally check for SSH access, v6 when configured.
 
 ## Monitoring Members
 
-We monitor all member router interfaces (unless asked not to) via ICMP[v6] pings with Nagios. This is all controlled [by this template](https://github.com/inex/IXP-Manager/blob/master/application/views/nagios-cli/conf/members.cfg). We also monitor the mandatory route collector BGP sessions (you obviously need a route collector that supports this via SNMP). 
+We monitor all member router interfaces (unless asked not to) via ICMP[v6] pings with Nagios. This is all controlled by $IXPROOT/application/views/nagios-cli/conf/members.cfg. We also monitor the mandatory route collector BGP sessions (you obviously need a route collector that supports this via SNMP). 
 
 To enable / disable these checks, edit the VLAN interface configuration and set *IPvX Can Ping / IPvX Monitor RC BGP* appropriately.
 
