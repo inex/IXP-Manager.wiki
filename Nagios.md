@@ -45,13 +45,13 @@ fi
 
 The command `$IXPTOOL -a nagios-cli.gen-switch-config` above will generate a Nagios switch configuration with:
 
-* a `ixp-production-switch` host template and a `ixp-production-switch-service` service template (from [this template](https://github.com/inex/IXP-Manager/blob/master/application/views/nagios-cli/conf/switch-definitions.phtml));
-* a host entry for each active switch based on the details in the switch database (from [this template](https://github.com/inex/IXP-Manager/blob/master/application/views/nagios-cli/conf/switch-hosts.phtml));
-* each switch is placed in three hostgroups ([based on this template](https://github.com/inex/IXP-Manager/blob/master/application/views/_skins/inex/nagios-cli/conf/switch-templates.phtml)):
+* a `ixp-production-switch` host template and a `ixp-production-switch-service` service template (from $IXPROOT/application/views/nagios-cli/conf/switch-definitions.phtml);
+* a host entry for each active switch based on the details in the switch database (from $IXPROOT/application/views/nagios-cli/conf/switch-hosts.phtml);
+* each switch is placed in three hostgroups ($IXPROOT/application/views/_skins/inex/nagios-cli/conf/switch-templates.phtml):
   * a per location / data centre group: `IXP-Switches-{$locationname}`
   * a all production switches hostgroup: `IXP-Production-Switches`
   * a per-switch vendor hostgroup: `IXP-Switches-{$vendor_shortname}`
-* a standard ping check service is also created ([based on this template](https://github.com/inex/IXP-Manager/blob/master/application/views/_skins/inex/nagios-cli/conf/switch-templates.phtml)).
+* a standard ping check service is also created ($IXPROOT/application/views/_skins/inex/nagios-cli/conf/switch-templates.phtml).
 
 The different hostgroups allow you to configure service changes based on location and vendor. E.g. each vendor would typically have a custom chassis check.
 
