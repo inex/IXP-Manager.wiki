@@ -1,4 +1,4 @@
-**DEPRECATION NOTICE:** with the implementation of the [[Euro-IX-Member-Data-Export]] JSON format, this method of exporting member details will be deprecated during the lifetime of v4.
+**DEPRECATION NOTICE:** deprecated in v4.8.0 in favour of: http://docs.ixpmanager.org/features/member-export/
 
 Member details can be exported publicly to, for example, create member lists on corporate IXP websites.
 
