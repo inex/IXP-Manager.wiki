@@ -24,7 +24,7 @@ The features of the route server configurations that we generate include:
 
 Typically, you would run a Quagga / Bird instance for each peering LAN and protocol (so, if you have two peering LANs with IPv4 and IPv6 both enabled, you would have four Quagga / Bird instances).
 
-Each instance takes its configuration from a Smarty configuration file. We have included a sample file which [can be seen here](https://github.com/inex/IXP-Manager/blob/master/application/configs/route-server-example.conf).
+Each instance takes its configuration from a Smarty configuration file. We have included a sample file which [can be seen here](https://github.com/inex/IXP-Manager/blob/master/application/configs/route-server-example.conf.dist).
 
 This is fully commented and, as you can see, takes some key information such as the route server address, the route server ASN (which should be different to that of your IXPs own ASN) and other relevant parameters.
 
