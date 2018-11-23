@@ -1,5 +1,8 @@
 ![IXP Manager Logo](https://github.com/inex/IXP-Manager/blob/master/public/images/ixp-manager.png)
 
+**NB: ALL DOCUMENTATION IS NOW ON: https://docs.ixpmanager.org/**
+
+
 INEX are pleased to release [IXP Manager](http://www.ixpmanager.org/) under an open source license (the
 GNU Public License V2) which we hope will benefit the wider IXP community,
 and especially new and small IXPs looking to expand.
